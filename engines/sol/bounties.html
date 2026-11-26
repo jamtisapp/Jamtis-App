@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="bounty.title">Bounties — jamtis · Solana</title>
+<meta name="description" content="Open tasks for third-party developers: build an explorer, an alert bot, analytics or a wallet integration on the jamtis · Solana public API." data-i18n-attr="content:bounty.desc">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<link rel="stylesheet" href="css/ledger.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Bounties — jamtis · Solana">
+<meta name="twitter:card" content="summary">
+<style>
+  .bt-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .bt-card{border:1px solid var(--lp-line);border-radius:var(--lp-radius);background:var(--lp-panel);padding:16px 18px;display:grid;gap:8px}
+  .bt-card h2{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bt-card p{margin:0;color:var(--lp-muted);font-size:13px;line-height:1.6}
+  .bt-card code{font-size:12px;overflow-wrap:anywhere}
+  .bt-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--lp-muted)}
+  .bt-meta b{color:var(--lp-ink);font-weight:600}
+  .bt-rules{margin:0;padding-left:20px;display:grid;gap:6px;font-size:13px;line-height:1.6;color:var(--lp-muted)}
+  .bt-contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .bt-contact .lp-button{min-height:44px}
+  @media(min-width:900px){.bt-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header data-topbar></header>
+
+<main class="lp-page">
+  <p class="lp-welcome-hi" data-i18n="bounty.kicker">Bounties</p>
+  <h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 10px" data-i18n="bounty.h1">Build on the pad. Get rewarded.</h1>
+  <p class="lp-subtle" style="max-width:70ch;font-size:14px;margin:0 0 14px" data-i18n="bounty.lede">Open tasks for developers who are not on the team. Each one builds on our read-only public API or straight on Solana. Rewards are agreed with the team per task: no amount is fixed yet, so none is promised here.</p>
+
+  <div class="lg-card" style="margin:0 0 18px">
+    <div class="lg-card__head"><h2 data-i18n="bounty.api.title">The public API</h2><span class="lp-pill lp-pill-testing" data-i18n="status.pill.progress">In progress</span></div>
+    <div class="lg-card__body">
+      <p data-i18n="bounty.api.body">Version 1 is written and documented but not switched on for the public site yet. Until it is, you can build against the same data on Solana directly (every account is listed on the "What works today" page) and switch to the API when it opens.</p>
+      <p data-i18n-html="bounty.api.base">Base path when live: <code>/api/v1</code> · <a href="status.html">What works today</a></p>
+    </div>
+  </div>
+
+  <ul class="bt-list">
+    <li class="bt-card">
+      <h2><span data-i18n="bounty.b1.title">Pad coin explorer</span> <span class="lp-pill lp-pill-built" data-i18n="bounty.open">Open</span></h2>
+      <p data-i18n="bounty.b1.body">A site or page that lists every coin launched through the pad, with curve progress, pools, recent trades and where each coin's 0.80% launcher share goes.</p>
+      <div class="bt-meta" data-i18n-html="bounty.b1.uses"><span><b>Uses:</b> <code>GET /coins</code>, <code>/coins/{mint}</code>, <code>/coins/{mint}/pools</code>, <code>/coins/{mint}/trades</code></span></div>
+    </li>
+    <li class="bt-card">
+      <h2><span data-i18n="bounty.b2.title">Alert bot</span> <span class="lp-pill lp-pill-built" data-i18n="bounty.open">Open</span></h2>
+      <p data-i18n="bounty.b2.body">A Telegram, Discord or X bot that posts new pad launches, big buys and graduations, with a link to the transaction for each alert.</p>
+      <div class="bt-meta" data-i18n-html="bounty.b2.uses"><span><b>Uses:</b> <code>GET /coins</code>, <code>/coins/{mint}/trades</code>, <code>/stats</code></span></div>
+    </li>
+    <li class="bt-card">
+      <h2><span data-i18n="bounty.b3.title">Analytics dashboard</span> <span class="lp-pill lp-pill-built" data-i18n="bounty.open">Open</span></h2>
+      <p data-i18n="bounty.b3.body">Charts of pad volume, fees split per bucket, and $MONEROCHAN burns over time. Every number should link to the chain data it came from.</p>
+      <div class="bt-meta" data-i18n-html="bounty.b3.uses"><span><b>Uses:</b> <code>GET /stats</code>, <code>/coins/{mint}/fees</code>, <code>/params</code></span></div>
+    </li>
+    <li class="bt-card">
+      <h2><span data-i18n="bounty.b4.title">Wallet integration</span> <span class="lp-pill lp-pill-built" data-i18n="bounty.open">Open</span></h2>
+      <p data-i18n="bounty.b4.body">Show pad coins inside a Solana wallet and let people buy or sell them, routed through wXMR. The API only builds unsigned transactions; the wallet always signs.</p>
+      <div class="bt-meta" data-i18n-html="bounty.b4.uses"><span><b>Uses:</b> <code>GET /coins/{mint}/quote</code>, <code>POST /trade/build</code></span></div>
+    </li>
+    <li class="bt-card">
+      <h2><span data-i18n="bounty.b5.title">Independent verifier</span> <span class="lp-pill lp-pill-built" data-i18n="bounty.open">Open</span></h2>
+      <p data-i18n="bounty.b5.body">A small open-source script that reads Solana itself and checks every claim on our "What works today" page: who can upgrade the fee splitter, the multisig threshold, the split, the token authorities. If we are wrong, it should say so.</p>
+      <div class="bt-meta" data-i18n-html="bounty.b5.uses"><span><b>Uses:</b> Solana RPC only, no API</span></div>
+    </li>
+  </ul>
+
+  <section class="lg-card" style="margin:18px 0" aria-labelledby="h-rules">
+    <div class="lg-card__head"><h2 id="h-rules" data-i18n="bounty.rules.title">Rules</h2></div>
+    <div class="lg-card__body">
+      <ol class="bt-rules">
+        <li data-i18n="bounty.rules.1">Talk to the team before you start, so two people do not build the same thing.</li>
+        <li data-i18n="bounty.rules.2">Open source is preferred. Never ask users for a seed phrase or private key, and never hold their funds.</li>
+        <li data-i18n="bounty.rules.3">Do not present your tool as official unless the team agrees in writing.</li>
+        <li data-i18n="bounty.rules.4">Rewards are set with the team per task, before work starts. Nothing on this page is a promise of payment.</li>
+      </ol>
+      <p style="margin-top:12px" data-i18n="bounty.contact">Reward: contact the team.</p>
+    </div>
+  </section>
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { mountChrome } from "./js/app.js";
+mountChrome("bounties.html");
+</script>
+</body>
+</html>

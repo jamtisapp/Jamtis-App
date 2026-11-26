@@ -1,0 +1,4 @@
+{
+  "nav.daily": {"en":"Daily","zh":"每日签到","es":"Diario","pt":"Diário","ru":"Ежедневно","ko":"출석","ja":"デイリー","tr":"Günlük","vi":"Hằng ngày","id":"Harian","fr":"Quotidien","de":"Täglich","hi":"दैनिक"},
+  "nav.chat": {"en":"Chat","zh":"聊天","es":"Chat","pt":"Chat","ru":"Чат","ko":"채팅","ja":"チャット","tr":"Sohbet","vi":"Trò chuyện","id":"Obrolan","fr":"Chat","de":"Chat","hi":"चैट"}
+}

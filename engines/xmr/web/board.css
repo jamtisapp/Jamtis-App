@@ -1,0 +1,143 @@
+/* The market board (index.html). */
+
+.xp-statsbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  background: #000;
+  border: 1px solid #4c4c4c;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 14px;
+}
+.xp-statsbar b { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 15px; }
+.xp-statsbar-src { margin-left: auto; font-size: 12px; color: #a1a1a6; }
+
+.xp-board { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+
+.xp-filter { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 11px; background: #0b0b0b; }
+.xp-app .xp-filter button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.xp-app .xp-filter button:hover:not(:disabled) { background: #1c1c1c; color: var(--ink); border: 0; }
+.xp-app .xp-filter button[aria-pressed="true"] { background: var(--accent); color: #000; }
+
+.xp-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-bottom: 16px; }
+.xp-tools select { width: auto; }
+
+.xp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.xp-card-skel { height: 214px; margin: 0; }
+.xp-cards > .xp-empty { grid-column: 1 / -1; }
+.xp-side-icon { width: 44px; height: 44px; flex: none; padding: 9px; border-radius: 14px; background: rgb(255 102 0 / .14); color: var(--accent); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.xp-board-side .xp-guide { margin-top: 0; }
+
+.xp-coin {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.xp-app a.xp-coin:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-2px); }
+.xp-coin-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.xp-coin-id { display: grid; min-width: 0; flex: 1 1 auto; }
+.xp-coin-id strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xp-coin-id small { font: 600 12px var(--mono); color: var(--dim); }
+.xp-coin-price { display: grid; gap: 2px; }
+.xp-coin-price small { font-size: 12px; color: var(--dim); }
+.xp-coin-price b { font: 750 22px/1.15 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.xp-curve { display: grid; gap: 6px; }
+.xp-track { display: block; height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.xp-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.xp-curve small { font-size: 12px; color: #cacaca; }
+.xp-curve-done small { color: #fff; font-weight: 650; }
+.xp-coin-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--dim);
+}
+.xp-coin-foot b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 650; }
+
+.xp-board-side { display: grid; gap: 14px; }
+.xp-side-card {
+  display: block;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.xp-side-card h2 { margin: 0 0 12px !important; font-size: 18px; }
+.xp-steps { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 10px; font-size: 13px; color: var(--dim); }
+.xp-steps b { color: var(--ink); }
+.xp-steps li::marker { color: var(--accent); font-weight: 800; }
+.xp-wide { width: 100%; }
+.xp-proof { display: flex; align-items: center; gap: 12px; background: #1c1c1c; transition: border-color .15s ease; }
+.xp-app a.xp-proof:hover { border-color: var(--accent); color: var(--ink); }
+.xp-proof img { width: 64px; height: 84px; object-fit: contain; flex: none; }
+.xp-proof strong { display: block; font-size: 15px; margin-bottom: 3px; }
+.xp-proof small { display: block; font-size: 13px; color: #c9c9c9; line-height: 1.45; }
+
+@media (max-width: 1100px) {
+  .xp-board { grid-template-columns: minmax(0, 1fr); }
+  .xp-board-side { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+@media (max-width: 760px) {
+  .xp-statsbar { font-size: 13px; gap: 4px 14px; padding: 11px 14px; }
+  .xp-statsbar-src { margin-left: 0; width: 100%; }
+  .xp-head { align-items: stretch; }
+  .xp-filter { width: 100%; }
+  .xp-app .xp-filter button { flex: 1 1 0; padding: 0 6px; min-height: 44px; }
+  .xp-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 40%); gap: 8px; }
+  .xp-tools select { width: 100%; }
+  .xp-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .xp-coin { padding: 14px; gap: 10px; }
+  .xp-coin-price b { font-size: 20px; }
+  /* Coins inside the first screen: a shorter hero and a one-line stats strip. */
+  .xp-hero { grid-template-columns: minmax(0, 1fr) 96px; margin-bottom: 12px; }
+  .xp-hero-copy { padding: 16px 14px 18px 16px; }
+  .xp-hero-kicker { display: none; }
+  .xp-hero h1 { font-size: 24px; margin-bottom: 8px; }
+  .xp-hero p { margin-bottom: 12px; }
+  .xp-hero-actions { flex-wrap: nowrap; gap: 8px; }
+  .xp-hero-actions .xp-btn { padding: 0 12px; }
+  .xp-hero-art img { width: 160px; height: 160px; right: -44px; }
+  .xp-statsbar { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding: 9px 12px; margin-bottom: 14px; }
+  /* The strip scrolls sideways: fade the right edge so the cut reads as "more", not as a clipped number. */
+  .xp-statsbar { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  .xp-statsbar-src { width: auto; }
+  .xp-head small { display: none; }
+  .xp-head h2 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .xp-coin { transition: none; } .xp-app a.xp-coin:hover { transform: none; } }
+
+/* ------------------------------------------------------------------ markets page + crowdfund cards */
+
+.xp-coin-tag { color: var(--dim); font-size: 14px; line-height: 1.45; }
+.xp-coin-of { color: var(--dim); font-size: 13px; }
+.xp-coin-fund { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* beginner pass: softer cards */
+.xp-coin { border-color: transparent; border-radius: 20px; }
+.xp-coin-fund { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }

@@ -1,0 +1,75 @@
+{
+ "recordedAt": "2026-11-08T21:45:31.029Z",
+ "note": "Recorded live from 1click.chaindefuser.com with dry: true (no deposit address opened). Keyless.",
+ "now": 1794174000000,
+ "tape": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/v0/quote",
+    "body": {
+     "dry": true,
+     "swapType": "EXACT_INPUT",
+     "slippageTolerance": 100,
+     "originAsset": "nep141:sol.omft.near",
+     "depositType": "ORIGIN_CHAIN",
+     "destinationAsset": "nep141:btc.omft.near",
+     "amount": "1000000000",
+     "refundTo": "1nc1nerator11111111111111111111111111111111",
+     "refundType": "ORIGIN_CHAIN",
+     "recipient": "1111111111111111111114oLvT2",
+     "recipientType": "DESTINATION_CHAIN",
+     "deadline": "2026-11-08T23:40:00.000Z",
+     "quoteWaitingTimeMs": 3000,
+     "referral": "jamtis"
+    }
+   },
+   "response": {
+    "status": 201,
+    "json": {
+     "quote": {
+      "amountIn": "1000000000",
+      "amountInFormatted": "1.0",
+      "amountInUsd": "88.900000000000",
+      "minAmountIn": "1000000000",
+      "amountOut": "115285",
+      "amountOutFormatted": "0.00115285",
+      "amountOutUsd": "87.162377100000",
+      "minAmountOut": "114132",
+      "timeEstimate": 465,
+      "refundFee": "112801",
+      "withdrawFee": "1900"
+     },
+     "quoteRequest": {
+      "dry": true,
+      "depositMode": "SIMPLE",
+      "swapType": "EXACT_INPUT",
+      "slippageTolerance": 100,
+      "originAsset": "nep141:sol.omft.near",
+      "depositType": "ORIGIN_CHAIN",
+      "destinationAsset": "nep141:btc.omft.near",
+      "amount": "1000000000",
+      "refundTo": "1nc1nerator11111111111111111111111111111111",
+      "refundType": "ORIGIN_CHAIN",
+      "recipient": "1111111111111111111114oLvT2",
+      "recipientType": "DESTINATION_CHAIN",
+      "deadline": "2026-11-08T23:40:00.000Z",
+      "confidentiality": "public",
+      "referral": "jamtis",
+      "quoteWaitingTimeMs": 3000,
+      "insured": false,
+      "appFees": [
+       {
+        "recipient": "5880ad2b362620fadf759cbceb1cd5737ce8c6ed7fb8e9942881e6731f9247dd",
+        "fee": 20
+       }
+      ]
+     },
+     "signature": "ed25519:J5xkaUNP5eXuPRFbUrmMYKzNZ7aTYZ5bM9UPpoxwmx67QVU7DM8tJ1Qq189Vfv3o1VzDNrfQFeqJp8t1mRjWpw2",
+     "timestamp": "2026-11-08T21:45:26.706Z",
+     "correlationId": "55f350d1-2927-4359-80a2-a66bb239324a"
+    }
+   }
+  }
+ ]
+}

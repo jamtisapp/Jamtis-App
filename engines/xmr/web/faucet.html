@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Get stagenet XMR — jamtis</title>
+<meta name="description" content="How to get free Monero stagenet coins and try buying, selling and adding liquidity on the jamtis public beta." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/wallet.html">Wallet</a>
+      <a href="/faucet.html" aria-current="page">Faucet</a>
+      <a href="/reserves.html">Reserves</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <main class="doc">
+    <section class="panel xp-intro">
+      <div>
+      <h2 style="margin-top:0">Try it with free test coins</h2>
+      <p>
+        This beta runs on Monero <strong id="netname">stagenet</strong>. Its coins are free and
+        <strong>worth nothing</strong>, so mess around all you like.
+      </p>
+      <p class="warnbox">
+        Never send real XMR here: it can't arrive and nobody can get it back. Test addresses
+        start with <code>5</code> or <code>7</code>. Real ones start with <code>4</code> or <code>8</code>.
+      </p>
+      <dl class="kv" id="live" aria-live="polite">
+        <dt>Network this book runs on</dt><dd id="live-net">checking…</dd>
+        <dt>Confirmations before a buy fills</dt><dd id="live-conf">checking…</dd>
+        <dt>Confirmations before you can sell</dt><dd id="live-final">checking…</dd>
+        <dt>Smallest buy</dt><dd id="live-min">checking…</dd>
+      </dl>
+      <p class="status" id="livestatus" hidden></p>
+      </div>
+    </section>
+
+    <nav class="xp-jump" aria-label="Steps on this page">
+      <a href="#step-1"><span>1</span> Wallet</a>
+      <a href="#step-2"><span>2</span> Free XMR</a>
+      <a href="#step-3"><span>3</span> Buy</a>
+      <a href="#step-4"><span>4</span> Sell</a>
+      <a href="#step-5"><span>5</span> Liquidity</a>
+    </nav>
+
+    <section class="panel xp-gstep" id="step-1" aria-labelledby="step-1-h">
+      <h2 class="xp-step-h" id="step-1-h"><span aria-hidden="true">1</span> Make a stagenet wallet</h2>
+      <p>Pick one. Each makes a wallet that only exists on stagenet, separate from any real wallet you have.</p>
+
+      <h3>Feather (desktop, easiest)</h3>
+      <ol class="xp-steps">
+        <li>Install Feather from <a href="https://featherwallet.org/" rel="noopener">featherwallet.org</a>.</li>
+        <li>Start it with the <code>--stagenet</code> flag. The network cannot be changed from inside the app.</li>
+        <li>Create a new wallet, and write its seed down. It is a test wallet, but losing it still loses the test coins.</li>
+        <li>If it does not connect on its own, add one of the public stagenet nodes below as a custom node.</li>
+      </ol>
+
+      <h3>monero-wallet-cli (command line)</h3>
+      <p>Download the official tools from <a href="https://www.getmonero.org/downloads/" rel="noopener">getmonero.org</a>, then:</p>
+      <div class="copyrow">
+        <pre id="cli-cmd">monero-wallet-cli --stagenet --daemon-address node.monerodevs.org:38089 --generate-new-wallet my-stagenet-wallet</pre>
+        <button class="small" type="button" data-copy="cli-cmd">copy</button>
+      </div>
+      <p>Type <code>address</code> to see your receiving address, and <code>balance</code> to see your coins.</p>
+
+      <h3>Phone wallets</h3>
+      <p>
+        We have not confirmed stagenet support in Cake Wallet's store builds. If your phone
+        wallet has no stagenet option, use Feather or the command line instead. Do not use a
+        mainnet wallet for this.
+      </p>
+
+      <h3>Public stagenet nodes</h3>
+      <p>A wallet needs a node to read the chain. These are run by volunteers, not by us:</p>
+      <div class="copyrow"><pre id="node-1">node.monerodevs.org:38089</pre><button class="small" type="button" data-copy="node-1">copy</button></div>
+      <div class="copyrow"><pre id="node-2">xmr-lux.boldsuck.org:38081</pre><button class="small" type="button" data-copy="node-2">copy</button></div>
+      <p class="muted">If one does not answer, try the other. Public nodes can see your IP address.</p>
+    </section>
+
+    <section class="panel xp-gstep" id="step-2" aria-labelledby="step-2-h">
+      <h2 class="xp-step-h" id="step-2-h"><span aria-hidden="true">2</span> Get free stagenet XMR</h2>
+      <ol class="xp-steps">
+        <li>Copy your stagenet address from your wallet. It starts with <code>5</code>.</li>
+        <li>Open the faucet: <a href="https://community.rino.io/faucet/stagenet/" rel="noopener">community.rino.io/faucet/stagenet</a>.</li>
+        <li>Paste your address and ask for coins.</li>
+        <li>Wait for them to arrive and unlock. Monero makes a block about every 2 minutes, and new coins are spendable after 10 blocks, so allow about 20 minutes.</li>
+      </ol>
+      <p class="muted">The faucet is run by a third party. If it is empty or down, try again later.</p>
+    </section>
+
+    <section class="panel xp-gstep" id="step-3" aria-labelledby="step-3-h">
+      <h2 class="xp-step-h" id="step-3-h"><span aria-hidden="true">3</span> Buy units of a coin</h2>
+      <ol class="xp-steps">
+        <li>First, open <a href="/wallet.html">Wallet</a> and copy your <strong>recovery key</strong> somewhere safe. It is the only proof that your units are yours, and it lives only in this browser.</li>
+        <li>Open <a href="/">Home</a> and find a coin.</li>
+        <li>Enter how much XMR to spend. Add your stagenet address as the refund address, so you get coins back if the order cannot fill.</li>
+        <li>Press <strong>Get a payment address</strong>. You get an address made only for this order.</li>
+        <li>Send exactly that amount from your stagenet wallet to that address.</li>
+        <li>Keep the page open. The buy fills after <span data-live="conf">a few</span> confirmations, and your units appear under <strong>Your holdings</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="panel xp-gstep" id="step-4" aria-labelledby="step-4-h">
+      <h2 class="xp-step-h" id="step-4-h"><span aria-hidden="true">4</span> Sell</h2>
+      <ol class="xp-steps">
+        <li>Open the coin page. Your units show under <strong>Your holdings</strong>.</li>
+        <li>A buy becomes sellable after <span data-live="final">more</span> confirmations, to guard against a payment being undone by a chain reorganisation.</li>
+        <li>Press <strong>Sell this note</strong>, enter your stagenet address as the <strong>payout address</strong>, and confirm.</li>
+        <li>The XMR is sent to that address. The book does not hold proceeds for you.</li>
+      </ol>
+    </section>
+
+    <section class="panel xp-gstep" id="step-5" aria-labelledby="step-5-h">
+      <h2 class="xp-step-h" id="step-5-h"><span aria-hidden="true">5</span> Add liquidity</h2>
+      <p>
+        Only a coin that has <strong>moved to its trading pool</strong> (sold enough at launch to open a
+        trading pool) takes liquidity. Before that, there is no pool to add to.
+      </p>
+      <ol class="xp-steps">
+        <li>Open the <a href="/terminal.html">Terminal</a>, pick a coin that trades in its pool, and open the <strong>Pool</strong> tab.</li>
+        <li>Enter the XMR to deposit, or pick one of your notes to deposit both sides.</li>
+        <li>Add a refund address, and choose how far the pool may move before your deposit is refunded instead.</li>
+        <li>Press <strong>Get a deposit address</strong> and send exactly that amount from your stagenet wallet.</li>
+        <li>Your position appears under <strong>Your liquidity</strong>. Like notes, it is tied to your recovery key.</li>
+      </ol>
+    </section>
+
+    <section class="panel xp-caveats">
+      <h2 style="margin-top:0">Is the operator holding the coins?</h2>
+      <p>
+        jamtis is custodial: this server's wallet holds the XMR, and units of a coin are entries in its
+        ledger. You can check the wallet's balance against what it owes on
+        <a href="/reserves.html">Proof of reserves</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="small">
+    <p>
+      Faucets and public nodes named here are run by third parties. They are listed for
+      convenience; we do not control them.
+    </p>
+  </footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/faucet.js"></script>
+</body>
+</html>

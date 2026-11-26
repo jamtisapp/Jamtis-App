@@ -1,0 +1,87 @@
+/* Positions page (web/positions.html). Mobile first; shell.css tokens. */
+
+.pz-intro { margin: 22px 0 14px; max-width: 70ch; }
+.pz-intro h2 { margin: 0; font-size: clamp(28px, 7vw, 44px); letter-spacing: -0.03em; }
+.pz-intro p { margin: 7px 0 0; color: var(--dim); }
+.pz-intro .pz-freshness { font-size: 13px; }
+.pz-claim { border-left: 1px solid var(--accent); }
+.pz-claim h2 { margin: 2px 0 0; font-size: 22px; }
+.pz-total { margin: 14px 0 2px; font-size: 40px; line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pz-unit { font-size: 18px; font-weight: 700; color: var(--dim); }
+.pz-sub { margin: 0 0 14px; color: var(--dim); font-size: 14px; }
+
+.pz-payout { display: grid; gap: 6px; margin: 0 0 14px; }
+.pz-payout label { font-size: 13px; color: var(--dim); }
+.pz-payout-row { display: flex; gap: 8px; min-width: 0; }
+.pz-payout-row[hidden], .pz-payout label[hidden] { display: none; }
+.pz-payout-row input { flex: 1 1 auto; min-width: 0; }
+.pz-payout-saved { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.pz-payout-saved[hidden] { display: none; }
+.pz-payout-saved code { font-size: 14px; }
+
+.pz-claimall { width: 100%; min-height: 52px; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pz-claimall:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.pz-link { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.pz-link:focus-visible, .pz-items summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.pz-items { margin-top: 14px; }
+.pz-items[hidden] { display: none; }
+.pz-items summary { cursor: pointer; font-weight: 700; padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
+
+.pz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pz-list .empty { color: var(--dim); padding: 6px 0; }
+.pz-list .empty a, .pz-empty-action a { min-height: 44px; display: inline-flex; align-items: center; }
+.pz-empty-action { margin: 8px 0 14px; }
+.pz-empty-action[hidden] { display: none; }
+.pz-row { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel-2); min-width: 0; }
+.pz-row-main { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pz-row-main strong { min-width: 0; overflow-wrap: anywhere; }
+.pz-amt { font-weight: 800; font-variant-numeric: tabular-nums; }
+.pz-row-sub { margin: 6px 0 0; color: var(--dim); font-size: 13px; }
+.pz-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+.pz-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+.pz-more { width: 100%; margin-top: 12px; min-height: 44px; }
+.pz-more[hidden] { display: none; }
+.pz-token-name { display: grid; gap: 2px; }
+.pz-token-name small { color: var(--dim); font-weight: 500; }
+.pz-wait { opacity: 0.8; border-style: dashed; }
+.pz-wait .pz-amt { color: var(--dim); }
+
+.pz-tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--dim); white-space: nowrap; }
+.pz-tag-pair { color: var(--good); border-color: currentColor; }
+.pz-tag-lock { color: var(--warn); border-color: currentColor; }
+.pz-tag-good { color: var(--good); border-color: currentColor; }
+.pz-tag-wait { color: var(--warn); border-color: currentColor; }
+
+.pz-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 10px 0 0; }
+.pz-facts > div { min-width: 0; }
+.pz-facts dt { font-size: 12px; color: var(--dim); }
+.pz-facts dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; font-size: 14px; }
+
+@media (min-width: 760px) {
+  .pz-total { font-size: 52px; }
+  .pz-claimall { width: auto; min-width: 320px; padding-inline: 28px; }
+  .pz-facts { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  /* Shared top-bar chips can have a wider min-content size than the viewport.
+     Keep this inventory surface tied to the viewport rather than that width. */
+  .positions-page .wrap { width: 100vw; max-width: 100vw; margin-inline: 0; }
+  .positions-page .pz-intro,
+  .positions-page .panel,
+  .positions-page .wrap > footer { width: calc(100vw - 28px); max-width: calc(100vw - 28px); }
+}
+
+/* Your coins: one compact row each (art, ticker / name, worth now). */
+.pz-coin { min-width: 0; }
+.pz-coin-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--ink); text-decoration: none; }
+.pz-coin-link:hover { border-color: var(--accent); }
+.pz-coin-art { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+.pz-coin-art-text { display: grid; place-items: center; background: #1c1c1c; color: var(--accent); font-weight: 800; font-size: 14px; }
+.pz-coin-id, .pz-coin-worth { display: grid; gap: 2px; min-width: 0; }
+.pz-coin-id b { font-size: 15px; }
+.pz-coin-id small, .pz-coin-worth small { color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pz-coin-worth { text-align: right; }
+.pz-coin-worth b { font: 700 15px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }

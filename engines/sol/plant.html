@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="create.title">Create a coin — jamtis · Solana</title><meta name="description" content="Launch coins paired with wXMR on pump.fun, on the Solana side of jamtis. Launchers keep 0.80% of every trade. 0.50% goes to a buyback wallet; buyback + burn is coming." data-i18n-attr="content:create.desc"><script src="js/lang-boot.js"></script><meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Create a coin — jamtis · Solana">
+<meta property="og:description" content="Launch coins paired with wXMR on pump.fun, on the Solana side of jamtis. Launchers keep 0.80% of every trade. 0.50% goes to a buyback wallet; buyback + burn is coming.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Create a coin — jamtis · Solana">
+<meta name="twitter:description" content="Launch coins paired with wXMR on pump.fun, on the Solana side of jamtis. Launchers keep 0.80% of every trade. 0.50% goes to a buyback wallet; buyback + burn is coming.">
+</head><body>
+<!-- One-screen creation: image, name, ticker, optional description. No planting metaphor or reward-routing setup. -->
+<header data-topbar></header>
+<main class="lp-page">
+  <div class="lp-create-heading"><div><h1 data-i18n="nav.create">Create a coin</h1><p data-i18n="create.lead">Add an image, a name and a ticker. That’s it.</p></div><span class="lp-draft-label" data-i18n="create.draftMode">Draft mode</span></div>
+  <div class="lp-builder">
+    <form class="lp-build-form" id="create-form">
+      <div id="saved-message" class="lp-saved" role="status" hidden></div>
+      <input type="file" id="art-file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button class="lp-upload" id="upload" type="button"><span class="lp-upload-icon" id="upload-icon"></span><span><strong id="upload-title" data-i18n="create.addImage">Add a coin image</strong><small data-i18n="create.imageHint">PNG, JPG or WebP · up to 5 MB</small></span></button>
+      <div class="lp-fields"><div class="lp-field"><label for="coin-name" data-i18n="create.name">Coin name</label><input id="coin-name" name="name" placeholder="Midnight Cat" data-i18n-attr="placeholder:create.namePlaceholder" autocomplete="off" maxlength="32" required></div><div class="lp-field"><label for="coin-symbol" data-i18n="create.ticker">Ticker</label><input id="coin-symbol" name="symbol" placeholder="MCAT" autocomplete="off" maxlength="10" pattern="[A-Za-z0-9]{1,10}" required></div></div>
+      <div class="lp-field"><label for="coin-description" data-i18n-html="create.description">Description <span class="lp-subtle">(optional)</span></label><textarea id="coin-description" name="description" maxlength="280" placeholder="Tell people what your coin is about." data-i18n-attr="placeholder:create.descPlaceholder"></textarea><small id="description-count">0 / 280</small></div>
+      <fieldset class="lp-choice" id="tax-choice"><legend data-i18n="bt.taxTitle">Trading tax</legend><div class="lp-choice-row" data-tax-row></div><p class="lp-choice-lead" data-i18n="bt.taxWhere">pump.fun charges it on every buy and sell</p></fieldset>
+      <fieldset class="lp-choice" id="pair-choice"><legend data-i18n="create.pairWith">Pair this coin with</legend><div class="lp-choice-row" data-pair-row></div></fieldset>
+      <fieldset class="lp-choice" id="payee-choice"><legend id="payee-title" data-i18n="create.payeeTitle">Where your 0.80% goes</legend><p class="lp-choice-lead" id="payee-lead" data-i18n="create.payeeLead">Every trade on your coin pays a 2.00% creator fee. 0.80% of that is yours to send somewhere. You choose now, and some choices cannot be changed later.</p><div class="lp-choice-row" data-payee-row></div><div class="lp-payee-extra" data-payee-extra hidden></div></fieldset>
+      <section class="lp-choice bt-rewards" id="rewards-summary" aria-labelledby="rewards-title"><h2 id="rewards-title" class="bt-h" data-i18n="bt.rewardsTitle">Who gets what</h2><table class="bt-table" data-rewards></table><div data-ceiling></div><p class="lp-subtle" data-v1-note hidden data-i18n="bt.v1Note">Split note</p></section>
+      <fieldset class="lp-choice" id="dev-choice"><legend data-i18n="bt.devTitle">Dev buy (optional)</legend><p class="lp-choice-lead" data-i18n="bt.devNote">Your first buy is a separate swap you sign after launch.</p><div class="lp-field"><label for="dev-buy" id="dev-label"></label><input id="dev-buy" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="24"></div></fieldset>
+      <p class="lp-error" id="form-error" role="alert" hidden></p>
+      <p class="lp-subtle" data-i18n="create.costs">You pay network and account-creation costs in SOL, plus a 0.01 SOL launch fee. Review the cost before signing.</p>
+      <div class="lp-build-actions"><p class="lp-save-note" data-i18n="create.saveNote">Saving a draft is local. Launching requires metadata storage and wallet approval.</p><button type="button" id="download" class="lp-button lp-button-soft" hidden data-i18n="create.export">Export draft</button><button type="submit" id="next" class="lp-button lp-button-soft" data-i18n="create.save">Save draft</button><button type="button" id="launch" class="lp-button lp-button-primary" data-i18n="create.review">Review launch</button></div>
+    </form>
+    <aside class="lp-preview-area" aria-label="Your coin preview" data-i18n-attr="aria-label:create.previewLabel">
+      <p class="lp-preview-label" data-i18n="create.livePreview">LIVE PREVIEW</p>
+      <div class="lp-preview-card"><div class="lp-preview-art" id="preview-art"><span class="lp-placeholder">?</span><small data-i18n="create.draftPreview">Draft preview</small></div><div class="lp-preview-body"><h2 id="preview-name" data-i18n="create.previewName">Your coin</h2><span class="lp-preview-symbol" id="preview-symbol">$TICKER</span><p id="preview-description" data-i18n="create.previewDesc">Your description goes here.</p><div class="lp-preview-foot"><span id="preview-pair" data-i18n-html="create.pairedWxmr">Paired with <b>wXMR</b></span><span data-i18n="create.notLaunched">Not launched</span></div></div></div>
+      <div class="lp-monerochan-coach"><div class="lp-coach-bubble"><p id="coach-copy" data-i18n="create.coach">You bring the idea. I’ll show you how it looks before you save it.</p></div></div>
+    </aside>
+  </div>
+</main><footer data-foot></footer><script type="module" src="js/create.js"></script>
+</body></html>

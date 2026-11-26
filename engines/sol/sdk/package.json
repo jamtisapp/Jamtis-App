@@ -1,0 +1,18 @@
+{
+  "name": "@monerochanpad/sdk",
+  "version": "0.1.0",
+  "description": "Client for the Monerochanpad public API: reads, unsigned transaction builds, and local verification before signing.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./verify": { "types": "./verify.d.ts", "default": "./verify.js" }
+  },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "verify.js", "verify.d.ts", "README.md"],
+  "engines": { "node": ">=20" },
+  "peerDependencies": { "@solana/web3.js": "^1.95.0" },
+  "peerDependenciesMeta": { "@solana/web3.js": { "optional": true } }
+}

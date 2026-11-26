@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Due diligence — jamtis</title>
+<meta name="description" content="Verifiable answers about jamtis identity, custody, privacy, security, liquidity and coin records." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/due-diligence.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>This evidence page works without JavaScript.</strong> Live JSON links open separately.</div></noscript></div>
+<main class="wrap dd-page">
+  <header class="dd-hero">
+    <p>Independent verification</p>
+    <h1>jamtis due diligence</h1>
+    <p>Direct answers, live evidence, and current limitations. This is a project disclosure—not a FairMind, DUAT, Monero Project, or third-party certification.</p>
+  </header>
+
+  <aside class="dd-state" aria-labelledby="dd-state-title">
+    <h2 id="dd-state-title">Current rehearsal state</h2>
+    <ul>
+      <li>The Monero side settles only in native XMR.</li>
+      <li>It is a custodial, off-chain book settled in mainnet XMR.</li>
+      <li>The hot reserve is presently controlled by the operator; no multisig vault is active.</li>
+      <li>No independent external security audit has been published.</li>
+    </ul>
+  </aside>
+
+  <section class="dd-section" aria-labelledby="q1"><h2 id="q1">1. Official project identity</h2>
+    <p>jamtis has two sides: this Monero side, which settles in native XMR only, and a separate Solana side. jamtis has no project token, and none is needed to deposit, trade or withdraw.</p>
+    <p>jamtis is not affiliated with the Monero Project.</p>
+  </section>
+
+  <section class="dd-section" aria-labelledby="q2"><h2 id="q2">2. Purpose and utility</h2>
+    <p>The Monero side of jamtis offers accounts, coin creation, coin discovery, price-limited trading, in-app XMR balances, referrals, liquidity positions and portfolio views.</p>
+    <p>Coin units are records in jamtis’s book, not tokens issued on the Monero chain. jamtis does not claim to have invented a new privacy protocol.</p>
+  </section>
+
+  <section class="dd-section" aria-labelledby="q3"><h2 id="q3">3. Smart-contract and administrative security</h2>
+    <p>The Pad has no smart contract: Pad actions are signed in the browser with derived Ed25519 keys and processed by a server-side book. Settlement uses a Monero wallet service.</p>
+    <p>Current rules are operator-signed and independently downloadable from <a href="/api/rules">/api/rules</a>. The operator can deploy code, halt new money-in, freeze markets, administer the service, and—most importantly—control the current hot wallet. The live health response presently identifies the custody model as <strong>no vault</strong>: the operator alone can spend the reserve. Signed rules and logs improve detection and accountability; they do not remove that custody power.</p>
+    <p><strong>Independent audit status:</strong> no external audit report has been published. Internal automated tests and attack suites are not a substitute for an independent audit.</p>
+  </section>
+
+  <section class="dd-section" aria-labelledby="q4"><h2 id="q4">4. Distribution and ownership</h2>
+    <p>Each coin has its own creator key, supply rules, notes and positions inside the book.</p>
+    <p>The Pad can publish coin-scoped holder aliases and totals without publishing Monero addresses. This protects address privacy but means conventional on-chain holder analysis cannot independently reconstruct all ownership from a public chain. Coin creators must disclose their own team allocations and arrangements separately.</p>
+  </section>
+
+  <section class="dd-section" aria-labelledby="q5"><h2 id="q5">5. Liquidity protection</h2>
+    <p>For coins on the Monero side, XMR reserves and LP positions are recorded by the custodial book and backed by XMR held in the book wallet. LP ownership, deposits and removals are signed and recorded, but liquidity is <strong>not trustlessly locked by a smart contract</strong>.</p>
+    <p>The operator’s wallet authority can materially affect funds. Public rules, liability roots, reserve checks and withdrawal tests are controls for detection and evidence—not cryptographic prevention. Review live solvency and custody status at <a href="/api/health">/api/health</a>.</p>
+  </section>
+
+  <section class="dd-section" aria-labelledby="q6"><h2 id="q6">6. Privacy claims</h2>
+    <p>Genuine privacy comes from settling deposits and withdrawals on Monero. jamtis does not implement Monero’s ring signatures, stealth addresses or confidential transactions itself; it relies on Monero infrastructure for those chain properties.</p>
+    <p>The Pad uses unique Monero subaddresses, browser-held signing keys, and non-address public aliases. The server still observes operational metadata needed to run a custodial exchange-style service. There is no endorsement, partnership or technical affiliation with the Monero Project.</p>
+  </section>
+
+  <section class="dd-section" aria-labelledby="q7"><h2 id="q7">7. Website and wallet security</h2>
+    <p>The normal XMR flow never asks Cake Wallet, Monero GUI or another Monero wallet for private keys or a wallet connection. jamtis displays a deposit address; the user sends XMR independently and later supplies a destination when withdrawing.</p>
+    <p>Pad operations show their terms before signing and use browser-derived keys. Optional SOL-to-XMR funding can connect a Solana wallet: that reveals its public address and requests explicit transaction signatures, never its private key. Users should inspect every wallet prompt and reject any transaction whose destination or amount differs from the review screen.</p>
+    <p>The web application uses a restrictive content-security policy and has extensive internal tests. No independent website penetration test or public external audit has been published.</p>
+  </section>
+
+  <section class="dd-section" aria-labelledby="q8"><h2 id="q8">8. Independent verification</h2>
+    <p>Recommended evidence:</p>
+    <ul>
+      <li><a href="/api/health">Live health, network, solvency, custody and safety state</a></li>
+      <li><a href="/api/rules">Signed active rules and operator public key</a></li>
+      <li><a href="/api/rules/history">Signed rules history</a></li>
+      <li><a href="/api/liability-root">Signed liability root and chain</a></li>
+      <li><a href="/api/reserves">Wallet reserve proof when the wallet can produce one</a></li>
+      <li><a href="/api/tokens">Current public coin list</a></li>
+      <li><a href="/rules.html">Human-readable rules and fees</a></li>
+      <li><a href="/reserves.html">Reserve-verification instructions</a></li>
+    </ul>
+    <p>At zero funding, the wallet may return no reserve proof; that endpoint then fails visibly instead of inventing one. A source repository, reproducible-build instructions and an independent audit report are not publicly available today. Their absence should be included in any risk assessment.</p>
+  </section>
+
+  <footer class="dd-footer"><p>Last reviewed for the owner-only mainnet rehearsal. Verify live JSON before relying on any statement that can change with configuration or funding.</p></footer>
+</main>
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>

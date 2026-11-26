@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="status.title">What works today — jamtis · Solana</title>
+<meta name="description" content="What is live and verified on Solana mainnet, what is still in progress, and who can change what. Every claim links to an explorer." data-i18n-attr="content:status.desc">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<link rel="stylesheet" href="css/ledger.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="What works today — jamtis · Solana">
+<meta property="og:description" content="What is live and verified on Solana mainnet, what is still in progress, and who can change what. Every claim links to an explorer.">
+<meta name="twitter:card" content="summary">
+<style>
+  .st-flag{display:inline-block;font-weight:700}
+  .st-flag--ok{color:var(--lp-green)}
+  .st-flag--warn{color:var(--lp-orange)}
+  .st-list{display:grid;gap:4px}
+  .st-list>a{display:flex;align-items:center;min-height:24px}
+  .lg-kv dt code{text-transform:none;letter-spacing:0}
+  .st-group{margin:28px 0 12px;font-size:20px}
+  .st-todo{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .st-todo li{border:1px solid var(--lp-line);border-radius:var(--lp-radius);background:var(--lp-panel);padding:14px 16px}
+  .st-todo h3{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .st-todo p{margin:0;color:var(--lp-muted);font-size:13px;line-height:1.55}
+  .st-trust{display:grid;gap:10px}
+  .st-trust h3{margin:0 0 4px;font-size:15px}
+  .st-trust p{margin:0;font-size:13px;line-height:1.6;color:var(--lp-muted)}
+  .lg-kv dd a{word-break:break-all}
+  @media(min-width:900px){.st-todo{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header data-topbar></header>
+
+<main class="lp-page">
+  <p class="lp-welcome-hi" data-i18n="status.kicker">What works today</p>
+  <h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 10px" data-i18n="status.h1">Live, in progress, and who can change what.</h1>
+  <p class="lp-subtle" style="max-width:70ch;font-size:14px;margin:0 0 18px" data-i18n="status.lede">A plain list. The on-chain facts below are read from Solana mainnet by our server every few minutes, and each one links to an explorer so you can check it yourself. If a read fails, the row says so instead of guessing.</p>
+
+  <p class="lg-read" data-read aria-live="polite"><span class="lp-loading" style="height:20px;width:220px;display:inline-block"></span></p>
+
+  <nav class="lg-toc" aria-label="Sections" data-i18n-attr="aria-label:status.toc">
+    <a href="#live" data-i18n="status.toc.live">Live and verified</a>
+    <a href="#progress" data-i18n="status.toc.progress">In progress</a>
+    <a href="#trust" data-i18n="status.toc.trust">Trust assumptions</a>
+  </nav>
+
+  <h2 class="st-group" id="live" data-i18n="status.h.live">Live and verified</h2>
+  <div class="lg-proof">
+    <section class="lg-card" aria-labelledby="h-token">
+      <div class="lg-card__head"><h2 id="h-token" data-i18n="status.h.token">$MONEROCHAN, the pad token</h2><small data-i18n="status.src.rpc">Read from Solana mainnet</small></div>
+      <div class="lg-card__body" data-block="token"><p class="lp-loading" style="height:140px"></p></div>
+    </section>
+    <section class="lg-card" aria-labelledby="h-program">
+      <div class="lg-card__head"><h2 id="h-program" data-i18n="status.h.program">The fee splitter program</h2><small data-i18n="status.src.rpc">Read from Solana mainnet</small></div>
+      <div class="lg-card__body" data-block="program"><p class="lp-loading" style="height:140px"></p></div>
+    </section>
+    <section class="lg-card" aria-labelledby="h-multisig">
+      <div class="lg-card__head"><h2 id="h-multisig" data-i18n="status.h.multisig">The multisig that controls it</h2><small data-i18n="status.src.rpc">Read from Solana mainnet</small></div>
+      <div class="lg-card__body" data-block="multisig"><p class="lp-loading" style="height:140px"></p></div>
+    </section>
+    <section class="lg-card" aria-labelledby="h-feeshare">
+      <div class="lg-card__head"><h2 id="h-feeshare" data-i18n="status.h.feeshare">$MONEROCHAN creator fee</h2><small data-i18n="status.src.rpc">Read from Solana mainnet</small></div>
+      <div class="lg-card__body" data-block="feeshare"><p class="lp-loading" style="height:80px"></p></div>
+    </section>
+    <section class="lg-card" aria-labelledby="h-coins">
+      <div class="lg-card__head"><h2 id="h-coins" data-i18n="status.h.coins">Coins launched through the splitter</h2><small data-i18n="status.src.rpc">Read from Solana mainnet</small></div>
+      <div class="lg-card__body" data-block="coins"><p class="lp-loading" style="height:80px"></p></div>
+    </section>
+    <section class="lg-card" aria-labelledby="h-volume">
+      <div class="lg-card__head"><h2 id="h-volume" data-i18n="status.h.volume">Volume through the pad</h2><small data-i18n="status.src.gt">GeckoTerminal</small></div>
+      <div class="lg-card__body" data-block="volume"><p class="lp-loading" style="height:80px"></p></div>
+    </section>
+  </div>
+
+  <h2 class="st-group" id="progress" data-i18n="status.h.progress">In progress, not live</h2>
+  <ul class="st-todo">
+    <li><h3><span data-i18n="status.p.burns">Pad buyback burns</span> <span class="lp-pill lp-pill-planned" data-i18n="status.pill.none">Not started</span></h3><p data-i18n="status.p.burns.body">None has happened yet. The only $MONEROCHAN burns so far are pump.fun's graduation burn and small burns by holders.</p><p><a href="burns.html" data-i18n="nav.burns">Burn receipts</a></p></li>
+    <li><h3><span data-i18n="status.p.rewards">Holder rewards payouts</span> <span class="lp-pill lp-pill-testing" data-i18n="status.pill.progress">In progress</span></h3><p data-i18n="status.p.rewards.body">A launcher can pick "this coin's holders" for their share. The payout run that sends it is not live yet.</p></li>
+    <li><h3><span data-i18n="status.p.v2">Launches quoted in any token (V2)</span> <span class="lp-pill lp-pill-testing" data-i18n="status.pill.progress">In progress</span></h3><p data-i18n="status.p.v2.body">Today a coin launches against wXMR only. Launching against SOL or other tokens needs a splitter that handles them. Not deployed.</p></li>
+    <li><h3><span data-i18n="status.p.ref">Referrals</span> <span class="lp-pill lp-pill-testing" data-i18n="status.pill.progress">In progress</span></h3><p data-i18n="status.p.ref.body">Being built. No referral reward is paid today.</p></li>
+    <li><h3><span data-i18n="status.p.chat">Coin chat and XP</span> <span class="lp-pill lp-pill-testing" data-i18n="status.pill.progress">In progress</span></h3><p data-i18n="status.p.chat.body">Being built. XP is cosmetic and has no cash value.</p></li>
+    <li><h3><span data-i18n="status.p.api">Public API</span> <span class="lp-pill lp-pill-testing" data-i18n="status.pill.progress">In progress</span></h3><p data-i18n="status.p.api.body">Read-only endpoints for third-party tools. Being documented; endpoints may change until it is announced.</p></li>
+  </ul>
+
+  <h2 class="st-group" id="trust" data-i18n="status.h.trust">Trust assumptions, in plain words</h2>
+  <div class="lg-card"><div class="lg-card__body st-trust">
+    <div><h3 data-i18n="status.t.upgrade">Who can change the fee splitter's code</h3><p data-trust="upgrade" data-i18n="status.t.upgrade.static">The multisig members, together. The exact numbers load from the chain.</p></div>
+    <div><h3 data-i18n="status.t.split">Who can change the fee split</h3><p data-i18n="status.t.split.body">The same multisig, as config admin. The program makes every split or wallet change wait 48 hours on chain, and the launcher's 0.80% can never be cut. Both rules hold only as long as the program is not upgraded.</p></div>
+    <div><h3 data-i18n="status.t.token">Who can change $MONEROCHAN</h3><p data-i18n="status.t.token.body">Nobody. Mint, freeze and metadata authorities are empty on chain. Trading runs on PumpSwap, which pump.fun controls, not us.</p></div>
+    <div><h3 data-i18n="status.t.wxmr">Who controls wXMR</h3><p><span data-i18n="status.t.wxmr.body">A third-party bridge, not us. Its mint authority and reserves are the bridge operator's. We have not audited them. wXMR is a public Solana token: every trade is visible.</span> <a href="ledger.html#authorities" data-i18n="nav.ledger">Ledger</a></p></div>
+    <div><h3 data-i18n="status.t.offchain">What is off chain</h3><p data-i18n="status.t.offchain.body">This website, our API server, the Telegram bot, coin images and metadata (stored on IPFS through Pinata), and prices and volume (from DexScreener and GeckoTerminal). Who holds the keys of the liquidity and buyback wallets cannot be proven from the chain.</p></div>
+  </div></div>
+
+  <p class="lp-source-line" style="margin-top:24px"><span data-i18n="status.foot">Independent project. No affiliation with Monero, pump.fun or the wXMR bridge is implied.</span> <a href="risk.html" data-i18n="status.foot.risk">Read the risk disclosure</a>.</p>
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { mountChrome } from "./js/app.js";
+mountChrome("status.html");
+import("./js/status-page.js");
+</script>
+</body>
+</html>

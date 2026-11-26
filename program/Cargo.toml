@@ -1,0 +1,14 @@
+﻿[workspace]
+resolver = "2"
+members = ["mcp-vault"]
+
+[profile.release]
+# Size over speed: every byte of the program costs rent on deploy.
+opt-level = 3   # integer: cargo only accepts the strings "s" and "z"
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[workspace.dependencies]
+pinocchio = "0.8.3"
+solana-program = "1.18"

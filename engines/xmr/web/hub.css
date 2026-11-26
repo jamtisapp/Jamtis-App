@@ -1,0 +1,100 @@
+/* The coin page as a trading hub (web/token.html, web/js/trade.js): chart,
+   trades and pressure on the left, the Buy | Sell box and holdings on the
+   right; one column on a phone, where the trade box is the bottom sheet. */
+
+.xp-hub { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.xp-hub-main, .xp-hub-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.xp-hub > * > .panel { margin: 0; }
+.xp-hub { margin: 16px 0; }
+@media (min-width: 1024px) {
+  .xp-hub { grid-template-columns: minmax(0, 1fr) minmax(330px, 400px); align-items: start; }
+  .xp-hub-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+}
+
+/* Buy | Sell switch at the top of the trade box. */
+.xp-app .xp-tradeseg { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 14px; width: 100%; }
+.xp-app .xp-tradeseg button { min-height: 44px; font-size: 15px; }
+.xp-app .xp-tradeseg button[data-side="sell"][aria-pressed="true"] { background: var(--bad); color: #000; }
+.xp-app button.primary.xp-sell-go { background: var(--bad); border-color: var(--bad); color: #000; }
+.xp-app button.primary.xp-sell-go:disabled { opacity: .5; }
+.xp-sellhold { margin: 0 0 10px; color: var(--dim); }
+.xp-sellhold b { color: var(--ink); font-variant-numeric: tabular-nums; }
+#sellpane label { display: block; }
+
+/* Tabs: Trades | Holders | Your activity. */
+.xp-tabs { display: flex; gap: 4px; margin: 0 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.xp-app .xp-tabs button {
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px; margin-bottom: -1px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+  color: var(--dim); font-weight: 700;
+}
+.xp-app .xp-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+@media (hover: hover) { .xp-app .xp-tabs button:hover { color: var(--ink); background: none; } }
+.xp-hubtabs [role="tabpanel"] { min-width: 0; }
+
+/* The trade feed: one dense row per fill. */
+.xp-feed { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; scrollbar-width: thin; }
+.xp-feed li {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 64px; gap: 8px; align-items: baseline;
+  padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.xp-feed li.muted, .xp-feed li.xp-feed-empty { display: block; border: 0; }
+.xp-feed li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xp-feed .xp-feed-head { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.xp-feed .xp-side-buy { color: var(--good); font-weight: 750; }
+.xp-feed .xp-side-sell { color: var(--bad); font-weight: 750; }
+.xp-feed .xp-feed-age { text-align: right; color: var(--dim); }
+.xp-feed-note { margin: 10px 0 0; font-size: 12px; }
+@media (max-width: 560px) {
+  .xp-feed li { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 52px; }
+  .xp-feed .xp-feed-px { display: none; }
+}
+
+/* Buy / sell pressure, ported from the terminal. */
+.xp-press-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.xp-press-top h2 { margin: 0; font-size: 16px; }
+.xp-press-win { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 9px; }
+.xp-app .xp-press-win button { min-height: 36px; min-width: 44px; padding: 0 8px; border: 0; border-radius: 7px; background: none; color: var(--dim); font-weight: 700; font-size: 13px; }
+.xp-app .xp-press-win button[aria-pressed="true"] { background: var(--panel-2, #141414); color: var(--ink); }
+#pressbody { display: grid; gap: 12px; }
+.xp-press .pf-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.xp-press .pf-top > div { display: grid; gap: 2px; min-width: 0; }
+.xp-press .pf-top .k { font-size: 12px; color: var(--dim); }
+.xp-press .pf-top b { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xp-press .pf-pair { display: grid; gap: 5px; }
+.xp-press .pf-pair-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.xp-press .pf-pair-row span { white-space: nowrap; }
+.xp-press .pf-buy, .xp-press .pf-buy b { color: var(--good); }
+.xp-press .pf-sell, .xp-press .pf-sell b { color: var(--bad); }
+.xp-press .pf-bar { display: flex; gap: 3px; height: 6px; }
+.xp-press .pf-bar i { display: block; height: 100%; border-radius: 3px; min-width: 2px; transition: width .3s ease; }
+.xp-press .pf-bar-buy { background: var(--good); }
+.xp-press .pf-bar-sell { background: var(--bad); }
+.xp-press .pf-note { margin: 0; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .xp-press .pf-bar i { transition: none; } }
+
+/* 24h and total volume in the coin header. */
+.xp-hubstats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 13px; color: var(--dim); }
+.xp-hubstats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.xp-hubstats .up { color: var(--good); }
+.xp-hubstats .down { color: var(--bad); }
+
+/* Phone: Buy and Sell bars side by side above the tab bar. */
+@media (max-width: 760px) {
+  body:has(#sellbar:not([hidden])) #buybar { right: calc(50% + 5px); }
+  .xp-buybar.xp-sellbar { left: calc(50% + 5px); background: var(--bad); }
+  #buybox.xp-buysheet-open .buttons:has(#sellbtn) {
+    position: sticky; bottom: 0; z-index: 2; margin: 16px -16px 0; padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 12px);
+    background: var(--bg); box-shadow: 0 -10px 20px var(--bg);
+  }
+  #buybox.xp-buysheet-open .xp-tradeseg { margin-right: 60px; width: auto; }
+  .xp-press .pf-top b { font-size: 14px; }
+}
+
+/* Editable quick buttons */
+.xp-quick-edit { margin: 6px 0 0 auto; display: block; min-height: 28px; padding: 0 10px; font-size: 13px; border-radius: 8px; background: transparent; border: 1px solid var(--line); color: var(--dim); }
+.xp-quick-edit:hover { color: var(--ink); border-color: var(--accent); }
+.xp-quick-editor { display: grid; gap: 8px; margin-top: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.xp-quick-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.xp-quick-inputs input { min-width: 0; padding: 8px; text-align: center; }
+.xp-quick-actions { display: flex; justify-content: flex-end; gap: 8px; }

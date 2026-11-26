@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Security — jamtis</title>
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/account.css" />
+</head>
+<body class="ac-app">
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>The security page needs JavaScript.</strong> Every change is signed by your recovery key in this browser, from this site only.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/wallet.html">Wallet</a>
+      <a href="/account.html">Account</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <section class="panel" id="off" hidden aria-labelledby="offhead">
+    <h2 id="offhead">Account protections are not on here</h2>
+    <p class="ac-lead">This server does not offer payout protections. Your recovery key alone controls your money: keep it written down and private.</p>
+  </section>
+
+  <p class="panel ac-empty" id="loading">Loading…</p>
+
+  <div id="page" hidden>
+    <section class="panel" aria-labelledby="scorehead">
+      <p class="xp-kicker">Security</p>
+      <h2 id="scorehead">How safe is your money?</h2>
+      <div class="ac-score" id="score"></div>
+      <ul class="ac-checklist" id="checklist"></ul>
+    </section>
+
+    <section class="panel" id="protect" aria-labelledby="protecthead">
+      <h2 id="protecthead">Protections</h2>
+      <div id="protectbody"></div>
+      <p class="status" id="protectstatus" role="status" hidden></p>
+    </section>
+
+    <section class="panel" id="twofa" aria-labelledby="twofahead">
+      <h2 id="twofahead">Second factor for payouts</h2>
+      <div id="twofabody"></div>
+      <p class="status" id="twofastatus" role="status" hidden></p>
+    </section>
+
+    <section class="panel" id="allow" aria-labelledby="allowhead">
+      <h2 id="allowhead">Allowed payout addresses</h2>
+      <div id="allowbody"></div>
+      <p class="status" id="allowstatus" role="status" hidden></p>
+    </section>
+
+    <section class="panel" id="limitbox" aria-labelledby="limithead">
+      <h2 id="limithead">Daily payout limit</h2>
+      <div id="limitbody"></div>
+      <p class="status" id="limitstatus" role="status" hidden></p>
+    </section>
+
+    <section class="panel" id="pending" aria-labelledby="pendinghead">
+      <h2 id="pendinghead">Waiting changes</h2>
+      <p class="ac-lead">Anything that makes your account weaker waits before it applies, so you have time to stop it. Cancelling needs no code.</p>
+      <ul class="ac-list" id="pendinglist"></ul>
+      <p class="status" id="pendingstatus" role="status" hidden></p>
+    </section>
+
+    <section class="panel" id="phish" aria-labelledby="phishhead">
+      <h2 id="phishhead">Anti-phishing code</h2>
+      <div id="phishbody"></div>
+      <p class="status" id="phishstatus" role="status" hidden></p>
+    </section>
+
+    <section class="panel" id="sessions" aria-labelledby="sessionshead">
+      <h2 id="sessionshead">Where you are signed in</h2>
+      <div id="sessionsbody"></div>
+      <p class="status" id="sessionsstatus" role="status" hidden></p>
+    </section>
+
+    <section class="panel" id="alerts" aria-labelledby="alertshead">
+      <h2 id="alertshead">Alerts</h2>
+      <div id="alertsbody"></div>
+      <p class="status" id="alertsstatus" role="status" hidden></p>
+    </section>
+
+    <section class="ac-freeze" id="freezebox" aria-labelledby="freezehead">
+      <div>
+        <h2 id="freezehead">I think I’m hacked</h2>
+        <p id="freezetext">Freeze stops every payout, claim and sale from your account at once. No code needed.</p>
+      </div>
+      <button type="button" id="freeze">Freeze my account</button>
+      <p class="status" id="freezestatus" role="status" hidden></p>
+    </section>
+  </div>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/security.js"></script>
+</body>
+</html>

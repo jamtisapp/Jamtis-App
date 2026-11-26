@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>jamtis help · Search docs and check a transaction</title>
+<meta name="description" content="Search the jamtis docs, check a Solana transaction in plain words, and fix common issues with swaps, launches and wallets.">
+<link rel="canonical" href="/jamtis/help.html">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/help.css">
+<script src="js/boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#content" data-i18n="nav.skip">Skip to content</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="jamtis home" data-i18n-attr="aria-label:nav.home"><img src="mark.svg" alt="" width="22" height="22">jamtis<span class="tag" data-i18n="hp.tag">Help</span></a>
+    <nav class="navlinks" aria-label="Main" data-i18n-attr="aria-label:nav.main"><a href="app.html#markets" data-i18n="nav.markets">Markets</a><a href="app.html#swap" data-i18n="nav.swap">Swap</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="help.html" aria-current="page" data-i18n="hp.tag">Help</a></nav>
+    <a class="btn primary" href="app.html#markets" data-i18n="nav.openApp">Open app</a>
+  </div>
+</header>
+
+<div class="hp-safe" role="note"><div class="in"><span data-g="proof"></span><p><b data-i18n="dc.noDm">jamtis support will never DM you or ask for your seed phrase.</b> <span data-i18n="hp.safe2">Anyone who does is a scammer. Nobody needs your seed phrase to fix anything.</span></p></div></div>
+
+<main id="content" class="hp">
+  <section class="hp-col hp-find" aria-labelledby="h-find">
+    <h1 id="h-find"><span data-i18n="hp.h1">How can we help?</span></h1>
+    <div class="hp-search">
+      <span data-g="search"></span>
+      <label for="hq" class="vh" data-i18n="hp.searchL">Search the docs</label>
+      <input id="hq" class="inp" type="search" autocomplete="off" spellcheck="false" placeholder="Search the docs: fees, privacy, wXMR…" data-i18n-attr="placeholder:hp.searchP" role="combobox" aria-expanded="false" aria-controls="hres" aria-autocomplete="list">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <p class="hp-hint muted" id="hhint" aria-live="polite" data-i18n="hp.hint">Type to search every docs page. ↑ ↓ to move, Enter to open.</p>
+    <ul id="hres" class="hp-res" role="listbox" aria-label="Search results" data-i18n-attr="aria-label:hp.results"></ul>
+    <div class="hp-quick" id="hquick">
+      <span class="eyebrow" data-i18n="hp.popular">Popular</span>
+      <div class="hp-chips"><button type="button" class="pill" data-q="fees">fees</button><button type="button" class="pill" data-q="who sees">who sees</button><button type="button" class="pill" data-q="seed phrase">seed phrase</button><button type="button" class="pill" data-q="swap stuck">swap stuck</button><button type="button" class="pill" data-q="launch">launch</button><button type="button" class="pill" data-q="wXMR">wXMR</button></div>
+    </div>
+  </section>
+
+  <section class="hp-col hp-tx surface" aria-labelledby="h-tx">
+    <h2 id="h-tx"><span data-i18n="hp.txH">Check my transaction</span></h2>
+    <p class="muted" data-i18n="hp.txP">Paste a Solana transaction signature. We read its status from Solana mainnet; nothing is sent or signed.</p>
+    <form id="txf" class="hp-txf" novalidate>
+      <label for="txi" class="vh" data-i18n="hp.txL">Transaction signature</label>
+      <input id="txi" class="inp n" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="5h3k…  (Solana signature or Monero tx id)" data-i18n-attr="placeholder:hp.txPh" aria-describedby="txo">
+      <button class="btn primary" type="submit" id="txb" data-i18n="hp.txB">Check</button>
+    </form>
+    <div id="txo" class="hp-out" aria-live="polite"></div>
+  </section>
+
+  <section class="hp-col hp-issues" aria-labelledby="h-iss">
+    <h2 id="h-iss"><span data-i18n="hp.issH">Common issues</span></h2>
+    <div class="hp-acc">
+      <details name="iss">
+        <summary data-i18n="hp.i1">My swap is stuck</summary>
+        <div>
+          <p data-i18n="hp.i1p">Swaps run on ChangeNOW. Most wait for confirmations on the sending chain; XMR needs about 10 blocks (≈20 min). If ChangeNOW holds a swap for checks, the funds are with them, not lost.</p>
+          <form class="hp-cn" id="cnf" novalidate><label for="cni" class="vh" data-i18n="hp.cnL">ChangeNOW swap ID</label><input id="cni" class="inp n" placeholder="ChangeNOW swap ID" data-i18n-attr="placeholder:hp.cnL" autocomplete="off" spellcheck="false"><button class="btn" type="submit" data-i18n="hp.cnB">Open status</button></form>
+          <p class="sm"><a class="lnk" href="https://changenow.io/faq" target="_blank" rel="noopener noreferrer" data-i18n="hp.cnS">ChangeNOW support</a> · <a class="lnk" href="docs.html#swap" data-i18n="hp.readSwap">How Swap works</a></p>
+        </div>
+      </details>
+      <details name="iss">
+        <summary data-i18n="hp.i2">My launch or trade failed</summary>
+        <div>
+          <p data-i18n="hp.i2p">Every launch and trade is simulated before you sign. When the simulation fails, nothing is sent and you pay nothing. The usual reasons:</p>
+          <ul>
+            <li data-i18n-html="hp.i2a"><b>Not enough SOL.</b> A launch needs SOL for rent and network fees on top of any first buy.</li>
+            <li data-i18n-html="hp.i2b"><b>Price moved.</b> The curve moved past your slippage. Retry, or raise slippage a little.</li>
+            <li data-i18n-html="hp.i2c"><b>Expired.</b> The review sat open too long and the blockhash expired. Start again.</li>
+            <li data-i18n-html="hp.i2d"><b>Rejected in wallet.</b> You closed or declined the wallet prompt. Nothing happened.</li>
+          </ul>
+          <p class="sm"><a class="lnk" href="docs.html#launch" data-i18n="hp.readLaunch">How launching works</a></p>
+        </div>
+      </details>
+      <details name="iss">
+        <summary data-i18n="hp.i3">My wallet won't connect</summary>
+        <div>
+          <ul>
+            <li data-i18n="hp.i3a">Use Phantom or Solflare, unlocked, on Solana mainnet.</li>
+            <li data-i18n="hp.i3b">On a phone, open jamtis inside the wallet's own browser.</li>
+            <li data-i18n="hp.i3c">Allow pop-ups for this site, then reload and press Connect again.</li>
+            <li data-i18n="hp.i3d">Still stuck? Disconnect jamtis in the wallet's connected-apps list and reconnect.</li>
+          </ul>
+        </div>
+      </details>
+      <details name="iss">
+        <summary data-i18n="hp.i4">I don't see my coins</summary>
+        <div>
+          <p data-i18n="hp.i4p">Paste the signature above. If it says Finalized, the tokens are in your wallet; some wallets hide new tokens until you add them by mint address. Portfolio in the app reads balances straight from Solana.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span data-i18n="hm.foot">Not affiliated with the Monero Project. Coins can go to zero. Nothing here is advice.</span>
+    <nav aria-label="Footer"><a href="index.html" data-i18n="dc.home">Home</a><a href="app.html" data-i18n="nav.openApp">Open app</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="docs.html#safety" data-i18n="doc.safety">Safety</a></nav>
+    <div class="prefs"><button type="button" data-pick="theme"><span data-g="theme"></span><span data-pick-label="theme">Dark</span></button><button type="button" data-pick="lang"><span data-g="globe"></span><span data-pick-label="lang">English</span></button></div>
+  </div>
+</footer>
+<script type="module" src="js/help.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* Floating chat window (js/chat-dock.js). Desktop: a bubble bottom-right and a
+   380x560 panel above it. Phones (<=760px): a full-height bottom sheet opened from the
+   bottom-bar Chat tab; the bubble is hidden there. */
+.chatdock__bubble{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;border:1px solid #ff660066;background:var(--lp-orange);color:#111;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px #0008;transition:transform .16s ease}
+.chatdock__bubble:hover{transform:translateY(-2px)}
+.chatdock__bubble:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.chatdock__bubble svg{width:26px;height:26px;stroke-width:2}
+.chatdock__bubble[hidden]{display:none}
+.chatdock__badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:#111;font:800 12px/22px system-ui;text-align:center;box-shadow:0 0 0 2px var(--lp-bg)}
+.chatdock__badge[hidden]{display:none}
+
+.chatdock{position:fixed;right:20px;bottom:88px;z-index:61;width:380px;height:560px;max-height:calc(100vh - 110px);display:flex;flex-direction:column;background:var(--lp-panel);border:1px solid var(--lp-line);border-radius:16px;box-shadow:0 24px 60px #000b;overflow:hidden}
+.chatdock[hidden]{display:none}
+.chatdock.is-min{height:auto;bottom:20px}
+.chatdock.is-min .chatdock__tabs,.chatdock.is-min .chatdock__body{display:none}
+.chatdock__bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--lp-line);background:var(--lp-raised);cursor:default;user-select:none}
+.chatdock__title{font-size:14px;letter-spacing:-.01em}
+.chatdock__barbtns{display:flex;gap:2px}
+.chatdock__icon{appearance:none;border:0;background:none;color:var(--lp-muted);width:44px;height:44px;border-radius:10px;font:600 20px/1 system-ui;cursor:pointer}
+.chatdock__icon:hover{background:#ffffff12;color:var(--lp-ink)}
+.chatdock :focus-visible{outline-offset:2px}
+
+.chatdock__tabs{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--lp-line);flex:none}
+.chatdock__tab{appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--lp-line);background:none;color:var(--lp-muted);font:650 12.5px system-ui;cursor:pointer;white-space:nowrap}
+.chatdock__tab[aria-selected="true"]{background:var(--lp-orange);border-color:var(--lp-orange);color:#111}
+.chatdock__tab.is-here:not([aria-selected="true"]){border-color:#ff660088;color:var(--lp-ink)}
+.chatdock__count{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--lp-orange);color:#111;font:800 11px/18px system-ui;text-align:center}
+.chatdock__tab[aria-selected="true"] .chatdock__count{background:#111;color:#fff}
+
+.chatdock__body{flex:1;min-height:0;display:flex}
+.chatdock__room{flex:1;min-height:0;display:flex!important;flex-direction:column;margin:0!important}
+.chatdock__room .chat__head{padding:8px 12px;flex:none}
+.chatdock__room .chat__list{flex:1;max-height:none;min-height:0;overscroll-behavior:contain}
+.chatdock__room .chat__msg{padding:7px 12px}
+.chatdock__room .chat__form{padding:10px 12px 12px;flex:none}
+.chatdock__room .chat__emoji{display:none}
+.chatdock__room .chat__input{min-height:44px}
+.chatdock__room .chat__act{font-size:12px}
+.chatdock__room .chat__live{font-size:11px}
+.chatdock__roomname{font-weight:700;font-size:13px}
+
+.chatdock__coin{display:flex;align-items:center;gap:8px;min-width:0}
+.chatdock__coinimg{width:28px;height:28px;border-radius:50%;background:var(--lp-raised);overflow:hidden;flex:none}
+.chatdock__coinimg img{width:100%;height:100%;object-fit:cover;display:block}
+.chatdock__coinname{font-weight:700;font-size:13px;color:var(--lp-ink)!important;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chatdock__copy{appearance:none;flex:none;border:1px solid var(--lp-line);background:none;color:var(--lp-muted);font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;min-height:32px;padding:0 8px;border-radius:8px;cursor:pointer}
+.chatdock__copy:hover{color:var(--lp-ink);border-color:var(--lp-muted)}
+
+.chat__avatar{--av:20;width:24px;height:24px;flex:none;align-self:center;border-radius:50%;display:inline-grid;place-items:center;background:hsl(var(--av) 55% 32%);color:#fff;font:800 12px system-ui}
+.chat__avatar.is-handle{box-shadow:0 0 0 2px #2aabee}
+.chat__meta{align-items:center}
+
+.chatdock__tg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px}
+.chatdock__or{font-size:12px;color:var(--lp-muted)}
+
+/* Phones: full-height sheet above the bottom bar. */
+@media(max-width:760px){
+  .chatdock{left:0;right:0;bottom:64px;top:max(6vh,env(safe-area-inset-top));width:auto;height:auto;max-height:none;border-radius:16px 16px 0 0;border-bottom:0}
+  .chatdock.is-min{top:auto}
+  .chatdock__bubble{display:none}
+  html.chatdock-sheet-open,html.chatdock-sheet-open body{overflow:hidden}
+  .chatdock__tab{min-height:40px}
+  .chatdock__copy{min-height:40px}
+  /* Minimised, the bar sits on top of the tab bar: keep the page end and the guide button clear of it. */
+  html.lp-tabbar-on.chatdock-min-phone .lp-app{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+  html.lp-tabbar-on.chatdock-min-phone .guide-reopen{bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.chatdock__bubble{transition:none}}
+/* The guide's floating button sits where the sheet's composer is; hide it while the chat is open. */
+html.chatdock-sheet-open .guide-reopen,html.chatdock-sheet-open .guide{display:none}

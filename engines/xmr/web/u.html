@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Profile · jamtis</title>
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/social.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Profiles load in your browser, from this site only; nothing loads from anywhere else.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/directory.html">Spend XMR</a>
+      <a href="/wallet.html">Wallet</a>
+    </nav>
+  </header>
+
+  <main class="up-main">
+    <section class="panel up-card" id="profile" aria-live="polite">
+      <p class="muted">Loading…</p>
+    </section>
+    <p class="up-actions" id="actions"></p>
+    <p class="small muted up-about">One profile on the pad and in Monero World. A profile never shows a wallet address, balance, position or profit; the team will never DM you first asking for seeds or funds.</p>
+  </main>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/profile.js"></script>
+</body>
+</html>

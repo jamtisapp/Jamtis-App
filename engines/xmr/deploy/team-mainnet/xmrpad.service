@@ -1,0 +1,42 @@
+[Unit]
+Description=xmrpad team-only mainnet book
+After=network-online.target monerod.service monero-wallet-rpc.service universe-social.service
+Wants=network-online.target monero-wallet-rpc.service universe-social.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=xmrpad
+Group=xmrpad
+WorkingDirectory=/opt/xmrpad/current
+EnvironmentFile=/etc/xmrpad/book.env
+# Seed 0.1. Change to 0.4 with the three caps before first boot if approved.
+# After the deliberate cap-lowering drill, remove --seed 0.1 (not the checker).
+ExecStartPre=/usr/local/bin/node tools/deploy-preflight.mjs --env-file /etc/xmrpad/book.env --seed 0.1
+ExecStart=/usr/local/bin/node server/index.js
+Restart=on-failure
+RestartSec=30
+TimeoutStartSec=180
+TimeoutStopSec=120
+UMask=0077
+LimitNOFILE=65536
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/xmrpad
+ReadOnlyPaths=/etc/xmrpad
+
+[Install]
+WantedBy=multi-user.target

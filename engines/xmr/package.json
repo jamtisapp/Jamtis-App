@@ -1,0 +1,21 @@
+{
+  "name": "xmrpad",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Shielded bonding-curve token markets settled in Monero. Off-chain ledger, on-chain XMR settlement.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "guard": "node tools/load-guard.mjs",
+    "stack": "node tools/stack.mjs status",
+    "stack:stop": "node tools/stack.mjs stop",
+    "sim": "node sim/run.mjs",
+    "sim:all": "node sim/run.mjs all",
+    "test": "node --import ./test/setup.mjs --test test/*.test.js test/attack/*.test.mjs test/protections-*.test.mjs test/accounts-*.test.mjs test/pairs-*.test.mjs test/balances-*.test.mjs test/slippage-*.test.mjs test/autocompound-*.test.mjs test/swap-*.test.mjs test/classic-chart.test.mjs",
+    "check": "node --check server/index.js && node --import ./test/setup.mjs --test test/*.test.js test/attack/*.test.mjs test/protections-*.test.mjs test/accounts-*.test.mjs"
+  }
+}

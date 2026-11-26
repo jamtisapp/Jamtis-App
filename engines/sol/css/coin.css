@@ -1,0 +1,593 @@
+/* Coin page only. app.css and launchpad.css stay untouched. */
+
+.coin-page {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr) 312px;
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 30px;
+}
+
+/* ---------------------------------------------------------------- left column */
+
+.coin-side {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Grid children default to min-width:auto, which let the chart panel push
+   past its column and sit under the docked trade box. */
+.coin-side > *,
+.coin-main > * {
+  min-width: 0;
+}
+
+.coin-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  padding: 9px;
+  background: #ff6600;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 3px #000;
+}
+
+.coin-art__img {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  border-radius: 2px;
+  color: #ff6600;
+  font: 800 44px/1 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  overflow: hidden;
+}
+
+.coin-art__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coin-art .lp-badge {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+
+.coin-id {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.coin-id h1 {
+  font-size: 27px;
+  font-weight: 760;
+  letter-spacing: -.5px;
+  margin: 0;
+}
+
+.coin-id__name {
+  font-size: 13px;
+  color: var(--lp-muted);
+  margin: 3px 0 0;
+}
+
+.coin-mint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  min-width: 0;
+}
+
+.coin-mint code {
+  font: 600 11.5px/1.4 ui-monospace, Consolas, monospace;
+  color: #d7d7d7;
+  background: #141414;
+  border: 1px solid var(--lp-line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.coin-copy {
+  flex: none;
+  appearance: none;
+  border: 1px solid var(--lp-line);
+  background: #232323;
+  color: var(--lp-ink);
+  border-radius: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  font: 700 10.5px/1 system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.coin-copy:hover {
+  border-color: #ff6600;
+  color: #ff6600;
+}
+
+.coin-copy[data-done="1"] {
+  border-color: #ff6600;
+  color: #ff6600;
+}
+
+.coin-curve {
+  display: grid;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.coin-curve small {
+  font-size: 11.5px;
+  color: #cacaca;
+}
+
+.coin-note {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #d2d2d2;
+  margin: 0;
+}
+
+.coin-stats {
+  display: grid;
+  gap: 1px;
+  background: var(--lp-line);
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.coin-stats > div {
+  background: var(--lp-panel);
+  padding: 11px 14px;
+  display: grid;
+  gap: 3px;
+}
+
+.coin-stats dt {
+  font: 700 9.5px/1.3 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #adadad;
+}
+
+.coin-stats dd {
+  margin: 0;
+  font: 700 17px/1.2 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+
+.coin-stats dd.up {
+  color: #8cf5c4;
+}
+
+.coin-stats dd.down {
+  color: #ff453a;
+}
+
+.coin-stats dd .thin {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lp-muted);
+  letter-spacing: 0;
+}
+
+.coin-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.coin-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--lp-line);
+  border-radius: 8px;
+  background: #202020;
+  color: #e4e4e4;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.coin-links a:hover {
+  border-color: #ff6600;
+  color: #ff6600;
+}
+
+.coin-source {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #9a9a9a;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ centre column */
+
+.coin-main {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.coin-main .panel {
+  margin: 0;
+}
+
+/* The chart header row is the widest thing in this column: let the interval
+   buttons wrap instead of forcing the panel wider than its track. */
+.coin-main .chart__head {
+  flex-wrap: wrap;
+}
+
+.coin-main .chart__ranges {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.coin-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--lp-line);
+  padding: 0 2px;
+}
+
+.coin-tabs button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--lp-muted);
+  font: 700 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+  padding: 12px 2px 11px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  min-height: 44px;
+}
+
+.coin-tabs button[aria-selected="true"] {
+  color: var(--lp-ink);
+  border-bottom-color: #ff6600;
+}
+
+.coin-tabs button:hover {
+  color: #dcdcdc;
+}
+
+.coin-trades-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--lp-line);
+  border-radius: 12px;
+}
+
+.coin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.coin-table th,
+.coin-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--lp-line);
+  white-space: nowrap;
+}
+
+.coin-table thead th {
+  font: 700 9.5px/1.3 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #adadad;
+  background: #1a1a1a;
+}
+
+.coin-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.coin-table tbody tr:hover {
+  background: #232323;
+}
+
+.coin-table .num {
+  font-variant-numeric: tabular-nums;
+}
+
+.coin-table .buy {
+  color: #8cf5c4;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.coin-table .sell {
+  color: #ff453a;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.coin-table a {
+  color: #cfcfcf;
+  text-decoration: none;
+  border-bottom: 1px dotted #5c5c5c;
+}
+
+.coin-table a:hover {
+  color: #ff6600;
+  border-bottom-color: #ff6600;
+}
+
+.coin-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #ff6600;
+  color: #ff6600;
+  font: 800 9px/1.5 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.coin-tag--quiet {
+  border-color: #5c5c5c;
+  color: #c4c4c4;
+}
+
+.coin-more {
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+}
+
+.coin-panel-foot {
+  padding: 11px 14px;
+  border-top: 1px solid var(--lp-line);
+  font-size: 10.5px;
+  color: #9a9a9a;
+}
+
+/* ------------------------------------------------------------- right column */
+
+.coin-dock {
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 88px;
+}
+
+.coin-box {
+  border: 1px solid var(--lp-line);
+  border-radius: 14px;
+  background: var(--lp-panel);
+  padding: 16px;
+  display: grid;
+  gap: 13px;
+}
+
+.coin-box h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.coin-box p {
+  margin: 0;
+}
+
+.coin-box .lp-window {
+  width: 100%;
+}
+
+.coin-box .lp-window button {
+  flex: 1;
+  min-height: 40px;
+}
+
+.coin-route {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: #c9c9c9;
+}
+
+.coin-route b {
+  color: #ff6600;
+  font-weight: 700;
+}
+
+.coin-amount {
+  display: grid;
+  gap: 8px;
+}
+
+.coin-amount label {
+  font: 700 9.5px/1.3 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #adadad;
+}
+
+.coin-amount input {
+  width: 100%;
+  background: #171717;
+  color: var(--lp-ink);
+  border: 1px solid #4a4a4a;
+  border-radius: 9px;
+  padding: 13px;
+  font: 600 17px/1.2 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  min-height: 50px;
+}
+
+.coin-amount input::placeholder {
+  color: #6f6f6f;
+}
+
+.coin-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.coin-presets button {
+  appearance: none;
+  border: 1px solid var(--lp-line);
+  background: #232323;
+  color: #dcdcdc;
+  border-radius: 7px;
+  min-height: 34px;
+  font: 600 12px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.coin-presets button:hover {
+  border-color: #ff6600;
+  color: #ff6600;
+}
+
+.coin-cta {
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+/* Stated explicitly so the contrast does not depend on a cascade elsewhere. */
+.coin-box .lp-button-soft {
+  background: #2f2f2f;
+  border-color: #4d4d4d;
+  color: #f2f2f2;
+}
+
+.coin-fee {
+  border: 1px dashed #4a4a4a;
+  border-radius: 14px;
+  background: #1b1b1b;
+  padding: 15px 16px;
+  display: grid;
+  gap: 7px;
+}
+
+.coin-fee h2 {
+  font: 700 9.5px/1.3 var(--lp-font-num, ui-monospace), ui-monospace, Consolas, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #adadad;
+  margin: 0;
+}
+
+.coin-fee p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #d2d2d2;
+}
+
+.coin-holders-foot {
+  padding: 12px 14px;
+  border-top: 1px solid var(--lp-line);
+  font-size: 10.5px;
+  color: #9a9a9a;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1240px) {
+  .coin-page {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .coin-dock {
+    grid-column: 1 / -1;
+    position: static;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .coin-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .coin-side {
+    grid-template-columns: 128px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .coin-side--art .coin-art {
+    width: 128px;
+  }
+
+  .coin-side--wide {
+    grid-column: 1 / -1;
+  }
+
+  .coin-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .coin-dock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .coin-id h1 {
+    font-size: 23px;
+  }
+
+  .coin-table th,
+  .coin-table td {
+    padding: 9px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-copy,
+  .coin-presets button,
+  .coin-links a {
+    transition: none;
+  }
+}
+/* i18n: longer languages (Russian, German, Vietnamese) must never widen the dock
+   past its 312px track. Children may shrink and long words wrap. */
+.coin-dock{grid-template-columns:minmax(0,1fr)}
+.coin-dock>*,.coin-box>*{min-width:0}
+.coin-box .lp-window button{min-width:0;white-space:normal}
+.coin-dock,.coin-side{overflow-wrap:anywhere}
+.chart__px b{white-space:nowrap}
+/* 1241-1440px: the chart and trades column was the narrowest of the three and clipped
+   the trades table. Slimmer side columns give it the room. */
+@media (min-width: 1241px) and (max-width: 1440px) {
+  .coin-page { grid-template-columns: 270px minmax(0, 1fr) 292px; }
+  .coin-table th, .coin-table td { padding: 9px 9px; }
+}
+/* Last-price tag on the chart: white on the sell red was 3.7:1; dark ink is 5.6:1 and
+   stays readable on the buy green too. */
+.vx-root .last { color: #111 !important; }

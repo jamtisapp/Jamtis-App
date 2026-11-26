@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Jamtis</title>
+  <g fill="#ff6600">
+    <path d="M6 6h52L34 30H6z"/>
+    <path d="M58 14v44H6V36h12v4c0 6 3 9 9 9 7 0 11-4 11-11v-4z"/>
+  </g>
+</svg>

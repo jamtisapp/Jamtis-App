@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>jamtis docs · Markets, fees, limits and safety</title>
+<meta name="description" content="How jamtis works: markets, launching a coin, trading, swaps, all-in fees, who sees what, rewards, native Monero and how to verify us.">
+<link rel="canonical" href="/jamtis/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis">
+<meta property="og:title" content="jamtis docs · markets, fees, limits and safety">
+<meta property="og:description" content="What works today, what it costs all-in, and who sees every trade.">
+<meta property="og:url" content="/jamtis/docs.html">
+<meta property="og:image" content="/jamtis/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="jamtis: who sees this trade? Before you sign, you know.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="jamtis docs · markets, fees, limits and safety">
+<meta name="twitter:description" content="What works today, what it costs all-in, and who sees every trade.">
+<meta name="twitter:image" content="/jamtis/og.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/ui.css">
+<script src="js/boot.js"></script>
+<style>
+  :root { --top: 64px; --side: 260px; --rail: 232px; }
+  html { scroll-padding-top: calc(var(--top) + 24px); }
+  body { font-size: 15px; line-height: 1.65; background-image: var(--bg-tex); }
+  code, .mono { font-family: var(--mono); }
+  code { font-size: 12.5px; color: var(--ink); background: var(--l2); border: 1px solid var(--hair); border-radius: var(--r-in); padding: 1px 6px; overflow-wrap: anywhere; }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 30; background: var(--glass); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border-bottom: 1px solid var(--hair); }
+  .bar { max-width: 1440px; margin: 0 auto; padding: 0 32px; height: var(--top); display: flex; align-items: center; gap: 20px; }
+  .brand .tag { font: var(--w5) var(--fs-11)/1 var(--mono); letter-spacing: var(--track-caps); color: var(--ink-3); text-transform: uppercase; padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--hair-2); }
+  .navlinks { display: flex; gap: 2px; margin-left: auto; font-size: var(--fs-14); color: var(--ink-2); }
+  .navlinks a { display: inline-flex; align-items: center; height: 40px; padding: 0 10px; border-radius: var(--r-ctl); font-weight: var(--w5); }
+  .navlinks a:hover, .navlinks a[aria-current] { color: var(--ink); background: var(--l2); }
+  .strip { border-bottom: 1px solid var(--hair); background: var(--l1); }
+  .strip .in { max-width: 1440px; margin: 0 auto; padding: 10px 32px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: var(--fs-13); color: var(--ink-2); }
+  .en-only[hidden] { display: none; }
+
+  /* three columns */
+  .layout { max-width: 1440px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: var(--side) minmax(0, 1fr) var(--rail); gap: 48px; }
+  aside.side { position: sticky; top: var(--top); align-self: start; height: calc(100vh - var(--top)); overflow: auto; padding: 28px 8px 40px 0; border-right: 1px solid var(--hair); scrollbar-width: thin; }
+  .side-h { display: block; margin: 0 0 12px; }
+  .search { position: relative; margin: 0 16px 22px 0; }
+  .search input { width: 100%; height: 40px; background: var(--l1); border: 1px solid var(--hair-2); border-radius: var(--r-ctl); color: var(--ink); font: 14px var(--sans); padding: 0 40px 0 34px; outline: none; }
+  .search input:focus { border-color: var(--acc); }
+  .search .g { position: absolute; left: 11px; top: 12px; width: 16px; height: 16px; color: var(--ink-3); }
+  .search kbd { position: absolute; right: 8px; top: 9px; font: 11px var(--mono); color: var(--ink-3); border: 1px solid var(--hair-2); border-radius: var(--r-in); padding: 2px 6px; background: var(--l2); }
+  .navgrp { margin: 0 16px 22px 0; }
+  .navgrp h3 { margin: 0 0 6px; padding-left: 10px; }
+  .navgrp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  .navgrp a { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border-radius: var(--r-ctl); font-size: 14px; color: var(--ink-2); border-left: 2px solid transparent; transition: background-color var(--d1), color var(--d1); }
+  .navgrp a span:first-child { flex: 1; min-width: 0; }
+  .navgrp a .g { width: 14px; height: 14px; color: var(--ink-3); opacity: .7; transition: transform var(--d2) var(--ease); }
+  .navgrp a:hover { color: var(--ink); background: var(--l1); }
+  .navgrp a:hover .g { transform: translateX(2px); }
+  .navgrp a[aria-current="page"] { color: var(--ink); background: var(--l2); border-left-color: var(--acc); font-weight: var(--w6); }
+  .navgrp a[aria-current="page"] .g { color: var(--acc-t); opacity: 1; }
+  .navgrp .pill { height: 18px; font-size: 9px; padding: 0 5px; }
+  .noresult { font-size: 13px; color: var(--ink-3); margin: 0 0 0 10px; }
+
+  /* article */
+  main { min-width: 0; padding: 36px 0 80px; }
+  .topic { max-width: 760px; }
+  .js .topic:not(.on) { display: none; }
+  .crumb { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font: var(--w6) 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .crumb a { display: inline-flex; align-items: center; min-height: 28px; }
+  .crumb a:first-child { text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .crumb a:hover { color: var(--ink); }
+  .crumb b { color: var(--ink-2); font-weight: var(--w6); }
+  .t-head { position: relative; padding: 26px 0 6px; }
+  .ttile { width: 52px; height: 52px; border-radius: var(--r-tile); display: grid; place-items: center; color: var(--ink); background: var(--tile-bg); border: 1px solid var(--tile-edge); box-shadow: inset 0 1px 0 var(--tile-hi), 0 1px 2px var(--tile-sh); }
+  .ttile .g { width: 26px; height: 26px; }
+  .ttile .ac { stroke: var(--acc-t); } .ttile .acf { fill: var(--acc-t); stroke: none; } .ttile .acs { stroke: var(--acc-t); fill: color-mix(in srgb, var(--acc-t) 26%, transparent); }
+  .ttile img { width: 30px; height: 30px; }
+  .t-head .eyebrow { display: block; margin: 22px 0 12px; color: var(--acc-t); }
+  .topic h1 { margin: 0; font: var(--w7) clamp(34px, 4.4vw, 52px)/1.06 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+  .topic h1 span { display: block; color: var(--acc-t); }
+  .lead, .topic .lead { margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+  .lead b { color: var(--ink); font-weight: var(--w6); }
+  .topic h2 { margin: 48px 0 14px; font: var(--w7) 24px/1.2 var(--display); letter-spacing: -.025em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; scroll-margin-top: calc(var(--top) + 24px); }
+  .topic h2 a.anchor { color: var(--ink-3); font-weight: var(--w4); font-size: .7em; opacity: 0; transition: opacity var(--d1); }
+  .topic h2:hover a.anchor, .topic h2 a.anchor:focus-visible { opacity: 1; }
+  .topic h3 { margin: 26px 0 8px; font: var(--w6) 16px/1.3 var(--display); }
+  .topic p { margin: 0 0 14px; color: var(--ink-2); }
+  .topic p b, .topic li b, .topic td b { color: var(--ink); font-weight: var(--w6); }
+  .topic a.in { color: var(--ink); text-decoration: underline; text-decoration-color: var(--acc-line); text-underline-offset: 3px; }
+  .topic a.in:hover { text-decoration-color: var(--acc); }
+  .topic ul.list { margin: 0 0 16px; padding-left: 20px; color: var(--ink-2); }
+  .topic ul.list li { margin: 6px 0; }
+  .topic ul.list li::marker { color: var(--acc-t); }
+  ol.steps { list-style: none; counter-reset: s; margin: 6px 0 20px; padding: 0; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 56px; border: 1px solid var(--hair); border-radius: var(--r-card); background: var(--l1); color: var(--ink-2); }
+  ol.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 14px; top: 13px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--r-ctl); background: var(--l3); border: 1px solid var(--hair-2); font: var(--w6) 11px var(--mono); color: var(--ink); }
+  ol.steps li b { display: block; color: var(--ink); margin-bottom: 2px; }
+
+  /* tables */
+  .tbl-wrap { margin: 8px 0 20px; border: 1px solid var(--hair); border-radius: var(--r-card); overflow: auto; background: var(--l1); }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.dt th { text-align: left; font: var(--w5) 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); background: var(--l2); padding: 11px 14px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+  table.dt td { padding: 12px 14px; border-top: 1px solid var(--hair); color: var(--ink-2); vertical-align: top; }
+  table.dt tr:first-child td { border-top: 0; }
+  table.dt td.n, table.dt th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+  table.dt tr.total td { background: var(--acc-soft); color: var(--ink); font-weight: var(--w6); }
+  table.dt tr.total td.n { color: var(--acc-t); }
+  .addr { font: 12.5px/1.45 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+  .copy { margin-left: 6px; min-height: 26px; font: 600 10px var(--mono); letter-spacing: .08em; color: var(--ink-2); background: var(--l2); border: 1px solid var(--hair-2); border-radius: var(--r-in); padding: 2px 8px; cursor: pointer; text-transform: uppercase; vertical-align: middle; }
+  .copy:hover { color: var(--ink); }
+
+  /* callouts */
+  .callout { display: flex; gap: 14px; margin: 20px 0; padding: 16px 18px; background: var(--acc-soft); border: 1px solid var(--acc-line); border-radius: var(--r-card); }
+  .callout .g { flex: none; width: 20px; height: 20px; color: var(--acc-t); margin-top: 2px; }
+  .callout p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .callout p b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+  .callout.quiet { background: var(--l1); border-color: var(--hair-2); }
+  .callout.quiet .g { color: var(--ink-2); }
+  .callout.warn { background: color-mix(in srgb, var(--warn) 8%, transparent); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .callout.warn .g { color: var(--warn); }
+
+  /* cards, flow, faq */
+  .dcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 20px; }
+  .dcard { background: var(--l1); border: 1px solid var(--hair); border-radius: var(--r-card); padding: 16px 18px; }
+  .dcard h4 { margin: 0 0 6px; display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 15px; }
+  .dcard p { margin: 0; font-size: 14px; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 10px 0 22px; overflow-x: auto; }
+  .flow .node { flex: 1; min-width: 120px; padding: 14px; border: 1px solid var(--hair-2); border-radius: var(--r-card); background: var(--l1); }
+  .flow .node small { display: block; font: var(--w5) 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .flow .node b { display: block; margin-top: 4px; color: var(--ink); font-size: 15px; }
+  .flow .node span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+  .flow .node.acc { border-color: var(--acc-line); background: var(--acc-soft); }
+  .flow .arr { flex: none; width: 28px; display: grid; place-items: center; color: var(--ink-3); }
+  .flow .arr .g { width: 16px; height: 16px; }
+  .faq details { border-bottom: 1px solid var(--hair); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; font-weight: var(--w6); color: var(--ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--ink-3); font-size: 20px; transition: transform var(--d2) var(--ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 18px; }
+  dl.gloss { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin: 8px 0 20px; border: 1px solid var(--hair); border-radius: var(--r-card); background: var(--l1); overflow: hidden; }
+  dl.gloss dt, dl.gloss dd { margin: 0; padding: 12px 14px; border-top: 1px solid var(--hair); }
+  dl.gloss dt:first-of-type, dl.gloss dt:first-of-type + dd { border-top: 0; }
+  dl.gloss dt { color: var(--ink); font-weight: var(--w6); font-size: 14px; }
+  dl.gloss dd { color: var(--ink-2); font-size: 14px; }
+  .stage { border-left: 1px solid var(--hair-2); padding: 0 0 20px 22px; position: relative; }
+  .stage::before { content: ""; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--l4); border: 1px solid var(--hair-3); }
+  .stage.now::before { background: var(--acc); border-color: var(--acc); }
+  .stage h4 { margin: 0 0 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 16px; }
+  .stage p { margin: 0; }
+
+  /* prev / next */
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--hair); }
+  .pn a { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--hair); border-radius: var(--r-card); background: var(--l1); transition: border-color var(--d2), transform var(--d1); }
+  .pn a:hover { border-color: var(--acc-line); }
+  .pn a:active { transform: translateY(1px); }
+  .pn a small { font: var(--w5) 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .pn a b { color: var(--ink); font-size: 16px; }
+  .pn a.next { text-align: right; grid-column: 2; }
+  .updated { margin-top: 18px; font: 12px var(--mono); color: var(--ink-3); }
+
+  /* right rail */
+  aside.rail { position: sticky; top: var(--top); align-self: start; padding: 36px 0 32px; max-height: calc(100vh - var(--top)); overflow: auto; }
+  aside.rail ol { list-style: none; margin: 12px 0 0; padding: 0; border-left: 1px solid var(--hair); }
+  aside.rail a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; font-size: 13px; color: var(--ink-3); line-height: 1.35; transition: color var(--d1), border-color var(--d1); }
+  aside.rail a:hover { color: var(--ink); }
+  aside.rail a[aria-current="true"] { color: var(--ink); border-left-color: var(--acc); }
+  .safe { margin-top: 24px; padding: 16px; background: var(--l1); border: 1px solid var(--hair-2); border-radius: var(--r-card); font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+  .safe .eyebrow { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--warn); }
+  .safe .eyebrow .g { width: 14px; height: 14px; }
+  .safe p { margin: 0 0 8px; }
+  .safe a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hair-3); }
+
+  /* drawer (mobile) */
+  details.drawer { display: none; }
+  footer { border-top: 1px solid var(--hair); padding: 24px 0 40px; font-size: 13px; color: var(--ink-3); }
+  footer .in { max-width: 1440px; margin: 0 auto; padding: 0 32px; display: flex; gap: 16px 24px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+  footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  footer a:hover { color: var(--ink); }
+  html[data-theme="cyber"] .topic h1 { letter-spacing: -.02em; }
+
+  @media (max-width: 1240px) { .layout { grid-template-columns: var(--side) minmax(0, 1fr); gap: 40px; } aside.rail { display: none; } }
+  @media (max-width: 1100px) { :root { --side: 228px; } .navlinks { display: none; } .bar .btn { margin-left: auto; } }
+  @media (max-width: 860px) {
+    .layout { display: block; padding: 0 16px; }
+    .bar, .strip .in, footer .in { padding-left: 16px; padding-right: 16px; }
+    .brand .tag { display: none; }
+    aside.side { display: none; }
+    details.drawer { display: block; position: sticky; top: var(--top); z-index: 20; margin: 0 -16px; background: var(--bg); border-bottom: 1px solid var(--hair); }
+    details.drawer > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; font: var(--w6) 14px var(--sans); }
+    details.drawer > summary::-webkit-details-marker { display: none; }
+    details.drawer > summary b { flex: 1; color: var(--ink-2); font-weight: var(--w5); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    details.drawer > summary::after { content: "+"; color: var(--ink-3); font-size: 20px; transition: transform var(--d2); }
+    details.drawer[open] > summary::after { transform: rotate(45deg); }
+    details.drawer .drawer-body { padding: 4px 0 16px 16px; max-height: 70vh; overflow: auto; }
+    html { scroll-padding-top: calc(var(--top) + 64px); }
+    main { padding-top: 20px; }
+    .lead { font-size: 16.5px; }
+    .dcards, .pn { grid-template-columns: 1fr; }
+    .pn a.next { grid-column: auto; }
+    dl.gloss { grid-template-columns: 1fr; }
+    dl.gloss dd { border-top: 0; padding-top: 0; }
+    .flow { flex-direction: column; } .flow .arr { width: auto; height: 22px; transform: rotate(90deg); }
+    .navgrp a, .copy { min-height: 44px; }
+    .crumb a { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content" data-i18n="nav.skip">Skip to content</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">jamtis<span class="tag" data-i18n="nav.docs">Docs</span></a>
+    <nav class="navlinks" aria-label="Main"><a href="app.html#markets" data-i18n="nav.markets">Markets</a><a href="app.html#launch" data-i18n="nav.launch">Launch</a><a href="app.html#swap" data-i18n="nav.swap">Swap</a><a href="app.html#portfolio" data-i18n="nav.portfolio">Portfolio</a><a href="app.html#proof" data-i18n="nav.proof">Proof</a><a href="docs.html" aria-current="page" data-i18n="nav.docs">Docs</a></nav>
+    <a class="btn primary" href="app.html#markets" data-i18n="nav.openApp">Open app</a>
+  </div>
+</header>
+<div class="strip" role="region" aria-label="Product guide"><div class="in"><span class="eyebrow" data-i18n="dc.guide">Product guide</span><span data-i18n="dv.p">What works today, what it costs, and what it does not hide.</span><span class="pill soon en-only" hidden data-i18n="dv.en">Docs body in English</span></div></div>
+
+<div class="layout">
+  <aside class="side" aria-label="Documentation">
+    <span class="eyebrow side-h" data-i18n="dc.docs">Documentation</span>
+    <div class="search"><span data-g="search"></span><label for="q" class="vh" data-i18n="dc.search">Search topics</label><input id="q" type="search" placeholder="Search docs" autocomplete="off" data-search data-i18n-attr="placeholder:dc.search"><kbd>/</kbd></div>
+    <nav data-topics aria-label="Topics"></nav>
+    <div class="navgrp"><ul><li><a href="help.html"><span data-i18n="hp.link">Help &amp; tx checker</span></a></li></ul></div>
+  </aside>
+
+  <main id="content">
+    <details class="drawer">
+      <summary><span data-i18n="dc.topics">Topics</span><b id="drawer-now">Overview</b></summary>
+      <div class="drawer-body">
+        <div class="search"><span data-g="search"></span><input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" data-search data-i18n-attr="placeholder:dc.search;aria-label:dc.search"></div>
+        <nav data-topics aria-label="Mobile topics"></nav>
+      </div>
+    </details>
+
+    <!-- ===================== START HERE ===================== -->
+    <article class="topic" id="overview" data-group="start" data-title="Overview" data-icon="mark">
+      <h1>One app. <span>Three privacy pairs.</span></h1>
+      <p class="lead">jamtis is a launchpad and market for <b>Solana coins paired with privacy assets</b>: wXMR, wNEAR and ZEC. You can launch a coin, trade it, swap into Monero, and check every fee yourself. It is built for educated traders who want privacy without ceremony, and who would rather read a receipt than an adjective.</p>
+      <div class="callout"><span data-g="proof"></span><p data-i18n-html="dc.c1"><b>Nothing moves until you sign.</b> jamtis builds the transaction and shows the all-in fee, what leaves your wallet and the simulated result. Your wallet (Phantom or Solflare) signs it. jamtis never holds your keys on the Solana side.</p></div>
+      <h2 id="overview-sides">Two sides, one rule</h2>
+      <div class="dcards">
+        <div class="dcard"><h4>Solana side <span class="pill s1">Live</span></h4><p>Coins on pump.fun bonding curves, quoted in wXMR, wNEAR or ZEC. Fast and <b>public</b>: anyone can see the wallet, coin and amount of every trade. We say so on every ticket.</p></div>
+        <div class="dcard"><h4>Native Monero <span class="pill soon">Next</span></h4><p>Trades in real XMR on our Monero engine, which has already run on mainnet as the Moonero pad. Sender, receiver and amount stay hidden on chain; jamtis custody sees trades. It opens inside jamtis next.</p></div>
+      </div>
+      <p>The rule across both: <b>state, don't sell</b>. Every privacy claim names its limit, every fee is shown all-in, and every number on the Proof page links to a record you can check.</p>
+      <h2 id="overview-route">How a trade flows</h2>
+      <div class="flow" aria-label="Trade flow">
+        <div class="node"><small>01 · You</small><b>Pick a pair</b><span>wXMR, wNEAR or ZEC</span></div><div class="arr"><span data-g="chev"></span></div>
+        <div class="node"><small>02 · Review</small><b>Before you sign</b><span>All-in fee, who sees it, simulation</span></div><div class="arr"><span data-g="chev"></span></div>
+        <div class="node acc"><small>03 · Wallet</small><b>You sign</b><span>Phantom or Solflare</span></div><div class="arr"><span data-g="chev"></span></div>
+        <div class="node"><small>04 · Chain</small><b>Receipt</b><span>A Solana transaction anyone can check</span></div>
+      </div>
+      <h2 id="overview-start">Where to start</h2>
+      <ul class="list">
+        <li>New here? Read <a class="in" href="#whats-live">What's live</a>, then <a class="in" href="#privacy">Who sees what</a>.</li>
+        <li>Want to trade? <a class="in" href="#markets">Markets</a> → <a class="in" href="#trading">Trading</a> → <a class="in" href="#fees">Fees</a>.</li>
+        <li>Launching a coin? <a class="in" href="#launch">Launch a coin</a> and the fee route in <a class="in" href="#fees">Fees</a>.</li>
+        <li>Holding XMR elsewhere? <a class="in" href="#swap">Swap</a> moves BTC, SOL, USDC, ZEC, NEAR, ETH or LTC into XMR through named providers.</li>
+      </ul>
+    </article>
+
+    <article class="topic" id="whats-live" data-group="start" data-title="What's live" data-icon="proof">
+      <h1>What's live <span>and what isn't.</span></h1>
+      <p class="lead">Integration status as of <b>25 Nov 2026</b>. Live data is available; production configuration and funded launch, buy, sell and fee-collection checks remain outstanding. Features labeled <span class="pill soon">Coming soon</span>, Coming, Next or Later are not open in jamtis.</p>
+      <h2 id="live-table">Status by product</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Product</th><th>Status</th><th>What it does today</th></tr></thead><tbody>
+        <tr><td><b>Markets</b></td><td><span class="pill live">Live</span></td><td>Live lists of pump.fun coins quoted in wXMR, wNEAR and ZEC, with candlestick charts and the all-in fee on every ticket.</td></tr>
+        <tr><td><b>Trading</b></td><td><span class="pill s1">Stage 1</span></td><td>Wallet-signed buy and sell flows with a simulated review. Funded end-to-end acceptance remains outstanding.</td></tr>
+        <tr><td><b>Launch</b></td><td><span class="pill s1">Stage 1</span></td><td>Create a pump.fun coin paired with wXMR, wNEAR or ZEC at a 0.5% or 1% creator fee.</td></tr>
+        <tr><td><b>Swap</b></td><td><span class="pill live">Live</span></td><td>BTC, SOL, USDC, ZEC, NEAR, ETH, LTC and XMR, best quote from named providers (ChangeNOW, Trocador, NEAR Intents).</td></tr>
+        <tr><td><b>Portfolio</b></td><td><span class="pill live">Live</span></td><td>Reads your balances and watchlist straight from Solana. Nothing stored on our server.</td></tr>
+        <tr><td><b>Proof</b></td><td><span class="pill live">Live</span></td><td>Coins launched through jamtis, the fee route from deployed constants, and links to verify each.</td></tr>
+        <tr><td><b>Native Monero</b></td><td><span class="pill soon">Next</span></td><td>The engine has run on Monero mainnet as the Moonero pad. It opens inside jamtis next, on fresh keys and servers.</td></tr>
+        <tr><td><b>Rewards</b></td><td><span class="pill soon">Coming</span></td><td>Needs fee splitter v2 on Solana; built in the Monero engine.</td></tr>
+        <tr><td><b>Treasury pools</b></td><td><span class="pill soon">Later</span></td><td>Outside the pump.fun-only initial release.</td></tr>
+        <tr><td><a class="in" href="#privacy-rings">Privacy Rings</a></td><td><span class="pill soon">Coming soon</span></td><td>Researching Helius for confidential Solana balances and transfers; private OTC is a later possibility.</td></tr>
+        <tr><td><a class="in" href="#ai-agents">AI agents</a></td><td><span class="pill soon">Coming soon</span></td><td>Planned Bowyer-based research, explanations and alerts. Not connected to jamtis yet.</td></tr>
+      </tbody></table></div>
+      <h2 id="live-limits">Limits we volunteer</h2>
+      <ul class="list">
+        <li>Trades on the Solana side are <b>public</b>. Quoting a coin in wXMR does not hide it.</li>
+        <li>wXMR, wNEAR and ZEC on Solana are <b>wrapped tokens</b> and carry their bridge's risk. wXMR is bridged by wxmr.io; the bridges behind the ZEC and wNEAR mints are not yet confirmed.</li>
+        <li>Swaps go through named providers (ChangeNOW, Trocador, NEAR Intents). They are <b>unlinked on public chains, not anonymous</b>, and custodial providers can pause a swap for checks.</li>
+        <li>Anyone can launch a coin. A listing is not an endorsement. <b>Coins can go to zero.</b></li>
+      </ul>
+    </article>
+
+    <!-- ===================== USING JAMTIS ===================== -->
+    <article class="topic" id="markets" data-group="using" data-title="Markets" data-icon="markets">
+      <h1>Markets. <span>Pick a pair, not a chain.</span></h1>
+      <p class="lead">Every coin trades on <b>Solana</b>, paired with one of three quote assets. Switch the pair at the top of the app and the whole interface takes that pair's colour: Monero orange, NEAR green, Zcash gold.</p>
+      <h2 id="markets-pairs">The three quote assets</h2>
+      <p>Check the mint before you trade. These are the only three we use.</p>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Pair</th><th>Solana mint</th><th class="n">Decimals</th><th>Bridge</th></tr></thead><tbody>
+        <tr><td><b>wXMR</b></td><td><span class="addr">WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp</span><button class="copy" type="button" data-copy="WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp">Copy</button></td><td class="n">12</td><td>wxmr.io (own bridge, not Wormhole)</td></tr>
+        <tr><td><b>ZEC</b></td><td><span class="addr">A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS</span><button class="copy" type="button" data-copy="A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS">Copy</button></td><td class="n">8</td><td>Not yet confirmed</td></tr>
+        <tr><td><b>wNEAR</b></td><td><span class="addr">3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG</span><button class="copy" type="button" data-copy="3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG">Copy</button></td><td class="n">9</td><td>Not yet confirmed</td></tr>
+      </tbody></table></div>
+      <p>All three mints were admitted by pump.fun's QuoteControl list on 7 Nov 2026. Launches recheck admission and the live fee limit before signing. Pump's configurable creator fee maximum was 1% when read on 25 Nov 2026.</p>
+      <h2 id="markets-lists">Lists</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>List</th><th>What's in it</th><th>Sorted by</th></tr></thead><tbody>
+        <tr><td><b>New</b></td><td>Coins on the bonding curve, under 50% bonded</td><td>Newest first</td></tr>
+        <tr><td><b>Graduating</b></td><td>Curve coins at 50% bonded or more</td><td>Most bonded first</td></tr>
+        <tr><td><b>In pools</b></td><td>Coins that graduated to a PumpSwap pool</td><td>24h volume</td></tr>
+        <tr><td><b>Watchlist</b></td><td>Coins you starred, kept in this browser only</td><td>As listed</td></tr>
+      </tbody></table></div>
+      <h2 id="markets-numbers">What the numbers mean</h2>
+      <dl class="gloss">
+        <dt>MCap</dt><dd>Market cap in USD (or the quote asset if you switch units), from DexScreener and pump curve accounts.</dd>
+        <dt>5m · 1h · 24h</dt><dd>Price change over that window. Green up, red down.</dd>
+        <dt>Bonded</dt><dd>How far the bonding curve has filled. At 100% the coin graduates to a pool.</dd>
+        <dt>Liquidity · Holders</dt><dd>Pool liquidity in USD and the number of holding wallets, when the source reports them.</dd>
+        <dt>Charts</dt><dd>Candlesticks from GeckoTerminal OHLCV in USD for the coin side of its pool, at 5m, 15m, 1h or 4h, with volume underneath.</dd>
+      </dl>
+      <div class="callout quiet"><span data-g="eye"></span><p><b>Every ticket says who sees the trade.</b> The badge "Public on Solana" is not decoration: wallet, amount and time of every Solana trade are visible to anyone.</p></div>
+    </article>
+
+    <article class="topic" id="launch" data-group="using" data-title="Launch a coin" data-icon="launch">
+      <h1>Launch a coin. <span>Paired your way.</span></h1>
+      <p class="lead">Launching creates a <b>pump.fun coin on a bonding curve</b> quoted in the pair you choose. You set the name, ticker, image and a <b>creator fee of 0.5% or 1%</b>. Metadata is published to IPFS. You sign the create transaction in your own wallet.</p>
+      <h2 id="launch-steps">Step by step</h2>
+      <ol class="steps">
+        <li><b>Name, ticker, image</b>Name up to 32 characters, ticker 1–10 letters or digits, and a PNG, JPEG or WebP image up to 5 MB (scaled to 512 px).</li>
+        <li><b>Pick the pair</b>wXMR, wNEAR or ZEC. The pair decides where the creator fee goes (see below) and can't be changed later.</li>
+        <li><b>Pick the creator fee</b>0.5% or 1% (maximum). Traders pay it on curve and canonical PumpSwap trades, plus venue fees. The current limit is checked again before signing.</li>
+        <li><b>Slide to launch</b>The review shows the simulated SOL cost, including the <b>0.01 SOL launch fee</b>. Nothing is created until you sign.</li>
+      </ol>
+      <h2 id="launch-route">Where your creator fee goes</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Pair</th><th>Route</th><th>You receive</th></tr></thead><tbody>
+        <tr><td><b>ZEC, wNEAR</b></td><td>Direct: pump's creator is your wallet</td><td>The whole creator fee (0.5% or 1% of each trade)</td></tr>
+        <tr><td><b>wXMR</b></td><td>Deployed fee splitter v1 (fixed 40/25/25/10)</td><td>40% of the creator fee: 0.20% of each trade at 0.5%, 0.40% at 1%</td></tr>
+      </tbody></table></div>
+      <p>The creator fee is charged by pump.fun on every trade of your coin, wherever it happens: pump.fun, Jupiter, Axiom or jamtis. Other front ends cannot skip it.</p>
+      <div class="callout warn"><span data-g="refresh"></span><p data-i18n-html="dc.c2"><b>Some choices are permanent.</b> On wXMR coins the current fee splitter's split is fixed for the life of the coin. When creators can route fees to holders (fee splitter v2), that routing can never be switched back to the creator.</p></div>
+      <h2 id="launch-after">After launch</h2>
+      <ul class="list">
+        <li>Your coin appears in <b>New</b> for its pair as soon as the indexers see it, tagged <code>JAMTIS</code>.</li>
+        <li>It graduates to a PumpSwap pool when the curve fills; pool trades pay 0.25% plus your creator fee.</li>
+        <li>It is listed on the <a class="in" href="#verify">Proof</a> page as a coin launched through jamtis.</li>
+      </ul>
+    </article>
+
+    <article class="topic" id="trading" data-group="using" data-title="Trading" data-icon="swap">
+      <h1>Trading. <span>Slide, review, sign.</span></h1>
+      <p class="lead">Connect <b>Phantom</b> or <b>Solflare</b>, pick a coin, choose Buy or Sell, and slide to confirm. The slide opens a review with a simulation; your wallet signs. If anything in the wallet differs from the review, reject it.</p>
+      <h2 id="trading-route">The route a SOL buyer takes</h2>
+      <div class="flow" aria-label="Buy route">
+        <div class="node"><small>Pay</small><b>SOL</b><span>From your wallet</span></div><div class="arr"><span data-g="chev"></span></div>
+        <div class="node"><small>Hop · Jupiter</small><b>wXMR / wNEAR / ZEC</b><span>Priced by Jupiter, shown in the review</span></div><div class="arr"><span data-g="chev"></span></div>
+        <div class="node acc"><small>Trade · pump.fun</small><b>The coin</b><span>Curve or PumpSwap pool</span></div>
+      </div>
+      <p>That is <b>two approvals</b>: the hop and the trade. If the second step fails or you stop, the quote asset stays in your wallet and the app offers to continue from there; you don't spend SOL twice.</p>
+      <h2 id="trading-review">What the review shows</h2>
+      <ul class="list">
+        <li>The <b>all-in fee</b> and what leaves your wallet.</li>
+        <li>Which programs the transaction calls.</li>
+        <li>The <b>simulated result</b> against current chain state.</li>
+        <li>Who sees the trade: anyone, because it is on Solana.</li>
+      </ul>
+      <h2 id="trading-sell">Selling</h2>
+      <p>Sell reverses the route: coin → quote asset → SOL, also two approvals. Presets sell 25%, 50%, 75% or all of the balance your wallet reports.</p>
+      <div class="callout quiet"><span data-g="eye"></span><p><b>Trades are public.</b> Anyone can see the wallet, the coin and the amount. See <a class="in" href="#privacy">Who sees what</a>.</p></div>
+    </article>
+
+    <article class="topic" id="swap" data-group="using" data-title="Swap" data-icon="swap">
+      <h1>Swap. <span>Land in Monero.</span></h1>
+      <p class="lead">Swap moves BTC, SOL, USDC (Solana), ZEC, NEAR, ETH, LTC and XMR into each other. jamtis asks several <b>named providers</b> for a price, shows you the one that pays you the most after every fee, and tells you in plain text who runs it and whether they hold your funds. You send from your own wallet to the deposit address shown. <b>jamtis never holds the coins.</b></p>
+      <h2 id="swap-quotes">How a quote is chosen</h2>
+      <ol class="steps">
+        <li><b>Ask everyone at once</b>Every provider that serves the pair is asked in parallel. One that takes longer than 7 seconds is skipped for that round.</li>
+        <li><b>Drop what can't work</b>Providers whose minimum or maximum excludes your amount are dropped, and the card tells you the smallest minimum. In Fixed mode, providers without a fixed rate are dropped.</li>
+        <li><b>Rank by what you receive</b>Quotes are sorted by the amount that lands in your wallet, after the provider's spread, the payout network fee and our fee. The top one is shown; the next two are listed as "Also quoted".</li>
+        <li><b>Refresh every 10 seconds</b>Prices move. The card asks again every 10 seconds while it is open.</li>
+        <li><b>Create, with a fallback</b>When you press Create swap we quote again, then try providers in that order. If the best one refuses, the next one is used, and the card shows which provider took the swap.</li>
+      </ol>
+      <p>Modes: <b>Best rate</b> (default) uses every provider; <b>On-chain only</b> uses NEAR Intents alone; <b>Pick provider</b> forces one. <b>Floating</b> rates pay the market rate when your deposit arrives; <b>Fixed</b> locks the amount you receive at a slightly worse rate, where the provider offers it.</p>
+      <h2 id="swap-providers">Providers and what each one sees</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Provider</th><th>How it settles</th><th>Holds your funds?</th><th>Sees</th></tr></thead><tbody>
+        <tr><td><b>ChangeNOW</b></td><td>Custodial exchange</td><td>Yes, from your deposit until the payout</td><td>Your payout and refund addresses, amounts, both transactions. Our server talks to it, not your browser.</td></tr>
+        <tr><td><b>Trocador</b></td><td>Aggregator of exchanges; one exchange runs the swap</td><td>Yes, the chosen exchange does</td><td>Same as above, for Trocador and the exchange. We only accept exchanges Trocador rates <b>A, B or C</b>; D-rated ones are never shown.</td></tr>
+        <tr><td><b>NEAR Intents</b></td><td>On-chain: solvers fill the swap through the NEAR Intents contract</td><td>No account is kept for you; funds sit in a per-swap deposit address until solvers fill it</td><td>Your addresses and amounts, on public chains. No Monero.</td></tr>
+        <tr><td><b>jamtis</b></td><td>Asks for quotes and opens the swap</td><td>Never</td><td>The pair and amount when you ask for a price. Your payout and refund addresses only when you press Create swap, and then only to the one provider that runs it. We store the swap ID and deposit address for 14 days so status works; never your payout or refund address.</td></tr>
+      </tbody></table></div>
+      <p>The card names the provider in the route line, for example "Route: Trocador · holds funds during swap · KYC rating B" or "Route: NEAR Intents · on-chain settlement". We don't show provider logos.</p>
+      <h2 id="swap-cost">What it costs</h2>
+      <p>Every quote shows four lines before you send:</p>
+      <ul>
+        <li><b>Provider spread + fee:</b> what the provider keeps, built into the rate. NEAR Intents itself adds 0.20% when we use it without a key (measured 8 Nov 2026).</li>
+        <li><b>Network fee (payout):</b> the fee to send your coins on the receiving chain, when the provider reports it.</li>
+        <li><b>jamtis fee:</b> our fee, as an exact percentage. It is 0.00% unless this page and the card say otherwise. With NEAR Intents, half of any fee we set goes to NEAR Intents.</li>
+        <li><b>All-in vs market price:</b> the whole cost against a reference price (the NEAR Intents token list, and CoinGecko for XMR). If the reference looks stale we show "—" instead of a number.</li>
+      </ul>
+      <p>"You receive" already has every fee taken out. Network fees to send your deposit are paid by your own wallet.</p>
+      <h2 id="swap-holds">Custody, KYC and holds</h2>
+      <div class="callout warn"><span data-g="eye"></span><p><b>Unlinked on public chains, not anonymous.</b> Custodial providers hold your funds while the swap runs. They can pause a swap for checks, ask for KYC under their terms, or refund it. If that happens your funds are with them, not lost: contact them with their ID, shown on the swap.</p></div>
+      <p>The status timeline shows Waiting, Confirming, Exchanging, Sending and Done. A swap can also be <b>Held</b> (checks or a partial deposit), <b>Refunded</b>, <b>Failed</b> or <b>Expired</b> (no deposit before the deadline; never send to an expired address).</p>
+      <h2 id="swap-refunds">Refunds</h2>
+      <ol class="steps">
+        <li><b>Always give a refund address</b>on the chain you send from. Every swap needs one; we check its format before anything is sent.</li>
+        <li><b>On-chain route</b>If NEAR Intents can't deliver at least the guaranteed minimum before the deadline, it refunds to that address, minus a small refund fee.</li>
+        <li><b>Custodial routes</b>The provider refunds under its terms, usually after you ask its support with their ID.</li>
+      </ol>
+      <h2 id="swap-privacy">Privacy limits</h2>
+      <ul>
+        <li><b>Your IP:</b> stays with us; providers see our server, not you. The fallback ChangeNOW widget is the exception: it runs on their site and sees your IP.</li>
+        <li><b>Chains:</b> The deposit and the payout are public on their chains (except XMR payouts) and not linked to each other on chain, but the provider knows both.</li>
+        <li><b>No analytics:</b> We don't log your addresses or track the card.</li>
+      </ul>
+      <h2 id="swap-check">Keep the swap ID</h2>
+      <p>The card shows a <b>jamtis swap ID</b> and the provider's own ID. Paste the jamtis ID in "Check a swap" to see the status again, or open the provider's status page from the swap. Swap IDs are kept for 14 days. If no provider for a Monero route is set up yet, the card offers ChangeNOW's own widget instead and says so.</p>
+    </article>
+
+    <article class="topic" id="portfolio" data-group="using" data-title="Portfolio" data-icon="portfolio">
+      <h1>Portfolio. <span>Read from chain.</span></h1>
+      <p class="lead">Portfolio reads your connected wallet <b>straight from Solana</b>: SOL, wXMR, wNEAR, ZEC and any coin from jamtis markets. Nothing is stored on our server.</p>
+      <h2 id="pf-reads">What it reads</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Item</th><th>Source</th></tr></thead><tbody>
+        <tr><td><b>SOL balance</b></td><td><code>getBalance</code> through the app's RPC proxy</td></tr>
+        <tr><td><b>Pair tokens and coins</b></td><td><code>getTokenAccountsByOwner</code> for both SPL Token and Token-2022</td></tr>
+        <tr><td><b>Prices</b></td><td>The same live market data as Markets; tokens not listed on jamtis are counted, not priced</td></tr>
+        <tr><td><b>Watchlist</b></td><td>This browser's local storage. Clearing site data clears it.</td></tr>
+        <tr><td><b>Launched by you</b></td><td>Coins in jamtis markets whose creator is your wallet</td></tr>
+      </tbody></table></div>
+      <h2 id="pf-privacy">Privacy mode</h2>
+      <p>The eye button hides balances and sizes on screen, for screenshots and shoulder-surfers. It does not change what is public on chain.</p>
+    </article>
+
+    <!-- ===================== BEFORE YOU SIGN ===================== -->
+    <article class="topic" id="fees" data-group="before" data-title="Fees" data-icon="portfolio">
+      <h1>Fees. <span>One all-in number.</span></h1>
+      <p class="lead">New launches have a <b>0.5% or 1% creator fee</b>, plus venue fees. The tables use the previously measured venue schedule (30 Oct 2026); exact transactions are simulated before signing. Existing coins can retain higher creator fees. Conversion and network costs are separate.</p>
+      <h2 id="fees-curve">On the bonding curve</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Part</th><th class="n">0.5% coin</th><th class="n">1% coin</th><th>Who keeps it</th></tr></thead><tbody>
+        <tr><td><b>pump.fun protocol</b></td><td class="n">0.95%</td><td class="n">0.95%</td><td>pump.fun</td></tr>
+        <tr><td><b>Creator fee</b></td><td class="n">0.50%</td><td class="n">1.00%</td><td>Depends on the pair (below)</td></tr>
+        <tr class="total"><td>Venue + creator fee</td><td class="n">1.45%</td><td class="n">1.95%</td><td>Excludes conversion and network costs</td></tr>
+      </tbody></table></div>
+      <h2 id="fees-pool">After graduation (PumpSwap pool)</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Part</th><th class="n">0.5% coin</th><th class="n">1% coin</th></tr></thead><tbody>
+        <tr><td><b>Liquidity providers</b></td><td class="n">0.20%</td><td class="n">0.20%</td></tr>
+        <tr><td><b>Protocol</b></td><td class="n">0.05%</td><td class="n">0.05%</td></tr>
+        <tr><td><b>Creator fee</b></td><td class="n">0.50%</td><td class="n">1.00%</td></tr>
+        <tr class="total"><td>Venue + creator fee</td><td class="n">0.75%</td><td class="n">1.25%</td></tr>
+      </tbody></table></div>
+      <p>For a coin not launched through jamtis we don't know its creator fee in advance, so the ticket shows the ceiling: <b>up to 3.95% all-in</b> on the curve. The exact figure is in the review.</p>
+      <h2 id="fees-split">Where the creator fee goes, by pair</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Bucket (wXMR, splitter v1)</th><th class="n">Share</th><th class="n">At 0.5%</th><th class="n">At 1%</th></tr></thead><tbody>
+        <tr><td><b>Creator</b></td><td class="n">40%</td><td class="n">0.20%</td><td class="n">0.40%</td></tr>
+        <tr><td><b>Liquidity</b></td><td class="n">25%</td><td class="n">0.125%</td><td class="n">0.25%</td></tr>
+        <tr><td><b>Buyback</b></td><td class="n">25%</td><td class="n">0.125%</td><td class="n">0.25%</td></tr>
+        <tr><td><b>Platform</b></td><td class="n">10%</td><td class="n">0.05%</td><td class="n">0.10%</td></tr>
+      </tbody></table></div>
+      <p><b>ZEC and wNEAR coins</b> pay the whole creator fee to the creator's wallet. wXMR also offers optional Pump fee sharing among chosen wallets. Splitter v2's former fixed-cost model does not fit the new 1% limit and is unavailable for new launches.</p>
+      <h2 id="fees-other">Other costs</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Cost</th><th>Amount</th><th>When</th></tr></thead><tbody>
+        <tr><td><b>SOL → pair hop</b></td><td>Priced by Jupiter</td><td>Buying with SOL; shown in the review</td></tr>
+        <tr><td><b>Launch fee</b></td><td class="n">0.01 SOL</td><td>Creating a coin, plus pump's create costs (simulated)</td></tr>
+        <tr><td><b>Swap</b></td><td>Provider spread + payout network fee + our fee, each shown before you send</td><td>Our fee is 0.00% unless the card and <a class="in" href="#swap-cost">Swap</a> say otherwise</td></tr>
+        <tr><td><b>Solana network</b></td><td>A few thousand lamports</td><td>Every transaction</td></tr>
+      </tbody></table></div>
+    </article>
+
+    <article class="topic" id="privacy" data-group="before" data-title="Who sees what" data-icon="privacy">
+      <h1>Who sees what. <span>Every claim names its limit.</span></h1>
+      <p class="lead">Privacy is a property of a chain and a route, not of a brand. Here is exactly who can see each thing you do in jamtis.</p>
+      <h2 id="privacy-actions">By action</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>Action</th><th>Anyone on chain</th><th>The provider</th><th>jamtis</th></tr></thead><tbody>
+        <tr><td><b>Buy or sell (Solana)</b></td><td>Wallet, coin, amount, time</td><td>Jupiter routes the hop; pump.fun runs the curve</td><td>Your public wallet while connected</td></tr>
+        <tr><td><b>Launch a coin</b></td><td>Creator wallet, metadata, image</td><td>Pinata stores the IPFS upload</td><td>The upload passes through our server</td></tr>
+        <tr><td><b>Swap</b></td><td>Deposit and payout, not linked on chain</td><td>The provider that runs it: addresses, amounts (not your IP; our server asks)</td><td>Pair and amount; addresses only at Create, passed to that provider, not stored</td></tr>
+        <tr><td><b>Portfolio / watchlist</b></td><td>Nothing new</td><td>Our RPC provider sees the balance queries</td><td>Queries pass through our RPC proxy</td></tr>
+        <tr><td><b>Native Monero</b> <span class="pill soon">Next</span></td><td>Hidden: sender, receiver and amount</td><td>None</td><td><b>jamtis custody sees trades</b> inside the engine</td></tr>
+      </tbody></table></div>
+      <h2 id="privacy-quoted">Quoted in wXMR is not private</h2>
+      <p>A coin quoted in wXMR is still a Solana token. Every trade is public on Solana. Use the Monero side when privacy matters; use the Solana side when speed and liquidity matter, and treat it as public.</p>
+      <p>We are researching <a class="in" href="#privacy-rings">Helius Privacy Rings</a> for an optional confidential balance. It is coming soon, not active protection for today's trades.</p>
+      <div class="callout quiet"><span data-g="eye"></span><p><b>Never "anonymous".</b> We don't use the words anonymous or untraceable for anything we run. Swaps are unlinked on public chains, not anonymous.</p></div>
+    </article>
+
+    <article class="topic" id="safety" data-group="before" data-title="Safety" data-icon="proof">
+      <h1>Safety. <span>Read before you sign.</span></h1>
+      <p class="lead">Most losses in this market come from signing something you didn't read, or from talking to someone who isn't us. Five habits cover almost all of it.</p>
+      <h2 id="safety-sign">Before you sign</h2>
+      <ol class="steps">
+        <li><b>Check the pair and the mint</b>The quote asset must be one of the three mints in <a class="in" href="#markets">Markets</a>.</li>
+        <li><b>Read the all-in fee</b>The review shows it. If it's higher than you expected, stop.</li>
+        <li><b>Read the simulation</b>It shows what leaves your wallet and what arrives. The simulation runs before anything is sent.</li>
+        <li><b>Compare with your wallet</b>If the wallet's request differs from the review, reject it.</li>
+        <li><b>Approve only what you meant</b>Two approvals for a SOL buy (hop and trade). Anything else is unexpected.</li>
+      </ol>
+      <h2 id="safety-people">People</h2>
+      <div class="callout warn"><span data-g="eye"></span><p><b>jamtis support will never DM you or ask for your seed phrase.</b> Not by message, not on any page, not to "verify" or "unlock" anything. Anyone who does is not us.</p></div>
+      <h2 id="safety-risk">Market risk</h2>
+      <ul class="list">
+        <li><b>Anyone can launch a coin.</b> A listing is not an endorsement. Coins can go to zero.</li>
+        <li><b>Bridge risk is real.</b> If a bridge fails, a wrapped token can lose its backing.</li>
+        <li><b>Nothing here is advice.</b> We describe how things work; we don't tell you what to buy.</li>
+      </ul>
+    </article>
+
+    <!-- ===================== REFERENCE ===================== -->
+    <article class="topic" id="rewards" data-group="ref" data-title="Rewards" data-icon="watch">
+      <h1>Rewards. <span>A backstop for holders.</span></h1>
+      <p class="lead">Creators can set aside part of their fee for the people who hold their coin. Every trade adds to it, and it is the holders' to claim. If a project goes quiet, holders keep what was set aside. <b>The creator can't take it back.</b></p>
+      <h2 id="rewards-sides">By side</h2>
+      <div class="dcards">
+        <div class="dcard"><h4>Solana side <span class="pill soon">Coming</span></h4><p>The launch form retains holder-allocation choices, but the proposed splitter v2 payout path is not deployed. New creator fees are 0.5% or 1%; the old v2 model needs revision. Fee collection depends on the venue, not every pool where a token trades.</p></div>
+        <div class="dcard"><h4>Native Monero <span class="pill soon">Next</span></h4><p>Built in the Monero engine. Credited to holders pro rata on every trade, in XMR, with no snapshots. Claims pay only from final deposits, covered by the same reserve proofs as every balance.</p></div>
+      </div>
+      <div class="callout quiet"><span data-g="eye"></span><p data-i18n-html="dc.c3"><b>What it isn't.</b> It is not insurance and it is not a dividend. It does not promise any price or amount. It only holds what trading has paid in; a coin that never trades builds no backstop. Every reward credit and every claim will have a public receipt.</p></div>
+      <h2 id="rewards-words">Why "rewards"</h2>
+      <p>It describes what holders receive: a share of trading fees set aside by the creator. We don't say dividends, yield or returns, because those describe profit from an investment. We don't say insurance, because it only returns what was actually set aside.</p>
+    </article>
+
+    <article class="topic" id="pools" data-group="ref" data-title="Treasury pools" data-icon="markets">
+      <h1>Treasury pools. <span>Pools, not burns.</span></h1>
+      <p class="lead"><span class="pill soon">Later</span> Treasury pools are outside the pump.fun-only initial release. The earlier proposal explored protocol-owned liquidity on <b>Meteora DAMM v2</b>; it depends on a revised fee splitter and separate implementation. The outline below describes that proposal, not an active feature.</p>
+      <h2 id="pools-how">How they work</h2>
+      <ul class="list">
+        <li><b>Compounding:</b> pool fees are collected in the privacy-asset side and a set share is reinvested.</li>
+        <li><b>Time-locked, not burned:</b> positions vest on a schedule and keep earning while locked. Position NFTs are held by a multisig with a timelock.</li>
+        <li><b>Arbitrage:</b> three pools price one coin against three assets; arbitrage keeps them aligned and pays pool fees.</li>
+      </ul>
+      <h2 id="pools-why">Why pools instead of burns</h2>
+      <p>A burn deletes value once. A pool keeps it working: it makes the coin easier to trade, earns fees on every trade and compounds them back in.</p>
+      <h2 id="pools-tradeoffs">Tradeoffs</h2>
+      <p>Bridge risk on all three quote assets, impermanent loss on volatile pairs, and liquidity split across three pools. Each pool will link to its Meteora page when it exists. Until then, nothing on our site claims pool numbers.</p>
+    </article>
+
+    <article class="topic" id="monero" data-group="ref" data-title="Native Monero" data-icon="privacy">
+      <h1>Native Monero. <span>Mainnet-proven, opening next.</span></h1>
+      <p class="lead">The native side trades coins in <b>real XMR</b>, not a wrapped token. The engine behind it has already run on <b>Monero mainnet as the Moonero pad</b>, with 1,571 passing tests and funded runs behind it. It opens inside jamtis next, on fresh keys and servers.</p>
+      <h2 id="monero-custody">Custody, stated plainly</h2>
+      <div class="callout warn"><span data-g="eye"></span><p><b>The Monero side is custodial.</b> You deposit XMR to jamtis; your balance and trades live on the engine's ledger until you withdraw to your own address. On the Monero chain, sender, receiver and amount are hidden. Inside the engine, <b>jamtis can see your trades</b>, the same way any custodian can.</p></div>
+      <h2 id="monero-proofs">What makes it checkable</h2>
+      <ul class="list">
+        <li><b>Reserve proofs:</b> a published liability root, with reserves checked against everything owed.</li>
+        <li><b>Finality:</b> withdrawals and reward claims pay only from final deposits.</li>
+        <li><b>Solvency check:</b> the engine keeps reserves at or above total owed.</li>
+        <li><b>Signed fee rules:</b> the fee rules are published and signed; fees will be listed here before the side opens.</li>
+      </ul>
+      <h2 id="monero-swaps">Getting XMR</h2>
+      <p>Swap SOL, BTC, ZEC or USDC into XMR with <a class="in" href="#swap">Swap</a> today, then deposit when the native side opens.</p>
+    </article>
+
+    <article class="topic" id="privacy-rings" data-group="ref" data-title="Privacy Rings" data-icon="privacy">
+      <h1>Privacy Rings. <span>Keep amounts confidential.</span></h1>
+      <p class="lead"><span class="pill soon">Coming soon</span> We are researching Helius Privacy Rings for an optional private balance on Solana. The first goal is to hold and send supported tokens without publishing the asset or amount of transfers inside the ring.</p>
+      <div class="callout quiet"><span data-g="eye"></span><p><b>Not enabled in jamtis.</b> Today's pump.fun launches and Pump/Jupiter trades are public. This is a planned integration, not a partnership announcement or a release date.</p></div>
+      <h2 id="privacy-rings-visibility">What stays public</h2>
+      <ul class="list">
+        <li><b>Inside the Default Ring:</b> asset and amount are encrypted. Sender and recipient wallet addresses remain visible.</li>
+        <li><b>Entering or leaving:</b> public deposits and withdrawals reveal the token and amount. Timing and surrounding transactions can still reveal connections.</li>
+        <li><b>Trading on a public market:</b> a Pump or Jupiter trade stays public, even if the funds came from a confidential balance.</li>
+      </ul>
+      <h2 id="privacy-rings-pad">How it could help the pad</h2>
+      <p>First, a separate confidential balance and transfer flow for supported Solana tokens. We would validate wXMR, ZEC, wNEAR and each token's compatibility before enabling them. Monero remains our primary asset; wXMR remains a Solana token, not native XMR.</p>
+      <p>Later, we could build <b>confidential OTC settlement</b>: two people agree on a trade, then exchange through a private escrow instead of a public trading pool. Helius supports the building blocks; jamtis would still need to build and verify the settlement rules.</p>
+      <p>Hidden trade details can limit public information about a deal. They do not stop holders selling, guarantee a price, or make a public trade immune to front-running.</p>
+      <h2 id="privacy-rings-ready">What comes before release</h2>
+      <ul class="list">
+        <li>Wallet key recovery, local balance decryption and clear reviews for every deposit, transfer and withdrawal.</li>
+        <li>Tests for supported tokens, mobile performance and failed transactions, with an explicit warning before any transfer becomes public.</li>
+        <li>Review of the SDK, deployed programs and proof service. Helius documents an attested AWS Nitro enclave as the default prover; that trust boundary must be explained.</li>
+      </ul>
+      <h2 id="privacy-rings-sources">Read the source</h2>
+      <p><a class="in" href="https://www.helius.dev/docs/privacy/concepts/overview">Helius privacy overview</a> · <a class="in" href="https://www.helius.dev/docs/privacy/integration/wallet">Wallet integration</a> · <a class="in" href="https://www.helius.dev/docs/privacy/security">Published security reports</a>.</p>
+      <p>Helius's protocol and third-party tokens named RINGS are different things. A third-party app's locks, custody and admin powers need their own verification.</p>
+    </article>
+
+    <article class="topic" id="ai-agents" data-group="ref" data-title="AI agents" data-icon="docs">
+      <h1>AI agents. <span>Research before you act.</span></h1>
+      <p class="lead"><span class="pill soon">Coming soon</span> Planned assistants for market research, mint and fee explanations, watchlist alerts and creator reports. We intend to adapt our existing Bowyer-based agent technology; it is not connected to jamtis yet.</p>
+      <h2 id="ai-agents-first">Read-only first</h2>
+      <ul class="list">
+        <li><b>Understand a coin:</b> summarize its public market data, exact mint and fee route, with sources and timestamps.</li>
+        <li><b>Follow your watchlist:</b> explain changes and deliver requested alerts, with missing or stale data called out.</li>
+        <li><b>Help creators:</b> prepare reports and explain launch settings within the pump.fun-only scope.</li>
+      </ul>
+      <h2 id="ai-agents-control">Your wallet stays in control</h2>
+      <p>The initial plan is research and assistance, not autonomous trading. If transaction proposals are added later, they must use jamtis's review and simulation flow and your wallet signature. An agent's answer is not a verified transaction or a promise of profit.</p>
+      <p>Seed phrases, signing keys and private viewing keys must never enter an AI prompt. Confidential balances would stay outside model context unless you deliberately share specific information.</p>
+      <h2 id="ai-agents-foundation">What we can reuse</h2>
+      <p>The Bowyer-derived runtime already contains report, question-answering and notification tools through MCP, a standard way for AI assistants to call tools. Its current chain integrations are EVM-specific; Solana market adapters and jamtis permissions still need to be built and tested.</p>
+      <h2 id="ai-agents-ready">What comes before release</h2>
+      <p>Source-grounded answers, authenticated tool access, usage limits, reliable alerts and tests against misleading external content. No release date is set. See the <a class="in" href="#roadmap">roadmap</a> for the wider release scope.</p>
+    </article>
+
+    <article class="topic" id="roadmap" data-group="ref" data-title="Roadmap" data-icon="launch">
+      <h1>Roadmap. <span>Gates, not dates.</span></h1>
+      <p class="lead">Each stage ships only when its tests pass and its claims can be verified on chain. No dates, no countdowns.</p>
+      <h2 id="roadmap-stages">Stages</h2>
+      <div class="stage now"><h4>Stage 1 · Solana side <span class="pill s1">Now</span></h4><p>Launch and trade coins paired with wXMR, ZEC or wNEAR. Markets, Launch, Swap via ChangeNOW, Portfolio and Proof in the jamtis app. Candlestick charts.</p></div>
+      <div class="stage"><h4>Native Monero <span class="pill soon">Next</span></h4><p>The mainnet-proven XMR engine inside jamtis: trade in real XMR, rewards in XMR, published reserve proofs.</p></div>
+      <div class="stage"><h4>Privacy Rings <span class="pill soon">Coming soon</span></h4><p>Optional confidential balances and transfers using Helius, with OTC settlement considered later. <a class="in" href="#privacy-rings">Read the privacy plan and limits</a>.</p></div>
+      <div class="stage"><h4>AI agents <span class="pill soon">Coming soon</span></h4><p>Bowyer-based research, explanations and alerts. <a class="in" href="#ai-agents">Read the agent integration plan</a>.</p></div>
+      <div class="stage"><h4>Additional infrastructure <span class="pill soon">Later</span></h4><p>Revised fee splitter v2 and possible treasury pools, with independent review before use. Additional launchpads are outside the initial release; all initial launches use pump.fun.</p></div>
+      <div class="stage"><h4>Stage 4 · More <span class="pill soon">Coming</span></h4><p>TradingView Advanced Charts. Other privacy coins where a Solana token and a sound bridge exist. XMR↔BTC atomic swaps (research).</p></div>
+    </article>
+
+    <article class="topic" id="verify" data-group="ref" data-title="Verify us" data-icon="proof">
+      <h1>Verify us. <span>Receipts over adjectives.</span></h1>
+      <p class="lead">If we say it, there should be a record you can check without trusting us. These are the addresses and the steps.</p>
+      <h2 id="verify-addresses">Addresses</h2>
+      <div class="tbl-wrap"><table class="dt"><thead><tr><th>What</th><th>Address</th></tr></thead><tbody>
+        <tr><td><b>wXMR mint</b></td><td><span class="addr">WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp</span><button class="copy" type="button" data-copy="WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp">Copy</button></td></tr>
+        <tr><td><b>ZEC mint</b></td><td><span class="addr">A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS</span><button class="copy" type="button" data-copy="A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS">Copy</button></td></tr>
+        <tr><td><b>wNEAR mint</b></td><td><span class="addr">3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG</span><button class="copy" type="button" data-copy="3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG">Copy</button></td></tr>
+        <tr><td><b>Fee splitter v1 (program)</b></td><td><span class="addr">3zRgReVhKv6VwUjZi45ubHQ68YtnUREWpohvKDumNWR4</span><button class="copy" type="button" data-copy="3zRgReVhKv6VwUjZi45ubHQ68YtnUREWpohvKDumNWR4">Copy</button></td></tr>
+        <tr><td><b>Treasury (Squads multisig vault)</b></td><td><span class="addr">Euo2zD9hAbKcPZPDzLkeLYpo9oWbj5A9tTxDmZS8gK17</span><button class="copy" type="button" data-copy="Euo2zD9hAbKcPZPDzLkeLYpo9oWbj5A9tTxDmZS8gK17">Copy</button></td></tr>
+      </tbody></table></div>
+      <h2 id="verify-steps">How to check on Solscan</h2>
+      <ol class="steps">
+        <li><b>The quote mint</b>Open <code>solscan.io/token/&lt;mint&gt;</code> and compare it with the table above before you trade.</li>
+        <li><b>A coin's creator fee</b>Open the coin's create transaction on Solscan. The creator fee is set in pump.fun's create instruction.</li>
+        <li><b>Where wXMR fees go</b>Open the fee splitter program and its payouts; the 40/25/25/10 split is visible in every distribution.</li>
+        <li><b>Your own trade</b>Every trade has a signature. Paste it into Solscan; the review links to it after you sign.</li>
+      </ol>
+      <h2 id="verify-more">Also published</h2>
+      <ul class="list">
+        <li><b>Proof page:</b> coins launched through jamtis and the live fee route, each linked to Solscan.</li>
+        <li><b>Build manifests:</b> SHA-256 manifests of the Solana engine, the Monero engine and the fee splitter program.</li>
+        <li><b>Reserve proofs</b> <span class="pill soon">Next</span>: on the native Monero side, a published liability root and reserves checked against total owed.</li>
+      </ul>
+      <p>jamtis borrows its name from a retired Monero address design. Monero does not use Jamtis, and we are not affiliated with or endorsed by the Monero Project.</p>
+    </article>
+
+    <article class="topic" id="glossary" data-group="ref" data-title="Glossary" data-icon="docs">
+      <h1>Glossary. <span>Plain words.</span></h1>
+      <p class="lead">The terms used across the app and these docs, in one place.</p>
+      <h2 id="glossary-terms">Terms</h2>
+      <dl class="gloss">
+        <dt>All-in fee</dt><dd>Everything a trader pays on one trade: pump's fee plus the creator fee. The one number we show.</dd>
+        <dt>Bonding curve</dt><dd>pump.fun's automatic market for a new coin: price rises as it fills. At 100% the coin graduates.</dd>
+        <dt>Graduation</dt><dd>When a curve fills and the coin moves to a PumpSwap pool.</dd>
+        <dt>Pair / quote asset</dt><dd>The token a coin is priced in: wXMR, wNEAR or ZEC.</dd>
+        <dt>Wrapped token</dt><dd>A Solana token that stands for a coin on another chain, backed by a bridge. wXMR is not XMR.</dd>
+        <dt>Creator fee</dt><dd>New launches choose 0.5% or 1%, subject to Pump's live limit. It applies on the bonding curve and canonical PumpSwap pool, not every secondary pool. Older coins may retain different fees.</dd>
+        <dt>Fee splitter</dt><dd>The on-chain program (vault) that divides the creator fee of wXMR coins into fixed buckets.</dd>
+        <dt>Direct route</dt><dd>ZEC and wNEAR coins: the creator fee goes straight to the creator's wallet.</dd>
+        <dt>QuoteControl</dt><dd>pump.fun's list of quote mints that may store their own creator fee. All three of ours are on it.</dd>
+        <dt>Jupiter</dt><dd>The Solana router that prices the SOL → pair hop.</dd>
+        <dt>Simulation</dt><dd>Running a transaction against current chain state before you sign, to show its result.</dd>
+        <dt>Slide to confirm</dt><dd>The gesture that opens the review. It never sends anything by itself.</dd>
+        <dt>Rewards</dt><dd>Part of a creator's fee set aside for holders. A backstop, not a dividend.</dd>
+        <dt>Custodial</dt><dd>The operator holds the funds and keeps the ledger. The native Monero side is custodial.</dd>
+        <dt>Reserve proof</dt><dd>A published check that reserves cover everything owed.</dd>
+        <dt>Mint</dt><dd>A Solana token's address. Two coins can share a name; never a mint.</dd>
+      </dl>
+    </article>
+
+    <article class="topic" id="faq" data-group="ref" data-title="FAQ" data-icon="docs">
+      <h1>FAQ. <span>Short answers.</span></h1>
+      <p class="lead">The questions people ask first. Each answer links to the full page.</p>
+      <h2 id="faq-list">Questions</h2>
+      <div class="faq">
+        <details><summary>Is trading on jamtis private?</summary><p>Not on the Solana side: every trade is public, even when quoted in wXMR. The native Monero side hides sender, receiver and amount on chain, and is custodial. See <a class="in" href="#privacy">Who sees what</a>.</p></details>
+        <details><summary>What does a trade cost?</summary><p>New launches choose a creator fee of 0.5% or 1%, plus venue fees. Existing coins may retain higher fees. Conversion and network costs are separate. See <a class="in" href="#fees">Fees</a>.</p></details>
+        <details><summary>Do I need a wallet?</summary><p>For trading and launching on Solana, yes: Phantom or Solflare. For Swap, no: you send from any wallet to the deposit address the swap shows.</p></details>
+        <details><summary>Where does the creator fee go?</summary><p>ZEC and wNEAR coins: straight to the creator. wXMR coins: the fee splitter divides it 40/25/25/10. See <a class="in" href="#fees-split">the split</a>.</p></details>
+        <details><summary>A swap is stuck. What do I do?</summary><p>Paste your jamtis swap ID in "Check a swap", or open the provider's status page from the swap. If a custodial provider holds it for checks, contact their support with their ID; the funds are with them, not lost.</p></details>
+        <details><summary>Can a coin go to zero?</summary><p>Yes. Anyone can launch a coin and a listing is not an endorsement.</p></details>
+        <details><summary>Will support ever DM me?</summary><p>No. jamtis support will never DM you or ask for your seed phrase.</p></details>
+        <details><summary>Is jamtis part of the Monero Project?</summary><p>No. We borrowed the name of a retired Monero address design; we are not affiliated with or endorsed by the Monero Project.</p></details>
+      </div>
+    </article>
+  </main>
+
+  <aside class="rail" aria-label="On this page">
+    <span class="eyebrow" data-i18n="dc.onPage">On this page</span>
+    <ol id="toc"></ol>
+    <div class="safe"><span class="eyebrow"><span data-g="eye"></span><span data-i18n="hm.s1g">Before you sign</span></span><p data-i18n="dc.check">Check the pair and the fee before you slide to confirm.</p><p data-i18n="dc.noDm">jamtis support will never DM you or ask for your seed phrase.</p><a href="#safety" data-i18n="doc.safety">Safety</a></div>
+  </aside>
+</div>
+
+<footer>
+  <div class="in">
+    <span data-i18n="hm.foot">Not affiliated with the Monero Project. Coins can go to zero. Nothing here is advice.</span>
+    <nav><a href="index.html" data-i18n="dc.home">Home</a><a href="app.html" data-i18n="nav.openApp">Open app</a><a href="#fees" data-i18n="doc.fees">Fees</a><a href="#privacy" data-i18n="doc.privacy">Who sees what</a><a href="https://github.com/jamtisapp/Jamtis-App" target="_blank" rel="noopener noreferrer" aria-label="Jamtis source on GitHub (opens in a new tab)">GitHub</a></nav>
+    <div class="prefs"><button type="button" data-pick="theme"><span data-g="theme"></span><span data-pick-label="theme">Dark</span></button><button type="button" data-pick="lang"><span data-g="globe"></span><span data-pick-label="lang">English</span></button></div>
+  </div>
+</footer>
+<script type="module" src="js/docs.js"></script>
+</body>
+</html>

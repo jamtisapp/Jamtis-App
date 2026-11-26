@@ -1,0 +1,73 @@
+/* "Add funds with SOL": the entry, the sheet and the ChangeNOW box (web/js/changenow-widget.js). */
+
+.cn-entry { display: grid; gap: 12px; align-items: center; }
+.hm-doors + .cn-entry { margin-top: 16px; }
+.cn-entry h2 { margin: 0 0 4px; }
+.cn-entry p { margin: 0; }
+.cn-entry .primary { min-height: 48px; font-size: 16px; width: 100%; }
+@media (min-width: 640px) {
+  .cn-entry { grid-template-columns: 1fr auto; }
+  .cn-entry .primary { width: auto; padding-inline: 22px; }
+}
+
+.cn-sheet {
+  width: min(560px, 100vw); max-width: 100vw; max-height: min(92vh, 900px); margin: auto;
+  padding: 0; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); color: var(--ink); overflow: auto; overscroll-behavior: contain;
+}
+.cn-sheet::backdrop { background: rgb(0 0 0 / .6); }
+@media (max-width: 639px) {
+  .cn-sheet { margin: auto 0 0; width: 100vw; max-height: 94vh; border-radius: 16px 16px 0 0; border-bottom: 0; }
+}
+.cn-sheethead {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.cn-sheethead h2 { margin: 0; font-size: 18px; }
+#solswap-body { padding: 14px 16px 18px; }
+
+.cn { display: grid; gap: 12px; }
+.cn p { margin: 0; }
+.cn-label { font-size: 13px; font-weight: 600; color: var(--dim); letter-spacing: .01em; }
+.cn-warn { padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--warn); color: var(--ink); background: rgb(245 166 35 / .1); font-size: 14px; line-height: 1.45; }
+
+.cn-addrbox { display: grid; gap: 8px; padding: 12px; border-radius: var(--radius); background: var(--panel-2); border: 1px solid var(--line); }
+.cn-addrlabel { font-size: 13px; color: var(--dim); }
+.cn-addr {
+  display: block; font-family: var(--mono); font-size: 15px; line-height: 1.5; word-break: break-all;
+  padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); user-select: all;
+}
+.cn-copy { min-height: 48px; font-size: 16px; width: 100%; }
+
+.cn-missing { display: grid; gap: 10px; padding: 12px; border-radius: var(--radius); background: var(--panel-2); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+
+.cn-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 15px; line-height: 1.45; }
+
+.cn-framewrap { border-radius: var(--radius); overflow: hidden; background: #0b0b0b; }
+.cn-frame { display: block; width: 100%; height: 356px; border: 0; }
+
+.cn-blocked { display: grid; gap: 10px; padding: 12px; border-radius: var(--radius); border: 1px solid var(--warn); font-size: 14px; }
+.cn-blocked[hidden] { display: none; }
+
+.cn-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px;
+  border-radius: var(--radius); border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font: inherit; text-decoration: none; cursor: pointer;
+}
+.cn-btn.primary { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
+.cn-btn:hover { border-color: var(--accent); }
+.cn-small { font-size: 13px; line-height: 1.45; }
+.cn-dim { color: var(--dim); }
+.cn-link { color: var(--accent); }
+
+.cn-close {
+  min-height: 40px; padding: 6px 14px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.cn-btn:focus-visible, .cn-close:focus-visible, .cn-copy:focus-visible, .cn-link:focus-visible, .cn-entry .primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cn-stepper { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; padding: 0; border: 0; background: #0b0b0b; }
+.cn-stepper::backdrop { background: rgb(0 0 0 / .7); }
+.cn-stepper[open] { display: flex; flex-direction: column; }
+.cn-stepbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; color: var(--dim); font-size: 13px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.cn-stepframe { flex: 1; width: 100%; border: 0; }

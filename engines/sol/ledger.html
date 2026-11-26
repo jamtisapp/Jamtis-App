@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ledger — jamtis · Solana</title>
+<meta name="description" content="Every claim about this launchpad that can be read off Solana mainnet right now, each row with its account link. Anything not provable is not printed.">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<link rel="stylesheet" href="css/ledger.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Ledger — jamtis · Solana">
+<meta property="og:description" content="Every claim about this launchpad that can be read off Solana mainnet right now, each row with its account link. Anything not provable is not printed.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ledger — jamtis · Solana">
+<meta name="twitter:description" content="Every claim about this launchpad that can be read off Solana mainnet right now, each row with its account link. Anything not provable is not printed.">
+</head>
+<body>
+<header data-topbar></header>
+
+<main class="lp-page">
+  <p class="lp-welcome-hi">Ledger</p>
+  <h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 10px">Only what the chain can prove.</h1>
+  <p class="lp-subtle" style="max-width:70ch;font-size:14px;margin:0 0 18px">
+    Every figure on this page was read out of a Solana mainnet account in this browser
+    session. Each block names the account, the method and a Solscan link so you can check
+    it independently. Anything that cannot be read is left out rather than estimated.
+  </p>
+
+  <p class="lg-read" data-read></p>
+
+  <nav class="lg-toc" aria-label="Ledger sections">
+    <a href="#supply">wXMR supply</a>
+    <a href="#authorities">Authorities</a>
+    <a href="#quote">Quote admission</a>
+    <a href="#global">Pump Global</a>
+    <a href="#pools">Pools</a>
+    <a href="#fees">Fee structure</a>
+    <a href="#bridge">Bridge</a>
+    <a href="#unproven">Not proven here</a>
+  </nav>
+
+  <div class="lg-stats" data-stats aria-live="polite"></div>
+
+  <div class="lg-proof">
+
+    <!-- 1. wXMR mint -->
+    <section class="lg-card" id="supply" aria-labelledby="h-supply">
+      <div class="lg-card__head">
+        <h2 id="h-supply">wXMR supply</h2>
+        <small>getAccountInfo · jsonParsed + getTokenSupply</small>
+      </div>
+      <div class="lg-card__body" data-block="mint">
+        <p class="lp-loading" style="height:120px"></p>
+      </div>
+    </section>
+
+    <!-- 2. Authorities -->
+    <section class="lg-card" id="authorities" aria-labelledby="h-auth">
+      <div class="lg-card__head">
+        <h2 id="h-auth">Who can change wXMR</h2>
+        <small>getAccountInfo · jsonParsed</small>
+      </div>
+      <div class="lg-card__body" data-block="auth">
+        <p class="lp-loading" style="height:120px"></p>
+      </div>
+    </section>
+
+    <!-- 3. QuoteControl -->
+    <section class="lg-card" id="quote" aria-labelledby="h-quote">
+      <div class="lg-card__head">
+        <h2 id="h-quote">Pump accepts wXMR as a quote asset</h2>
+        <small>getAccountInfo · base64, decoded against Pump's published IDL</small>
+      </div>
+      <div class="lg-card__body" data-block="quote">
+        <p class="lp-loading" style="height:120px"></p>
+      </div>
+    </section>
+
+    <!-- 4. Pump Global -->
+    <section class="lg-card" id="global" aria-labelledby="h-global">
+      <div class="lg-card__head">
+        <h2 id="h-global">Pump Global, key parameters</h2>
+        <small>getAccountInfo · base64, decoded against Pump's published IDL</small>
+      </div>
+      <div class="lg-card__body" data-block="global">
+        <p class="lp-loading" style="height:120px"></p>
+      </div>
+    </section>
+
+    <!-- 5. Pools -->
+    <section class="lg-card" id="pools" aria-labelledby="h-pools">
+      <div class="lg-card__head">
+        <h2 id="h-pools">Every wXMR-quoted pool</h2>
+        <small>DexScreener · liquidity and volume</small>
+      </div>
+      <div class="lg-card__body" data-block="pools">
+        <p class="lp-loading" style="height:160px"></p>
+      </div>
+    </section>
+
+    <!-- 6. Fees -->
+    <section class="lg-card" id="fees" aria-labelledby="h-fees">
+      <div class="lg-card__head">
+        <h2 id="h-fees">Fee structure</h2>
+        <small>nothing to read yet</small>
+      </div>
+      <div class="lg-card__body">
+        <p><strong>Fee structure is being finalised.</strong></p>
+        <p>
+          No fee vault, fee-split program or holder-reward program of ours is deployed on
+          mainnet, so there is no on-chain figure to put on this page. Pump's own program
+          fees exist and are set by Pump, not by this launchpad, and they are deliberately
+          not restated here while our structure is undecided.
+        </p>
+        <p>
+          When a fee program is deployed this section becomes a transaction list: one row
+          per fee event with its signature, so the total can be recomputed from the chain
+          rather than taken on trust.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. Bridge -->
+    <section class="lg-card" id="bridge" aria-labelledby="h-bridge">
+      <div class="lg-card__head">
+        <h2 id="h-bridge">The wXMR bridge</h2>
+        <small>external service, operated by someone else</small>
+      </div>
+      <div class="lg-card__body">
+        <p>
+          wXMR is a wrapped token issued by a third-party bridge, not native Monero. Every
+          wXMR trade on this site is a public Solana transaction.
+        </p>
+        <p>
+          The bridge's own reserve and redemption records are published by the bridge, not
+          by this project:
+          <a href="https://wxmr.io/transparency" target="_blank" rel="noopener noreferrer">wxmr.io/transparency</a>.
+          This project has not independently verified its reserves, authorities, audit
+          status or redemption reliability.
+        </p>
+        <p class="lg-src">Source: external link. Not read, not verified by this project.</p>
+      </div>
+    </section>
+
+    <!-- 8. Not proven -->
+    <section class="lg-card" id="unproven" aria-labelledby="h-unproven">
+      <div class="lg-card__head">
+        <h2 id="h-unproven">Not proven here</h2>
+        <small>listed so the absence is not mistaken for a claim</small>
+      </div>
+      <div class="lg-card__body">
+        <p>The following are not readable from a Solana account, so this page does not state them:</p>
+        <ul class="prose" style="list-style:disc;padding-left:20px;font-size:13px;color:var(--lp-muted);display:grid;gap:8px;margin:0">
+          <li>That the bridge holds one real XMR for every wXMR in circulation.</li>
+          <li>Any fee this launchpad charges. None is set and none is collected.</li>
+          <li>That a coin created through this build can complete a full launch with real funds.</li>
+          <li>That these pools will keep existing or keep their liquidity.</li>
+          <li>Any holder-reward payout. No payout engine is deployed.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="lp-source-line" style="margin-top:24px">
+    Independent project. No affiliation with Monero, Pump or the wXMR bridge is implied.
+    <a href="risk.html">Read the risk disclosure</a>.
+  </p>
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { mountChrome, el } from "./js/app.js";
+import { market, money, count, ago } from "./js/app.js";
+import { curveProgress } from "./js/curve.js";
+import {
+  readLedger, solscan, WXMR_MINT, PUMP_PROGRAM, TOKEN_PROGRAM,
+} from "./js/ledger.js";
+
+mountChrome("ledger.html");
+
+/* 4 decimals so a 12-decimal supply is not silently rounded to 2 places. */
+const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+const tokens = (raw, decimals) => nf.format(Number(raw) / Math.pow(10, decimals)) + " wXMR";
+
+function fail(host, title, err) {
+  host.replaceChildren(
+    el("div", { class: "lg-fail" },
+      el("strong", {}, title),
+      el("p", { style: "margin:0" }, "Nothing is shown in place of this read. Reason from the RPC: "),
+      el("code", {}, String(err && err.message ? err.message : err)),
+    ),
+  );
+}
+
+function link(text, href) {
+  return el("a", { href, target: "_blank", rel: "noopener noreferrer" }, text);
+}
+
+/* ---------------- 1 + 2: the mint ---------------- */
+
+function renderMint(host, m) {
+  const rows = el("dl", { class: "lg-kv" });
+  const add = (k, v, sub) => {
+    rows.append(el("div", {},
+      el("dt", {}, k),
+      el("dd", { class: "num-cell" }, v, sub ? el("small", {}, sub) : null),
+    ));
+  };
+  add("Total supply", tokens(m.supplyRaw, m.decimals), "Raw units on chain: " + m.supplyRaw.toString());
+  if (m.supplyFromGetTokenSupply) {
+    add("Supply (getTokenSupply)", m.supplyFromGetTokenSupply.ui + " wXMR",
+      "Second method, same number. Decimals " + m.supplyFromGetTokenSupply.decimals + ".");
+  }
+  add("Decimals", String(m.decimals), "SPL mint account");
+  add("Mint initialised", m.isInitialized ? "Yes" : "No");
+  add("Mint account", link("Open on Solscan", solscan(WXMR_MINT)), WXMR_MINT);
+  add("Owned by", TOKEN_PROGRAM, "The SPL Token program, per getAccountInfo.");
+
+  const supplyLine = el("p", { class: "lg-src" },
+    "Source: Solana RPC getAccountInfo (jsonParsed) and getTokenSupply on " + WXMR_MINT +
+    ", read at slot " + count(m.slot) + ".");
+  host.replaceChildren(rows, supplyLine);
+}
+
+function renderAuthorities(host, m) {
+  const rows = el("dl", { class: "lg-kv" });
+  const add = (k, v, sub) => {
+    rows.append(el("div", {},
+      el("dt", {}, k),
+      el("dd", { class: "num-cell" }, v, sub ? el("small", {}, sub) : null),
+    ));
+  };
+  add("Mint authority", link("Open on Solscan", solscan(m.mintAuthority)), m.mintAuthority);
+  rows.append(el("div", {},
+    el("dt", {}, "Freeze authority"),
+    el("dd", { class: "num-cell" },
+      m.freezeAuthority ? "Present" : "None",
+      el("small", {}, m.freezeAuthority
+        ? m.freezeAuthority
+        : "Null, as read from the mint account. No wXMR token account can be frozen."),
+    ),
+  ));
+
+  host.replaceChildren(
+    el("p", {}, "A mint authority can create more wXMR tokens. The address below is the one the mint account names; this project does not control it and has not audited it."),
+    rows,
+    el("p", { class: "lg-src" },
+      "Source: Solana RPC getAccountInfo (jsonParsed) on " + WXMR_MINT +
+      ". The mint authority account is itself owned by a separate program (" +
+      "EzBkC8P5wxab9kwrtV5hRdynHAfB5w3UPcPXNgMseVA8), not by a wallet this project controls."),
+  );
+}
+
+/* ---------------- 3: QuoteControl ---------------- */
+
+function renderQuote(host, q) {
+  if (!q.wXMR) {
+    host.replaceChildren(el("div", { class: "lg-none" },
+      el("strong", {}, "wXMR was not found in Pump's quote list"),
+      el("p", { style: "margin:0" }, "The account decoded cleanly but wXMR is not among its " + count(q.count) + " admitted quote mints at this slot."),
+    ));
+    return;
+  }
+  const w = q.wXMR;
+  const rows = el("dl", { class: "lg-kv" });
+  const add = (k, v, sub) => rows.append(el("div", {},
+    el("dt", {}, k), el("dd", { class: "num-cell" }, v, sub ? el("small", {}, sub) : null)));
+
+  add("Quote control account", link("Open on Solscan", solscan(q.address)), q.address);
+  add("Admitted quote mints", count(q.count), "Vector length read from the account.");
+  add("wXMR found at", "Entry #" + count(w.index), "Byte offset " + count(w.offset) + " in the account data.");
+  add("Entry layout verified", q.layoutVerified ? "Yes" : "No",
+    "108 bytes of header plus " + count(q.count) + " entries of 40 bytes equals the account's " + count(q.space) + " bytes.");
+  add("Initial virtual quote reserves for wXMR", count(w.initialVirtualQuoteReserves.toString()),
+    "Raw units, as stored in the entry.");
+  add("Admin key on the account", link("Open on Solscan", solscan(q.admin)), q.admin);
+  add("Owned by program", PUMP_PROGRAM, "Pump's own program.");
+
+  const neighbours = q.entries
+    .map((e, i) => ({ e, i }))
+    .filter(({ i }) => Math.abs(i - w.index) <= 2)
+    .map(({ e, i }) => el("tr", {},
+      el("td", { class: "num" }, "#" + e.index),
+      el("td", {}, el("code", {}, e.mint), e.mint === WXMR_MINT ? " ← wXMR" : ""),
+      el("td", { class: "num" }, e.initialVirtualQuoteReserves.toString()),
+      el("td", {}, el("a", { href: solscan(e.mint), target: "_blank", rel: "noopener noreferrer" }, "Solscan")),
+    ));
+
+  host.replaceChildren(
+    el("p", {}, "Pump's quote control account is an allow-list of the mints that may be used as the quote asset of a coin. wXMR is on that list, which is the chain's own record that wXMR-quoted coins are admitted."),
+    rows,
+    el("p", { style: "font:700 10px var(--font-num);letter-spacing:.14em;text-transform:uppercase;color:var(--lp-muted);margin:0 0 8px" },
+      "Neighbouring entries, decoded"),
+    el("div", { class: "lg-table-wrap" },
+      el("table", { class: "lg-addrs" },
+        el("thead", {}, el("tr", {},
+          el("th", { class: "num", scope: "col" }, "Index"),
+          el("th", { scope: "col" }, "Mint"),
+          el("th", { class: "num", scope: "col" }, "Initial virtual quote reserves"),
+          el("th", { scope: "col" }, "Explorer"),
+        )),
+        el("tbody", {}, ...neighbours),
+      )),
+    el("p", { class: "lg-src" },
+      "Source: Solana RPC getAccountInfo (base64) on " + q.address +
+      ", read at slot " + count(q.slot) + ". Layout decoded against the Global/QuoteControl " +
+      "accounts in @pump-fun/pump-sdk 2.0.0."),
+  );
+}
+
+/* ---------------- 4: Pump Global ---------------- */
+
+const TOKENS_6 = (raw) => count(Math.round(Number(raw) / 1e6)) + " tokens";
+
+function renderGlobal(host, g) {
+  const f = g.fields;
+  const rows = el("dl", { class: "lg-kv" });
+  const add = (k, v, sub) => rows.append(el("div", {},
+    el("dt", {}, k), el("dd", { class: "num-cell" }, v, sub ? el("small", {}, sub) : null)));
+
+  add("Global account", link("Open on Solscan", solscan(g.address)), g.address);
+  add("Owned by program", PUMP_PROGRAM, "Pump's own program.");
+  add("Account size", count(g.space) + " bytes",
+    "The decode consumed " + count(g.decodedLength) + " bytes" + (g.fullyDecoded ? ", matching the account exactly." : ", which does not match the account."));
+  add("Initial real token reserves", TOKENS_6(f.initial_real_token_reserves),
+    "Raw units: " + f.initial_real_token_reserves.toString() + ". This is the starting inventory of every bonding curve.");
+  add("Initial virtual token reserves", TOKENS_6(f.initial_virtual_token_reserves), "Raw units: " + f.initial_virtual_token_reserves.toString());
+  add("Token total supply", TOKENS_6(f.token_total_supply), "Raw units: " + f.token_total_supply.toString());
+  add("Initial virtual quote reserves", nf.format(Number(f.initial_virtual_quote_reserves) / 1e9) + " SOL", "Raw units: " + f.initial_virtual_quote_reserves.toString());
+  add("Initial virtual SOL reserves", nf.format(Number(f.initial_virtual_sol_reserves) / 1e9) + " SOL", "Raw units: " + f.initial_virtual_sol_reserves.toString());
+  add("Curve initialisation", f.initialized ? "Initialised" : "Not initialised");
+  add("Create v2 enabled", f.create_v2_enabled ? "Yes" : "No");
+  add("Migration enabled", f.enable_migrate ? "Yes" : "No");
+  add("Holder rewards enabled", f.is_holder_reward_enabled ? "Yes" : "No",
+    "Pump's holder-reward flag. No payout engine of ours is deployed.");
+  add("Creator fee configurable", f.creator_fee_configurable ? "Yes" : "No");
+  add("Whitelist PDA", link("Open on Solscan", solscan(f.whitelist_pda)), f.whitelist_pda);
+  add("Whitelisted quote mint", link("Open on Solscan", solscan(f.whitelisted_quote_mints[0])), f.whitelisted_quote_mints[0]);
+  add("Authority", link("Open on Solscan", solscan(f.authority)), f.authority);
+  add("Fee recipient", link("Open on Solscan", solscan(f.fee_recipient)), "Pump's fee recipient, set by Pump.");
+  add("Withdraw authority", link("Open on Solscan", solscan(f.withdraw_authority)), f.withdraw_authority);
+  add("Fee recipients recorded", count(f.fee_recipients.filter((a) => a !== "11111111111111111111111111111111").length) + " of 7",
+    "Fee basis-point values are not shown on this page while this project's fee structure is being finalised.");
+
+  host.replaceChildren(
+    el("p", {}, "Pump's Global account holds the parameters every bonding curve starts from. These are Pump's numbers, read fresh, not values this project set."),
+    rows,
+    el("p", { class: "lg-src" },
+      "Source: Solana RPC getAccountInfo (base64) on " + g.address +
+      ", read at slot " + count(g.slot) + ". Fields walked in declaration order against the " +
+      "Global account in @pump-fun/pump-sdk 2.0.0; the walk consumed every byte of the account."),
+  );
+}
+
+/* ---------------- 5: pools ---------------- */
+
+function renderPools(host, m, curves) {
+  const coins = [...(m.coins || [])].sort((a, b) => b.liq - a.liq || b.vol24 - a.vol24);
+  if (m.error) {
+    host.replaceChildren(el("div", { class: "lg-none" },
+      el("strong", {}, "DexScreener did not answer"),
+      el("p", { style: "margin:0" }, "Nothing is listed in its place. Reason: " + m.error),
+    ));
+    return;
+  }
+  if (!coins.length) {
+    host.replaceChildren(el("div", { class: "lg-none" },
+      el("strong", {}, "No wXMR-quoted pairs in the feed"),
+      el("p", { style: "margin:0" }, "DexScreener returned no pair with wXMR as the quote token right now."),
+    ));
+    return;
+  }
+
+  /* A ticker that is empty or only zero-width characters is shown as "no ticker"
+     rather than rendered blank, which would read as a missing row. */
+  const label = (sym) => {
+    const clean = (sym || "").replace(/[\u200B-\u200D\uFEFF\u2060\u00AD]/g, "").replace(/[<>&]/g, "");
+    return clean ? "$" + clean.slice(0, 12) : "no ticker";
+  };
+
+  const rows = coins.map((c) => {
+    const curve = curves.get(c.pair);
+    const cell = curve
+      ? el("div", { class: "lg-curve" },
+          el("div", { class: "lg-curve__track" },
+            el("i", { style: "width:" + Math.round(curve.progress * 100) + "%" })),
+          el("small", {}, (curve.progress * 100).toFixed(1) + "% " + (curve.complete ? "· graduated" : "sold")),
+        )
+      : el("div", { class: "lg-curve lg-curve--none" }, el("small", {}, c.stage === "curved" ? "curve progress unavailable" : "not on a curve"));
+    return el("tr", {},
+      el("td", {}, el("a", { href: c.url, target: "_blank", rel: "noopener noreferrer" }, label(c.symbol))),
+      el("td", {}, c.venue, el("small", { style: "display:block;font-size:10px;color:var(--lp-muted)" }, c.stageLabel)),
+      el("td", { class: "num" }, money(c.liq)),
+      el("td", { class: "num" }, money(c.vol24)),
+      el("td", { class: "num" }, money(c.mc)),
+      el("td", {}, cell),
+      el("td", {}, el("code", {}, c.pair.slice(0, 6) + "…" + c.pair.slice(-4))),
+      el("td", {}, el("a", { href: "https://solscan.io/account/" + c.pair, target: "_blank", rel: "noopener noreferrer" }, "Solscan")),
+    );
+  });
+
+  const withLiq = coins.filter((c) => c.liq > 0);
+  host.replaceChildren(
+    el("p", {}, "Every pair DexScreener reports with wXMR as the quote token. Liquidity and volume are the venue's reported figures; curve progress is read from each bonding-curve account on chain."),
+    el("div", { class: "lg-table-wrap", style: "margin-bottom:14px" },
+      el("table", { class: "lg-addrs" },
+        el("thead", {}, el("tr", {},
+          el("th", { scope: "col" }, "Coin"),
+          el("th", { scope: "col" }, "Venue"),
+          el("th", { class: "num", scope: "col" }, "Liquidity"),
+          el("th", { class: "num", scope: "col" }, "Volume 24h"),
+          el("th", { class: "num", scope: "col" }, "Market cap"),
+          el("th", { scope: "col" }, "Curve progress"),
+          el("th", { scope: "col" }, "Pair"),
+          el("th", { scope: "col" }, "Explorer"),
+        )),
+        el("tbody", {}, ...rows),
+      )),
+    el("p", { class: "lg-src" },
+      "Sources: DexScreener pair data for wXMR " + WXMR_MINT + " (fetched " + ago(m.fetchedAt) +
+      ") for liquidity, volume and market cap; Solana RPC getMultipleAccounts on each pair address " +
+      "for curve progress, against " + coins.filter((c) => curves.has(c.pair)).length + " of " +
+      coins.length + " bonding-curve accounts read. Pools with no liquidity field reported show $0.00 " +
+      "rather than an estimate. Total liquidity across listed pairs: " + money(withLiq.reduce((s, c) => s + c.liq, 0)) + "."),
+  );
+}
+
+/* ---------------- top bar + boot ---------------- */
+
+function renderStats(data, m) {
+  const host = document.querySelector("[data-stats]");
+  const cells = [];
+  if (!data.mint.error) {
+    cells.push({ k: "wXMR supply", v: tokens(data.mint.supplyRaw, data.mint.decimals), s: "SPL mint account", hero: true });
+    cells.push({ k: "Freeze authority", v: data.mint.freezeAuthority ? "Present" : "None", s: "read from the mint" });
+  }
+  if (!data.quote.error) {
+    cells.push({ k: "Quote admission", v: data.quote.wXMR ? "On the list" : "Not listed", s: data.quote.wXMR ? "entry #" + data.quote.wXMR.index + " of " + data.quote.count : data.quote.count + " mints" });
+  }
+  if (!data.global.error) {
+    cells.push({ k: "Curve start", v: TOKENS_6(data.global.fields.initial_real_token_reserves), s: "Pump Global" });
+  }
+  if (m && !m.error) {
+    const coins = m.coins || [];
+    cells.push({ k: "wXMR pairs", v: count(coins.length), s: "DexScreener" });
+    cells.push({ k: "Pool liquidity", v: money(coins.reduce((s, c) => s + c.liq, 0)), s: "reported" });
+  }
+  host.replaceChildren(...cells.map((c) =>
+    el("div", { class: "lg-stat" + (c.hero ? " lg-stat--hero" : "") },
+      el("small", {}, c.k), el("b", {}, c.v), el("span", {}, c.s))));
+}
+
+async function boot() {
+  const [data, m] = await Promise.all([readLedger(), market()]);
+  const read = document.querySelector("[data-read]");
+  const failures = ["mint", "global", "quote"].filter((k) => data[k].error);
+
+  read.replaceChildren(
+    el("span", { class: "badge " + (failures.length ? "badge--dead" : "badge--live") },
+      failures.length ? "Partial read" : "Read from mainnet"),
+    el("b", {}, "Read " + ago(data.readAt)),
+    el("span", {}, failures.length
+      ? failures.length + " of 3 chain reads failed. The failed blocks say so."
+      : "Three Solana accounts read through /api/rpc: the wXMR mint, Pump's Global and Pump's quote control."),
+  );
+
+  if (data.mint.error) fail(document.querySelector('[data-block="mint"]'), "Could not read the wXMR mint", data.mint.error);
+  else { renderMint(document.querySelector('[data-block="mint"]'), data.mint); renderAuthorities(document.querySelector('[data-block="auth"]'), data.mint); }
+
+  if (data.quote.error) fail(document.querySelector('[data-block="quote"]'), "Could not read Pump's quote control", data.quote.error);
+  else renderQuote(document.querySelector('[data-block="quote"]'), data.quote);
+
+  if (data.global.error) fail(document.querySelector('[data-block="global"]'), "Could not read Pump's Global account", data.global.error);
+  else renderGlobal(document.querySelector('[data-block="global"]'), data.global);
+
+  let curves = new Map();
+  if (!m.error && m.coins.length) curves = await curveProgress(m.coins.map((c) => c.pair));
+  renderPools(document.querySelector('[data-block="pools"]'), m, curves);
+  renderStats(data, m);
+}
+
+boot();
+</script>
+</body>
+</html>

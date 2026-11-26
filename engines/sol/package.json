@@ -1,0 +1,28 @@
+{
+    "name": "monerochanpad",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node tools/build.mjs",
+        "prestart": "npm run build",
+        "start": "node tools/serve.mjs",
+        "verify:wxmr": "node tools/verify-wxmr.mjs",
+        "test": "node --test"
+    },
+    "dependencies": {
+        "@noble/curves": "1.9.7",
+        "@pump-fun/pump-sdk": "2.0.0",
+        "@solana/spl-token": "0.4.15",
+        "@solana/web3.js": "1.99.0",
+        "bs58": "6.0.0",
+        "buffer": "6.0.3",
+        "pump-sdk-v4": "npm:@pump-fun/pump-sdk@4.0.0"
+    },
+    "devDependencies": {
+        "esbuild": "0.25.12"
+    },
+    "engines": {
+        "node": ">=24"
+    }
+}

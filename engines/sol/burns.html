@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="burns.title">Burn receipts — jamtis · Solana</title>
+<meta name="description" content="Every $MONEROCHAN burn since launch, each with its transaction, amount, time and USD value at the time. Pad buyback burns: none yet." data-i18n-attr="content:burns.desc">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<link rel="stylesheet" href="css/ledger.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Burn receipts — jamtis · Solana">
+<meta name="twitter:card" content="summary">
+<style>
+  .bn-cat b{font-variant-numeric:tabular-nums}
+  .bn-cat--buyback b{color:var(--lp-muted)}
+  .bn-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .bn-row{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"tag amt usd" "time time tx";gap:6px 10px;align-items:center;border:1px solid var(--lp-line);border-radius:12px;background:var(--lp-panel);padding:12px 14px}
+  .bn-tag{grid-area:tag;font:700 10px var(--font-num);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--lp-raised);color:var(--lp-muted);white-space:nowrap}
+  .bn-tag--graduation{color:var(--lp-orange)}
+  .bn-tag--buyback{color:var(--lp-green)}
+  .bn-amt{grid-area:amt;font-variant-numeric:tabular-nums;min-width:0}
+  .bn-amt small{color:var(--lp-muted);font-weight:400}
+  .bn-usd{grid-area:usd;font-variant-numeric:tabular-nums;color:var(--lp-muted);text-align:right}
+  .bn-time{grid-area:time;color:var(--lp-muted);font-size:12px}
+  .bn-tx{grid-area:tx;font-size:12px;justify-self:end;padding:6px 0}
+  [data-check] p{margin:0;font-size:13px;line-height:1.6}
+  @media(min-width:900px){.bn-row{grid-template-columns:180px minmax(0,1fr) 110px 190px 150px;grid-template-areas:"tag amt usd time tx"}.bn-time{font-size:13px}}
+</style>
+</head>
+<body>
+<header data-topbar></header>
+
+<main class="lp-page">
+  <p class="lp-welcome-hi" data-i18n="burns.kicker">Burn receipts</p>
+  <h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 10px" data-i18n="burns.h1">Every $MONEROCHAN burn, with its receipt.</h1>
+  <p class="lp-subtle" style="max-width:70ch;font-size:14px;margin:0 0 18px" data-i18n="burns.lede">Each row is one burn found on Solana: the transaction, the amount, the time, and what it was worth in USD at that time. Our server reads every transaction that touched the token, so nothing here is typed in by hand.</p>
+
+  <p class="lg-read" data-read aria-live="polite"><span class="lp-loading" style="height:20px;width:220px;display:inline-block"></span></p>
+
+  <div class="lg-stats" data-summary aria-live="polite"><p class="lp-loading" style="height:90px"></p></div>
+
+  <section class="lg-card" aria-labelledby="h-check" style="margin:14px 0">
+    <div class="lg-card__head"><h2 id="h-check" data-i18n="burns.check.title">Do the receipts add up?</h2><small data-i18n="burns.check.src">Receipts vs mint supply</small></div>
+    <div class="lg-card__body" data-check><p class="lp-loading" style="height:40px"></p></div>
+  </section>
+
+  <section class="lg-card" aria-labelledby="h-buyback" style="margin:14px 0">
+    <div class="lg-card__head"><h2 id="h-buyback" data-i18n="burns.bb.title">Pad buyback burns</h2><small data-i18n="burns.bb.src">None yet</small></div>
+    <div class="lg-card__body">
+      <p data-i18n="burns.bb.body">No pad buyback burn has happened yet. Coins launched on the pad send 0.50% of each trade to a buyback wallet. Using it for buyback + burn is coming: it is not running yet. When it starts, every burn will be published with its transaction.</p>
+      <p><span data-i18n="burns.bb.wallet">Buyback wallet:</span> <span data-buyback>…</span></p>
+    </div>
+  </section>
+
+  <h2 style="font-size:20px;margin:24px 0 12px" data-i18n="burns.list.title">All burns, newest first</h2>
+  <div data-list><p class="lp-loading" style="height:200px"></p></div>
+
+  <p class="lg-src" style="margin-top:14px" data-i18n="burns.price.src">USD values are approximate: the close of the 15-minute GeckoTerminal candle that contains the burn, from the MONEROCHAN/SOL Meteora pool (or the pump.fun curve before that pool existed). Hover a value to see the pool and candle.</p>
+  <p class="lp-source-line" style="margin-top:18px"><a href="status.html" data-i18n="nav.status">What works today</a> · <a href="risk.html" data-i18n="status.foot.risk">Read the risk disclosure</a></p>
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { mountChrome } from "./js/app.js";
+mountChrome("burns.html");
+import("./js/burns-page.js");
+</script>
+</body>
+</html>

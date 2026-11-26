@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>jamtis · terminal</title>
+<meta name="description" content="Live pump.fun trenches for wXMR, ZEC and wNEAR pairs on Solana: new, graduating and in pools. Quick buys open a simulated review before your wallet signs.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="jamtis">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/terminal.css">
+<script src="js/boot.js"></script>
+</head>
+<body data-m="xmr" data-view="terminal">
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<div class="status" id="banner" role="status">Loading live markets…</div>
+
+<header class="top">
+  <a class="brand" href="index.html" data-i18n-attr="aria-label:nav.home" aria-label="jamtis home"><img src="mark.svg" alt="" width="22" height="22">jamtis</a>
+  <nav class="tabs" data-i18n-attr="aria-label:nav.app" aria-label="App">
+    <a href="app.html#markets" data-i18n="nav.markets">Markets</a><a href="terminal.html" aria-current="page" data-i18n="nav.terminal">Terminal</a><a href="app.html#launch" data-i18n="nav.launch">Launch</a><a href="app.html#swap" data-i18n="nav.swap">Swap</a><a href="app.html#portfolio" data-i18n="nav.portfolio">Portfolio</a><a href="app.html#proof" data-i18n="nav.proof">Proof</a><a href="docs.html" data-i18n="nav.docs">Docs</a>
+  </nav>
+  <div class="grow"></div>
+  <div class="bal" hidden><span class="eyebrow" data-i18n="wallet.balance">Balance</span><span class="priv n" id="bal-sol">— SOL</span><span class="priv n muted" id="bal-usd"></span></div>
+  <button class="ibtn" id="privbtn" aria-pressed="false" data-i18n-attr="title:app.privacyTitle;aria-label:app.privacy" title="Privacy mode: hide balances and sizes" aria-label="Privacy mode"><span data-g="eye"></span></button>
+  <button class="btn primary sm" id="connect" data-i18n="wallet.connect">Connect</button>
+</header>
+
+<div class="tbar" id="tbar">
+  <div class="tpair" role="group" aria-label="Pair"><i class="thumb" aria-hidden="true"></i>
+    <button data-q="wxmr" aria-pressed="true"><i style="background:var(--c-xmr)"></i>wXMR</button>
+    <button data-q="zec" aria-pressed="false"><i style="background:var(--c-zec)"></i>ZEC</button>
+    <button data-q="wnear" aria-pressed="false"><i style="background:var(--c-near)"></i>wNEAR</button>
+  </div>
+  <label class="tsearch"><span data-g="search"></span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search name, ticker or mint" aria-label="Search coins" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
+  <span class="pill" translate="no">pump.fun</span>
+  <div class="tpre" id="tpre" role="group" aria-label="Quick buy amount">
+    <span class="eyebrow">Quick buy</span>
+    <div class="chips" id="presets"></div>
+    <button class="ibtn sm" id="pre-edit" type="button" title="Edit quick buy amounts" aria-label="Edit quick buy amounts"></button>
+  </div>
+  <div class="grow"></div>
+  <div class="tctl">
+    <button class="ibtn" id="pause" type="button" aria-pressed="false" title="Pause live updates (P)" aria-label="Pause live updates" aria-keyshortcuts="p"></button>
+    <button class="ibtn" id="sound" type="button" aria-pressed="false" title="Sound on new coin" aria-label="Sound on new coin"></button>
+    <button class="ibtn" id="flash" type="button" aria-pressed="false" title="Flash new coins" aria-label="Flash new coins"></button>
+    <button class="ibtn" id="keys" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-haspopup="dialog" aria-keyshortcuts="Shift+/"></button>
+  </div>
+</div>
+
+<div class="ttabs" id="ttabs" role="group" aria-label="Columns">
+  <button data-col="new" aria-pressed="true"><span data-i18n="list.new">New</span> <span class="ct n" data-ct="new"></span></button>
+  <button data-col="grad" aria-pressed="true"><span data-i18n="list.grad">Graduating</span> <span class="ct n" data-ct="grad"></span></button>
+  <button data-col="live" aria-pressed="false"><span data-i18n="list.live">In pools</span> <span class="ct n" data-ct="live"></span></button>
+</div>
+
+<main class="cols" id="main" tabindex="-1">
+  <section class="col" data-col="new" aria-labelledby="h-new">
+    <header class="ch"><h2 id="h-new" data-i18n="list.new">New</h2><span class="ct n" data-ct="new"></span><span class="fon" hidden>filtered</span><div class="grow"></div><button class="ibtn sm fbtn" type="button" aria-expanded="false" aria-controls="f-new" title="Filter New" aria-label="Filter New"></button></header>
+    <form class="fpop" id="f-new" data-col="new" hidden></form>
+    <div class="list" role="list" aria-labelledby="h-new" aria-busy="true"></div>
+  </section>
+  <section class="col" data-col="grad" aria-labelledby="h-grad">
+    <header class="ch"><h2 id="h-grad" data-i18n="list.grad">Graduating</h2><span class="ct n" data-ct="grad"></span><span class="fon" hidden>filtered</span><div class="grow"></div><button class="ibtn sm fbtn" type="button" aria-expanded="false" aria-controls="f-grad" title="Filter Graduating" aria-label="Filter Graduating"></button></header>
+    <form class="fpop" id="f-grad" data-col="grad" hidden></form>
+    <div class="list" role="list" aria-labelledby="h-grad" aria-busy="true"></div>
+  </section>
+  <section class="col" data-col="live" aria-labelledby="h-live">
+    <header class="ch"><h2 id="h-live" data-i18n="list.live">In pools</h2><span class="ct n" data-ct="live"></span><span class="fon" hidden>filtered</span><div class="grow"></div><button class="ibtn sm fbtn" type="button" aria-expanded="false" aria-controls="f-live" title="Filter In pools" aria-label="Filter In pools"></button></header>
+    <form class="fpop" id="f-live" data-col="live" hidden></form>
+    <div class="list" role="list" aria-labelledby="h-live" aria-busy="true"></div>
+  </section>
+</main>
+
+<nav class="tabbar" data-i18n-attr="aria-label:nav.app" aria-label="App">
+  <a href="app.html#markets"><span class="gi" data-g="markets" data-gv="fo"></span><span data-i18n="nav.markets">Markets</span></a>
+  <a href="app.html#launch"><span class="gi" data-g="launch" data-gv="fo"></span><span data-i18n="nav.launch">Launch</span></a>
+  <a href="terminal.html" aria-current="page"><span class="gi" id="tb-term"></span><span data-i18n="nav.terminal">Terminal</span></a>
+  <a href="app.html#portfolio"><span class="gi" data-g="portfolio" data-gv="fo"></span><span data-i18n="nav.portfolio">Portfolio</span></a>
+  <a href="app.html#proof"><span class="gi" data-g="proof" data-gv="fo"></span><span data-i18n="nav.proof">Proof</span></a>
+</nav>
+
+<script type=module src=js/glyphs.js></script>
+<script type=module src=js/terminal.js></script>
+</body>
+</html>

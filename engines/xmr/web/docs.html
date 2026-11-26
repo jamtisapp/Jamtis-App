@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Docs — How to use jamtis</title>
+<meta name="description" content="How to use jamtis: accounts, deposits, buying, selling, launching a coin, referrals, withdrawals and fees. Paid in real Monero." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/due-diligence.css" />
+</head>
+<body>
+<main class="wrap dd-page">
+  <header class="dd-hero">
+    <p>Docs</p>
+    <h1>How to use jamtis</h1>
+    <p>jamtis is a launchpad and trading book paid in real Monero (XMR). No wrapped token, no browser wallet to connect. You send XMR in, trade, and send XMR out.</p>
+  </header>
+
+  <aside class="dd-state" aria-labelledby="dd-contents">
+    <h2 id="dd-contents">Contents</h2>
+    <ul>
+      <li><a href="#account">1. Your account and recovery key</a></li>
+      <li><a href="#deposit">2. Add XMR to your balance</a></li>
+      <li><a href="#buy">3. Buy a coin</a></li>
+      <li><a href="#sell">4. Sell</a></li>
+      <li><a href="#withdraw">5. Withdraw to your own wallet</a></li>
+      <li><a href="#launch">6. Launch a coin</a></li>
+      <li><a href="#referrals">7. Referrals and rewards</a></li>
+      <li><a href="#fees">8. Fees and timings</a></li>
+      <li><a href="#safety">9. Keeping your account safe</a></li>
+      <li><a href="#verify">10. Checking us</a></li>
+      <li><a href="#faq">11. Common questions</a></li>
+    </ul>
+  </aside>
+
+  <section class="dd-section" id="account" aria-labelledby="h-account"><h2 id="h-account">1. Your account and recovery key</h2>
+    <p>Your jamtis account is created in your browser the first time you open jamtis. It is a set of keys that sign everything you do: deposits, buys, sells, launches and withdrawals.</p>
+    <ul>
+      <li><strong>Save your recovery key.</strong> Open <a href="/account.html">Profile</a> and write the recovery key down on paper. It is the only way to restore the account on a new device.</li>
+      <li><strong>It only works on jamtis.</strong> The recovery key is not a BIP39 or Polyseed phrase and cannot be imported into Cake, Feather or any other Monero wallet. That is expected.</li>
+      <li><strong>Add email and two-factor</strong> in Profile so a lost device or stolen session cannot empty the account.</li>
+      <li>Sessions stay signed in on your device. Sign out from Profile on shared computers.</li>
+    </ul>
+  </section>
+
+  <section class="dd-section" id="deposit" aria-labelledby="h-deposit"><h2 id="h-deposit">2. Add XMR to your balance</h2>
+    <ol>
+      <li>Open <a href="/wallet.html">Wallet</a>. Your personal deposit address is shown straight away.</li>
+      <li>Send XMR to it from any Monero wallet (Cake, Feather, Monero GUI) or an exchange.</li>
+      <li>The deposit appears at once as pending, and is credited after <strong>10 confirmations</strong> (about 20 minutes).</li>
+    </ol>
+    <p>No XMR yet? Use <strong>Add funds with SOL</strong> on the Wallet page, or any swap service, and set your jamtis deposit address as the destination.</p>
+    <p>Always copy the address from your own Wallet page. Do not reuse an address someone sent you in chat.</p>
+  </section>
+
+  <section class="dd-section" id="buy" aria-labelledby="h-buy"><h2 id="h-buy">3. Buy a coin</h2>
+    <ol>
+      <li>Open <a href="/markets.html">Coins</a> and pick one.</li>
+      <li>Type how much XMR to spend, or tap an amount.</li>
+      <li>Read the quote: what you pay, roughly how many units you get, and any change that comes back.</li>
+      <li>Press <strong>Buy now</strong>. With XMR in your balance it fills instantly.</li>
+    </ol>
+    <p><strong>Price protection.</strong> Every buy carries a price limit (1% by default). If the price moves more than that before your buy lands, nothing is spent and you can try again at the new price.</p>
+    <p>Units bought with a fresh deposit become sellable once that deposit is final on Monero. The page shows a countdown.</p>
+    <p>Prefer charts? <a href="/terminal.html">Trade</a> opens the 3D voxel chart, the tape, and order tools. Every coin page also has an <strong>Open 3D chart</strong> button.</p>
+  </section>
+
+  <section class="dd-section" id="sell" aria-labelledby="h-sell"><h2 id="h-sell">4. Sell</h2>
+    <ol>
+      <li>Open <a href="/positions.html">Portfolio</a> or the coin page.</li>
+      <li>Each holding shows exactly what a sale pays and the minimum you will accept.</li>
+      <li>Press <strong>Sell to my balance</strong> to get XMR back into your jamtis balance instantly, or choose <strong>Send to a Monero address instead</strong> to be paid on-chain.</li>
+    </ol>
+    <p>Selling into your balance has no withdrawal or network charge, so it is the cheapest way to move between coins.</p>
+  </section>
+
+  <section class="dd-section" id="withdraw" aria-labelledby="h-withdraw"><h2 id="h-withdraw">5. Withdraw to your own wallet</h2>
+    <ol>
+      <li>Create a normal Monero wallet on your phone or computer (Cake or Feather are fine) and copy its receive address.</li>
+      <li>Open <a href="/wallet.html">Wallet</a> → <strong>Withdraw</strong>, paste the address and the amount.</li>
+      <li>Review the payout line: amount, withdrawal fee and Monero network charge. Confirm.</li>
+    </ol>
+    <p>The withdrawable amount is everything that has reached finality (15 confirmations for funds that just arrived). There is no per-user withdrawal cap. You can save a withdrawal address in Profile, and optionally turn on an address delay so a new address must wait before it can be paid.</p>
+  </section>
+
+  <section class="dd-section" id="launch" aria-labelledby="h-launch"><h2 id="h-launch">6. Launch a coin</h2>
+    <ol>
+      <li>Open <a href="/create.html">Launch</a>. Pick <strong>Fair launch</strong>, <strong>Crowdfund</strong> or <strong>Pool launch</strong>.</li>
+      <li>Enter the name and symbol, and optionally a logo and banner, a one-line description, a longer description and your links.</li>
+      <li>Choose your creator fee (default 1% of each buy, at most 4%).</li>
+      <li>Press <strong>Start coin</strong>, then <strong>Launch now from my balance</strong>. You can add a first buy in the same step.</li>
+    </ol>
+    <p><strong>Everything is locked at launch.</strong> Name, pictures, links and fees are hashed into the coin record and every buyer's receipt. A later change would be visible, so choose carefully. Pictures are resized in your browser, stripped of hidden data such as GPS, and stored on jamtis itself.</p>
+    <p>A fair launch trades on a bonding curve and moves into its own trading pool once its reserve reaches 10 XMR. A crowdfund collects toward a goal and refunds everyone if the goal is missed.</p>
+    <p>Creator fees collect in your account. Claim them from Wallet; claims land in your jamtis balance, ready to trade or withdraw.</p>
+  </section>
+
+  <section class="dd-section" id="referrals" aria-labelledby="h-referrals"><h2 id="h-referrals">7. Referrals and rewards</h2>
+    <ul>
+      <li>Get your invite link from <a href="/wallet.html">Wallet</a>. You can pick a short alias for it.</li>
+      <li>When people you invite trade, you earn part of the platform fee, up to three levels deep. Exact shares are on <a href="/rules.html">Rules and fees</a>.</li>
+      <li>Referral and reward claims are paid into your jamtis balance, not to an outside address. Reuse them or withdraw whenever you like.</li>
+      <li>Self-referral does not count, and your own link cannot be applied to your own account.</li>
+    </ul>
+  </section>
+
+  <section class="dd-section" id="fees" aria-labelledby="h-fees"><h2 id="h-fees">8. Fees and timings</h2>
+    <ul>
+      <li><strong>Platform fee:</strong> 1% of each buy.</li>
+      <li><strong>Creator fee:</strong> set by each coin, 1% by default, 4% at most. Total fees on a buy or sell never exceed 5%. Coins launched before 29 October 2026 keep the fee they launched with (up to 5% creator, 6% in all).</li>
+      <li><strong>Trade page:</strong> an extra 1% for the terminal tools.</li>
+      <li><strong>Launch fee:</strong> 0.01 XMR.</li>
+      <li><strong>Withdrawals:</strong> a 1% withdrawal fee plus the Monero network charge, both shown before you confirm.</li>
+      <li><strong>Minimum buy:</strong> 0.001 XMR.</li>
+      <li><strong>Deposits:</strong> credited after 10 confirmations (about 20 minutes).</li>
+    </ul>
+    <p>Fees are fixed for each coin when it launches. Platform rules are signed, and any change is published at least 72 hours before it takes effect. The live, signed numbers are always on <a href="/rules.html">Rules and fees</a>.</p>
+  </section>
+
+  <section class="dd-section" id="safety" aria-labelledby="h-safety"><h2 id="h-safety">9. Keeping your account safe</h2>
+    <ul>
+      <li>jamtis will never ask for your recovery key, your Monero wallet seed or your private keys. Anyone who does is a scammer.</li>
+      <li>Check the address bar before you sign in or deposit. Bookmark the site and open it from the bookmark.</li>
+      <li>Turn on email and two-factor in Profile, and keep the recovery key offline.</li>
+      <li>jamtis holds your balance in its wallet (custodial). Keep only what you are trading, and withdraw the rest.</li>
+    </ul>
+  </section>
+
+  <section class="dd-section" id="verify" aria-labelledby="h-verify"><h2 id="h-verify">10. Checking us</h2>
+    <p>The reserve pill at the top of every page compares XMR held against XMR owed. More detail:</p>
+    <ul>
+      <li><a href="/reserves.html">Proof of reserves</a>: what the wallet holds versus what users are owed.</li>
+      <li><a href="/rules.html">Rules and fees</a>: the signed rules, their history, and pending changes.</li>
+      <li><a href="/due-diligence.html">Due diligence</a>: plain answers about custody, privacy, security and current limitations.</li>
+    </ul>
+  </section>
+
+  <section class="dd-section" id="faq" aria-labelledby="h-faq"><h2 id="h-faq">11. Common questions</h2>
+    <p><strong>Is this real Monero?</strong> Yes. Deposits and withdrawals are ordinary Monero mainnet transactions. There is no wrapped XMR. If you hold SOL or another coin, you swap it to XMR first, then deposit.</p>
+    <p><strong>My deposit isn't showing.</strong> It appears after the first confirmation and is credited at 10. Check that you sent to the address on your own Wallet page.</p>
+    <p><strong>"The price moved past your price protection."</strong> Someone traded first. Nothing was spent; press Buy again for the new price.</p>
+    <p><strong>Can I import my recovery key into Cake?</strong> No. It only restores your jamtis account. To hold XMR in Cake, withdraw to a Cake address.</p>
+    <p><strong>Can a creator change the logo after launch?</strong> No. The pictures and details are part of the locked launch record.</p>
+  </section>
+
+  <footer class="dd-footer"><p>Numbers on this page follow the current signed rules. If anything here disagrees with <a href="/rules.html">Rules and fees</a>, the signed rules win.</p></footer>
+</main>
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' https://changenow.io; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Wallet — jamtis</title>
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/balance.css" />
+<link rel="stylesheet" href="/nft.css" />
+<link rel="stylesheet" href="/changenow.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/directory.html">Spend XMR</a>
+      <a href="/wallet.html" aria-current="page">Wallet</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <section class="panel" aria-labelledby="wallet-kind-h">
+    <h2 id="wallet-kind-h">jamtis key and Monero wallet</h2>
+    <p>Your jamtis recovery key controls coin tokens, pool positions, and signing in this browser. It is not a Monero wallet address. It is also not a Monero wallet or seed phrase.</p>
+    <p>Keep and send XMR with an external Monero wallet, such as Cake Wallet or the official Monero GUI.</p>
+    <p class="status status-warn" id="fundingstate" aria-live="polite">Checking whether funding is open…</p>
+  </section>
+
+  <section class="panel" id="balancecard" data-balance-card="Your XMR balance" hidden aria-label="Your XMR balance"></section>
+
+  <section class="panel cn-entry" id="solswap" aria-labelledby="solswap-h">
+    <div>
+      <h2 id="solswap-h">Have SOL, not XMR?</h2>
+      <p class="muted">Swap SOL for XMR on ChangeNOW, a third-party exchange. It sends the XMR straight to your deposit address; jamtis never touches your SOL.</p>
+    </div>
+    <button type="button" class="primary" id="solswap-open" aria-haspopup="dialog">Swap SOL on ChangeNOW</button>
+  </section>
+  <dialog class="cn-sheet" id="solswap-sheet" aria-labelledby="solswap-sheet-h">
+    <div class="cn-sheethead"><h2 id="solswap-sheet-h">Swap SOL on ChangeNOW</h2><button type="button" class="cn-close" id="solswap-close">Close</button></div>
+    <div id="solswap-body"></div>
+  </dialog>
+
+  <section class="panel xp-intro xp-keycard" aria-labelledby="keyhead">
+    <div>
+       <p class="xp-kicker">jamtis access</p>
+       <h2 id="keyhead">jamtis recovery key</h2>
+      <p class="xp-keyfield"><code id="seed">hidden</code></p>
+      <div class="xp-keyactions">
+        <button class="primary" id="reveal" type="button">reveal</button>
+        <button id="copyseed" type="button">copy</button>
+      </div>
+      <p class="warnbox">
+         This jamtis key controls your units in every coin. It lives only in this browser, and nobody can reset it. Lose it
+        (or clear this browser) and your units are gone. Write it down now, on paper.
+      </p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="noteshead">
+    <div class="xp-head">
+      <div>
+         <h2 id="noteshead">Coin-token notes on this device</h2>
+        <small>One entry per buy.</small>
+      </div>
+    </div>
+    <ul class="notes xp-notes" id="notes"><li class="empty">Loading…</li></ul>
+  </section>
+
+  <section class="panel" id="nftpanel" aria-labelledby="nfthead" hidden>
+    <div class="xp-head">
+      <div>
+        <h2 id="nfthead">Your NFTs</h2>
+        <small>Liquid NFTs held by this browser's jamtis key. Your jamtis recovery key restores them.</small>
+      </div>
+    </div>
+    <div id="nftlist"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="refhead">
+    <div class="xp-head">
+      <div>
+        <h2 id="refhead">Referrals</h2>
+        <small id="refshare">Paid in XMR, out of the platform's cut. The people you refer pay nothing extra.</small>
+      </div>
+    </div>
+    <dl class="xp-facts" id="refstats"><dt>Loading…</dt><dd></dd></dl>
+    <label for="reflink">Your referral link</label>
+    <div class="xp-keyactions">
+      <input id="reflink" readonly spellcheck="false" />
+      <button id="copyref" type="button">copy</button>
+    </div>
+    <details><summary>Show referral link QR</summary><div class="xp-qr xb-qr" id="refqr" role="img" aria-label="QR code of your referral link"></div></details>
+    <form id="alias-form" class="xp-ref-alias" hidden>
+      <label for="refalias">Choose your referral code</label>
+      <p class="small muted" id="alias-help">3–24 letters, numbers, hyphens or underscores. One choice, forever. Your original link will still work.</p>
+      <div class="xp-keyactions">
+        <input id="refalias" name="referral-alias" aria-describedby="alias-help alias-status" autocomplete="off" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" placeholder="quiet-miner" />
+        <button id="alias-check" type="button">Check availability</button>
+      </div>
+      <p class="small muted">Preview: <output id="alias-preview" for="refalias">Enter a code to preview your link.</output></p>
+      <label class="xp-ref-alias-confirm"><input id="alias-permanent" type="checkbox" /> <span>I understand this code cannot be changed, transferred or deleted.</span></label>
+      <p id="alias-status" class="status" role="status" hidden></p>
+      <div class="buttons"><button id="alias-create" class="primary" type="submit" disabled>Save permanent code</button></div>
+    </form>
+    <p class="small muted" id="alias-saved" hidden></p>
+    <details id="ref-advanced"><summary>Advanced: original fallback</summary><p class="small muted">Your original code <code id="ref-generated-code"></code> and link stay valid permanently.</p><label for="ref-fallback">Original referral link</label><div class="xp-keyactions"><input id="ref-fallback" readonly spellcheck="false" /><button id="copyref-fallback" type="button">Copy original link</button></div></details>
+    <p><strong>Referral earnings go to your jamtis balance.</strong></p>
+    <p class="small muted">Claim here, reuse the balance, or withdraw later from Wallet.</p>
+    <p class="small muted" id="refquote" role="status">Loading claim fees…</p>
+    <div class="buttons">
+      <button class="primary" id="refclaim" type="button">Claim referral earnings</button>
+    </div>
+    <p class="status" id="refstatus" role="status" hidden></p>
+    <details><summary>Claim history</summary><ul class="notes" id="refhistory"><li class="empty">Loading…</li></ul></details>
+    <details><summary>Referral terms</summary><p class="small muted" id="refterms"></p></details>
+    <h3>Referred by</h3>
+    <p id="refby" class="muted">Nobody yet.</p>
+    <label for="refcode">Have a referral code?</label>
+    <div class="xp-keyactions">
+      <input id="refcode" autocomplete="off" spellcheck="false" />
+      <button id="userefcode" type="button">Use code</button>
+    </div>
+    <p class="small muted">
+      A code applies to keys this browser has not traded with yet: each new key is bound to it, signed by that key, before its
+      first trade, and a binding can never be changed.
+    </p>
+  </section>
+
+  <div class="xp-wallet-cols">
+    <section class="panel" aria-labelledby="restorehead">
+      <h2 id="restorehead">Restore a different jamtis key</h2>
+      <label for="import">64 hexadecimal characters</label>
+      <input id="import" autocomplete="off" spellcheck="false" />
+      <div class="buttons">
+        <button id="dorestore" type="button">Restore</button>
+      </div>
+      <p class="status" id="status" hidden></p>
+      <div class="xp-danger">
+        <p><b>Leaving this browser?</b> Forget wipes the key from it. Only do this if the key is written down.</p>
+        <button id="forget" type="button">Forget this key and its notes</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="bookhead">
+      <h2 id="bookhead">This book's rules</h2>
+      <dl class="xp-facts" id="bookinfo"><dt>Loading…</dt><dd></dd></dl>
+    </section>
+  </div>
+
+  <footer class="small">
+    <p>Restoring a jamtis key swaps the coin-token notes on this device for the ones that key owns. It does not restore an external Monero wallet.</p>
+  </footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/wallet.js"></script>
+<script type="module" src="/js/balance-mount.js"></script>
+<script type="module" src="/js/nft-wallet.js"></script>
+<script type="module" src="/js/changenow-mount.js"></script>
+</body>
+</html>

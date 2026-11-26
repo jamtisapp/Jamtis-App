@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Coins — jamtis</title>
+<meta name="description" content="Every coin on jamtis, paid for in Monero. Every buy can carry a price limit." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/board.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html" aria-current="page">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/directory.html">Spend XMR</a>
+      <a href="/wallet.html">Wallet</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <header class="xp-pagetitle">
+    <h2>Coins</h2>
+    <p>Coins raising money and coins already trading. Tap one to open it.</p>
+  </header>
+
+  <section class="xp-platstats" id="platstats" aria-label="Platform volume" aria-live="polite" hidden></section>
+  <script type="module" src="/js/platform-stats.js"></script>
+
+  <div class="xp-board">
+    <section class="xp-board-main" id="markets" aria-labelledby="markets-title">
+      <div class="xp-head">
+        <div>
+          <h2 id="markets-title">All coins</h2>
+          
+        </div>
+        <div class="xp-filter" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="fund" aria-pressed="false">Crowdfunds</button>
+          <button type="button" data-filter="curve" aria-pressed="false">New coins</button>
+          <button type="button" data-filter="pool" aria-pressed="false">In a pool</button>
+        </div>
+      </div>
+      <div class="xp-tools">
+        <label class="sr-only" for="q">Search coins</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Search by name or symbol" />
+        <label class="sr-only" for="sort">Sort coins</label>
+        <select id="sort">
+          <option value="new">Newest</option>
+          <option value="reserve">Most XMR held</option>
+          <option value="progress">Furthest along</option>
+        </select>
+      </div>
+      <div id="list" class="xp-cards" aria-live="polite" aria-busy="true">
+        <div class="skeleton xp-card-skel"></div>
+        <div class="skeleton xp-card-skel"></div>
+        <div class="skeleton xp-card-skel"></div>
+      </div>
+      <p id="status" class="status" hidden></p>
+    </section>
+
+    <aside class="xp-board-side" aria-label="Help and proof">
+      <section id="guide" class="xp-guide xp-guide-compact" aria-labelledby="guide-title"></section>
+
+      <a class="xp-side-card xp-proof" href="/reserves.html" id="proofcard">
+        <svg class="xp-side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>
+          <strong>Is the money there?</strong>
+          <small id="proofline">See what we hold against what we owe.</small>
+        </span>
+      </a>
+
+      <a class="xp-side-card xp-proof" href="/terminal.html">
+        <svg class="xp-side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 6-7"/></svg>
+        <span>
+          <strong>Trading terminal</strong>
+          <small>Charts and the full trade view, for people who trade.</small>
+        </span>
+      </a>
+    </aside>
+  </div>
+
+  <footer class="small">
+    <p>Coins are records in our book, not tokens on the Monero chain. We hold the XMR; check the reserve.</p>
+  </footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/board.js"></script>
+</body>
+</html>

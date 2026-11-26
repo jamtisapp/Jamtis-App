@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="gw.title">Get wXMR — jamtis · Solana</title>
+<meta name="description" content="How to get wXMR and SOL on Solana, what the mint can and cannot prove, and what to check before you bridge." data-i18n-attr="content:gw.desc">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<link rel="stylesheet" href="css/ledger.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Bring XMR — jamtis · Solana" data-i18n-attr="content:gw.title">
+<meta property="og:description" content="How to get wXMR and SOL on Solana, what the mint can and cannot prove, and what to check before you bridge." data-i18n-attr="content:gw.desc">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bring XMR — jamtis · Solana" data-i18n-attr="content:gw.title">
+<meta name="twitter:description" content="How to get wXMR and SOL on Solana, what the mint can and cannot prove, and what to check before you bridge." data-i18n-attr="content:gw.desc">
+</head>
+<body>
+<header data-topbar></header>
+
+<main class="lp-page">
+  <p class="lp-welcome-hi" data-i18n="nav.getwxmr">Get wXMR</p>
+  <h1 style="font-size:clamp(26px,5vw,40px);margin:0 0 10px" data-i18n="gw.h1">Two assets, not one.</h1>
+  <p class="lp-subtle" style="max-width:70ch;font-size:14px;margin:0 0 18px" data-i18n="gw.lede">
+    Every market on this site is quoted in wXMR and settled in SOL. You need a little of
+    each before you can trade. Here is the shortest honest path to both, and what to check
+    before you send anything across a bridge.
+  </p>
+
+  <p class="lg-read" data-read></p>
+
+  <nav class="lg-toc" aria-label="Get wXMR sections" data-i18n-attr="aria-label:gw.tocLabel">
+    <a href="#order" data-i18n="gw.toc.order">What you need</a>
+    <a href="#steps" data-i18n="gw.toc.steps">The order to do it in</a>
+    <a href="#mint" data-i18n="gw.toc.mint">Verify the mint, not the ticker</a>
+    <a href="#check" data-i18n="gw.toc.check">Before you bridge</a>
+    <a href="#limits" data-i18n="gw.toc.limits">What wXMR is not</a>
+  </nav>
+
+  <div class="lg-proof">
+
+    <section class="lg-card" id="order" aria-labelledby="h-order">
+      <div class="lg-card__head">
+        <h2 id="h-order" data-i18n="gw.toc.order">What you need</h2>
+        <small data-i18n="gw.sub.order">two balances on Solana</small>
+      </div>
+      <div class="lg-card__body">
+        <dl class="lg-kv">
+          <div>
+            <dt>wXMR</dt>
+            <dd class="num-cell">
+              <span data-i18n="gw.kv.wxmrText">The quote asset. Every coin here is priced against it.</span>
+              <small data-i18n="gw.kv.wxmrNote">Wrapped XMR on Solana, issued by a third-party bridge. Not native Monero.</small>
+            </dd>
+          </div>
+          <div>
+            <dt>SOL</dt>
+            <dd class="num-cell">
+              <span data-i18n="gw.kv.solText">Pays Solana network fees and settles any route out of wXMR.</span>
+              <small data-i18n="gw.kv.solNote">Keep a small balance even if you only buy, or the transaction cannot land.</small>
+            </dd>
+          </div>
+        </dl>
+        <p data-i18n="gw.order.note">
+          Both arrive in a Solana wallet, not a Monero wallet. A Monero wallet holds
+          native XMR and cannot hold wXMR, and a Solana wallet holds neither native XMR
+          nor the Monero mainnet.
+        </p>
+      </div>
+    </section>
+
+    <section class="lg-card" id="steps" aria-labelledby="h-steps">
+      <div class="lg-card__head">
+        <h2 id="h-steps" data-i18n="gw.toc.steps">The order to do it in</h2>
+        <small data-i18n="gw.sub.steps">smallest commitment first</small>
+      </div>
+      <div class="lg-card__body">
+        <div class="lg-steps">
+          <article class="lg-step">
+            <div class="lg-step__n" aria-hidden="true">1</div>
+            <div>
+              <h3 data-i18n="gw.s1.h">Get a little SOL first</h3>
+              <p data-i18n="gw.s1.p">
+                Buy a small amount of SOL on a mainnet exchange or in a Solana wallet and
+                send it to your Solana address. You need it for fees even if every other
+                step is free, so this is the one asset that cannot be skipped.
+              </p>
+            </div>
+          </article>
+          <article class="lg-step">
+            <div class="lg-step__n" aria-hidden="true">2</div>
+            <div>
+              <h3 data-i18n="gw.s2.h">Check the bridge before you use it</h3>
+              <p data-step="s2"></p>
+            </div>
+          </article>
+          <article class="lg-step">
+            <div class="lg-step__n" aria-hidden="true">3</div>
+            <div>
+              <h3 data-i18n="gw.s3.h">Bridge a small amount first</h3>
+              <p data-i18n="gw.s3.p">
+                Send a small test amount end to end before sending anything you would mind
+                losing. Confirm wXMR has landed in your Solana wallet, not only that the
+                bridge showed you a receipt.
+              </p>
+            </div>
+          </article>
+          <article class="lg-step">
+            <div class="lg-step__n" aria-hidden="true">4</div>
+            <div>
+              <h3 data-i18n="gw.s4.h">Verify the mint address yourself</h3>
+              <p data-i18n="gw.s4.p">
+                Copy the wXMR mint address from the block below and compare it character by
+                character with the one your bridge or wallet shows you. A matching ticker
+                proves nothing; several tokens can use the name "XMR".
+              </p>
+            </div>
+          </article>
+          <article class="lg-step">
+            <div class="lg-step__n" aria-hidden="true">5</div>
+            <div>
+              <h3 data-i18n="gw.s5.h">Keep SOL for fees</h3>
+              <p data-i18n="gw.s5.p">
+                Leave a fee balance in SOL. Every trade, including one that only touches
+                wXMR, is a Solana transaction that needs SOL to land.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="lg-cta">
+          <a class="lp-button lp-button-primary" href="https://wxmr.io/" target="_blank" rel="noopener noreferrer" data-i18n="gw.cta.bridge">Open the wXMR bridge</a>
+          <a class="lp-button lp-button-soft" href="https://explorer.solana.com/address/WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp" target="_blank" rel="noopener noreferrer" data-i18n="gw.cta.explorer">wXMR on Solana Explorer</a>
+          <button class="lp-button lp-button-soft" type="button" data-fund data-i18n="gw.cta.fund">Funding help</button>
+        </div>
+        <p class="lg-src" data-i18n="gw.linksNote">
+          Both links leave this site. The bridge is an external service operated by someone
+          else. Solana balances and trades are public.
+        </p>
+      </div>
+    </section>
+
+    <section class="lg-card" id="mint" aria-labelledby="h-mint">
+      <div class="lg-card__head">
+        <h2 id="h-mint" data-i18n="gw.toc.mint">Verify the mint, not the ticker</h2>
+        <small data-i18n="gw.sub.mint">getAccountInfo · jsonParsed, read live</small>
+      </div>
+      <div class="lg-card__body" data-block="mint">
+        <p class="lp-loading" style="height:120px"></p>
+      </div>
+    </section>
+
+    <section class="lg-card" id="check" aria-labelledby="h-check">
+      <div class="lg-card__head">
+        <h2 id="h-check" data-i18n="gw.toc.check">Before you bridge</h2>
+        <small data-i18n="gw.sub.check">the questions that cost money to skip</small>
+      </div>
+      <div class="lg-card__body">
+        <ul class="prose" style="list-style:disc;padding-left:20px;font-size:13px;color:var(--lp-muted);display:grid;gap:9px;margin:0">
+          <li data-i18n-html="gw.q1"><strong>Where does the wXMR end up?</strong> A Solana address, and only if the mint is the one shown on this page.</li>
+          <li data-i18n-html="gw.q2"><strong>What backs it?</strong> One real XMR for every wXMR in circulation, or something else. Only the bridge can answer this, and it is not checked here.</li>
+          <li data-i18n-html="gw.q3"><strong>Can it be redeemed, and by whom?</strong> Read the bridge's redemption terms before bridging a large amount.</li>
+          <li data-i18n-html="gw.q4"><strong>What happens if the bridge stops?</strong> There is no fallback route to native XMR from this site.</li>
+          <li data-i18n-html="gw.q5"><strong>Which network?</strong> Only Solana mainnet. A token sent on another network is gone.</li>
+          <li data-i18n-html="gw.q6"><strong>What will the transaction ask for?</strong> Read every transaction in your wallet before signing. Anything you do not recognise, decline.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lg-card" id="limits" aria-labelledby="h-limits">
+      <div class="lg-card__head">
+        <h2 id="h-limits" data-i18n="gw.toc.limits">What wXMR is not</h2>
+        <small data-i18n="gw.sub.limits">said plainly, because the name invites the wrong assumption</small>
+      </div>
+      <div class="lg-card__body">
+        <p data-i18n-html="gw.limits.p1">
+          <strong>wXMR is not native Monero, and trading it is not private.</strong> Every
+          wXMR transfer is a public Solana transaction. Balances, amounts and counterparties
+          are visible on a public explorer. None of Monero's privacy properties carry over
+          to this wrapper.
+        </p>
+        <p data-i18n-html="gw.limits.p2">
+          No affiliation with the Monero project, with Pump, or with the wXMR bridge is
+          claimed. Independent project. Read the
+          <a href="risk.html">risk disclosure</a> and the
+          <a href="ledger.html">ledger</a>, which lists exactly what is and is not provable.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { mountChrome, el, count } from "./js/app.js";
+import { readWXMR, solscan, WXMR_MINT, TOKEN_PROGRAM } from "./js/ledger.js";
+import { t, tNodes, number } from "./js/i18n.js";
+
+mountChrome("bringxmr.html");
+
+const host = document.querySelector('[data-block="mint"]');
+const read = document.querySelector("[data-read]");
+
+// Step 2 keeps the bridge link as a node, so word order follows the language.
+const step2 = document.querySelector('[data-step="s2"]');
+if (step2) {
+  const link = el("a", {
+    href: "https://wxmr.io/transparency", target: "_blank", rel: "noopener noreferrer",
+  }, "wxmr.io/transparency");
+  step2.replaceChildren(...tNodes("gw.s2.p", { link }));
+}
+
+function fail(err) {
+  host.replaceChildren(el("div", { class: "lg-fail" },
+    el("strong", {}, t("gw.fail.title")),
+    el("p", { style: "margin:0" }, ...tNodes("gw.fail.text", {
+      err: el("code", {}, String(err && err.message ? err.message : err)),
+    })),
+  ));
+}
+
+(async () => {
+  try {
+    const m = await readWXMR();
+    const rows = el("dl", { class: "lg-kv" });
+    const add = (k, v, sub) => rows.append(el("div", {},
+      el("dt", {}, k), el("dd", { class: "num-cell" }, v, sub ? el("small", {}, sub) : null)));
+
+    add(t("gw.mint.addr"), el("a", {
+      href: solscan(WXMR_MINT), target: "_blank", rel: "noopener noreferrer",
+      style: "font:700 12.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere",
+    }, WXMR_MINT), t("gw.mint.addrNote"));
+    add(t("gw.mint.decimals"), String(m.decimals), t("gw.mint.decimalsNote"));
+    add(t("gw.mint.supply"),
+      number(Number(m.supplyRaw) / Math.pow(10, m.decimals), { maximumFractionDigits: 4 }) + t("gw.mint.supplyUnit"),
+      t("gw.mint.raw", { raw: m.supplyRaw.toString() }));
+    add(t("gw.mint.freeze"), t(m.freezeAuthority ? "gw.mint.present" : "gw.mint.none"), t("gw.mint.freezeNote"));
+    add(t("gw.mint.auth"), el("a", { href: solscan(m.mintAuthority), target: "_blank", rel: "noopener noreferrer", style: "overflow-wrap:anywhere" }, m.mintAuthority),
+      t("gw.mint.authNote"));
+    add(t("gw.mint.owner"), TOKEN_PROGRAM, t("gw.mint.ownerNote"));
+
+    host.replaceChildren(
+      el("p", {}, t("gw.mint.only")),
+      rows,
+      el("p", { class: "lg-src" }, t("gw.mint.source", { mint: WXMR_MINT, slot: count(m.slot) })),
+    );
+    read.replaceChildren(
+      el("span", { class: "badge badge--live" }, t("gw.read.ok")),
+      el("span", {}, t("gw.read.note")),
+    );
+  } catch (err) {
+    read.replaceChildren(el("span", { class: "badge badge--dead" }, t("gw.read.failBadge")));
+    fail(err);
+  }
+})();
+</script>
+</body>
+</html>

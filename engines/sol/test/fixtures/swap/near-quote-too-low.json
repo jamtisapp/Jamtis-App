@@ -1,0 +1,38 @@
+{
+ "recordedAt": "2026-11-08T21:45:44.011Z",
+ "note": "Recorded live from 1click.chaindefuser.com with dry: true (no deposit address opened). Keyless.",
+ "now": 1794174000000,
+ "tape": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/v0/quote",
+    "body": {
+     "dry": true,
+     "swapType": "EXACT_INPUT",
+     "slippageTolerance": 100,
+     "originAsset": "nep141:sol.omft.near",
+     "depositType": "ORIGIN_CHAIN",
+     "destinationAsset": "nep141:btc.omft.near",
+     "amount": "10000000",
+     "refundTo": "1nc1nerator11111111111111111111111111111111",
+     "refundType": "ORIGIN_CHAIN",
+     "recipient": "1111111111111111111114oLvT2",
+     "recipientType": "DESTINATION_CHAIN",
+     "deadline": "2026-11-08T23:40:00.000Z",
+     "quoteWaitingTimeMs": 3000,
+     "referral": "jamtis"
+    }
+   },
+   "response": {
+    "status": 400,
+    "json": {
+     "message": "Amount is too low for bridge, try at least 71667852",
+     "correlationId": "1df7354e-2164-48ce-bce0-23388f6dad44",
+     "timestamp": "2026-11-08T21:45:42.757Z",
+     "path": "/v0/quote"
+    }
+   }
+  }
+ ]
+}

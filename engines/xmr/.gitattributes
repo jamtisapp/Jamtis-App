@@ -1,0 +1,4 @@
+# Vendored third-party files are pinned by hash (SRI and tests): never convert
+# their line endings on checkout.
+web/vendor/** -text
+web/js/social/** -text

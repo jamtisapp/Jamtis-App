@@ -1,0 +1,196 @@
+/* Daily check-in and the XP ladder. Dark-first, matching the launchpad shell.
+
+   The 7-day strip is the centre of this page because that is the loop the spec
+   came from: days 1-6 small, day 7 a gift. The grid below it is the honest
+   version, and it deliberately shows missed days as missed. A grid that painted
+   every recent day would be prettier and a lie.
+
+   Every colour here is a token from launchpad.css or a fixed pair checked against
+   the #090909 background, so nothing depends on a new palette. */
+
+.xp-page { max-width: 940px; }
+
+/* ---------- sign-in ---------- */
+
+.xp-signin { margin: 22px 0 0; }
+.xp-signin__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 15px 17px; border: 1px solid var(--lp-line); border-radius: 12px; background: var(--lp-panel);
+}
+.xp-signin__text { margin: 0; font-size: 13px; color: #d2d2d2; max-width: 54ch; line-height: 1.55; }
+.xp-signin__seen { margin: 5px 0 0; font-size: 11.5px; }
+.xp-signin__who { font-size: 13px; display: inline-flex; align-items: baseline; gap: 6px; }
+.xp-signin__who b { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* ---------- buttons ---------- */
+
+.xp-btn {
+  appearance: none; cursor: pointer; min-height: 44px; padding: 0 18px;
+  border: 0; border-radius: 10px; background: var(--lp-orange); color: #0c0c0c;
+  font: 700 13.5px system-ui, sans-serif; letter-spacing: -0.01em;
+}
+.xp-btn:hover { background: #ff7a26; }
+.xp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.xp-btn--ghost { background: transparent; color: var(--lp-ink); box-shadow: inset 0 0 0 1px var(--lp-line); }
+.xp-btn--ghost:hover { border-color: var(--lp-orange); color: var(--lp-orange); }
+
+/* ---------- the read-only banner ---------- */
+
+.xp-viewing {
+  margin: 16px 0 0; padding: 12px 15px; border: 1px solid var(--lp-line);
+  border-left: 3px solid var(--lp-orange); border-radius: 12px; background: var(--lp-panel);
+  font-size: 12.5px; color: #d2d2d2; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline;
+}
+.xp-viewing a { font-weight: 700; white-space: nowrap; }
+
+/* ---------- the four numbers ---------- */
+
+.xp-stats {
+  margin: 16px 0 0; display: grid; gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  background: var(--lp-line); border: 1px solid var(--lp-line); border-radius: 12px; overflow: hidden;
+}
+.xp-stat { background: var(--lp-panel); padding: 13px 15px; display: grid; gap: 4px; }
+.xp-stat small { font: 650 10px system-ui; letter-spacing: 0.13em; text-transform: uppercase; color: var(--lp-muted); }
+.xp-stat b { font: 750 19px/1.1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -0.02em; }
+/* Phones: two columns, and an odd last stat spans the row instead of leaving a grey hole. */
+@media (max-width: 520px) {
+  .xp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xp-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* With a record loaded, Today's content sits above the tabs; no empty block below them. */
+.xp-page .p-panel:empty { min-height: 0; }
+
+/* ---------- the level bar ---------- */
+
+.xp-level { margin: 14px 0 0; padding: 15px 17px; border: 1px solid var(--lp-line); border-radius: 12px; background: var(--lp-panel); }
+.xp-level__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; flex-wrap: wrap; }
+.xp-level__bar { margin-top: 10px; height: 8px; border-radius: 999px; background: #242424; overflow: hidden; }
+.xp-level__bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--lp-orange), #ffb066); border-radius: 999px; }
+.xp-level__next { margin: 9px 0 0; font-size: 11.5px; }
+
+/* ---------- the 7-day strip ---------- */
+
+.xp-strip { margin: 14px 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.xp-day {
+  display: grid; gap: 3px; justify-items: center; padding: 10px 4px;
+  border: 1px solid var(--lp-line); border-radius: 10px; background: #141414; min-width: 0;
+}
+.xp-day__dow { font: 700 10px system-ui; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lp-muted); }
+.xp-day__mark { font-size: 15px; line-height: 1.1; color: var(--lp-orange); min-height: 17px; }
+.xp-day__val { font: 700 10.5px ui-monospace, SFMono-Regular, Consolas, monospace; color: #9a9a9a; }
+.xp-day.is-hit { background: #1d1509; border-color: #6b3d12; }
+.xp-day.is-hit .xp-day__val { color: #ffbe8a; }
+.xp-day.is-frozen { border-style: dashed; border-color: #4a4a4a; }
+.xp-day.is-today { border-color: var(--lp-orange); }
+.xp-day.is-today .xp-day__val { color: var(--lp-orange); }
+
+/* ---------- the call to action ---------- */
+
+.xp-cta { margin: 16px 0 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.xp-done { margin: 0; font-size: 13px; color: var(--lp-muted); }
+
+/* ---------- the long grid ---------- */
+
+.xp-grid { margin: 4px 0 0; display: grid; grid-template-columns: repeat(35, 1fr); gap: 3px; }
+.xp-grid__c {
+  aspect-ratio: 1; border-radius: 2px; background: #1c1c1c; border: 1px solid transparent;
+}
+.xp-grid__c.is-hit { background: var(--lp-orange); }
+.xp-grid__c.is-frozen { background: #3a3a3a; border-style: dashed; border-color: #6a6a6a; }
+
+/* ---------- cosmetics ---------- */
+
+.xp-cosmetics { margin: 4px 0 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+.xp-cos {
+  display: grid; gap: 3px; padding: 13px 14px; border-radius: 12px;
+  border: 1px solid var(--lp-line); background: var(--lp-panel);
+}
+.xp-cos__swatch { font-size: 19px; line-height: 1.2; }
+.xp-cos__name { font: 700 12.5px system-ui; }
+.xp-cos__lvl { font: 650 10.5px ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--lp-muted); }
+.xp-cos.is-owned { border-color: #4a3a1c; background: #1a1610; }
+.xp-cos.is-owned .xp-cos__lvl { color: #ffbe8a; }
+.xp-cos.is-locked { opacity: 0.55; }
+
+.xp-emoji { margin: 18px 0 0; padding: 15px 17px; border: 1px solid var(--lp-line); border-radius: 12px; background: var(--lp-panel); }
+.xp-emoji b { font-size: 13px; }
+.xp-emoji p { margin: 7px 0 0; font-size: 12.5px; }
+.xp-emoji p:last-child { margin-bottom: 0; }
+
+/* ---------- the ladder table ---------- */
+
+.xp-page .lp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.xp-page .lp-table caption { text-align: left; padding-bottom: 10px; font-size: 12px; }
+.xp-page .lp-table th, .xp-page .lp-table td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--lp-line); vertical-align: top; }
+.xp-page .lp-table thead th { font: 650 10px system-ui; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lp-muted); }
+.xp-page .lp-table td.num { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; text-align: right; white-space: nowrap; }
+.xp-page .lp-table tbody th { font-weight: 700; }
+
+/* ---------- narrow phones ---------- */
+
+@media (max-width: 560px) {
+  .xp-strip { gap: 4px; }
+  .xp-day { padding: 8px 2px; }
+  .xp-day__val { font-size: 9.5px; }
+  /* The 35-column grid cannot fit at 390px, so it wraps into rows instead of
+     shrinking each cell to a few pixels. */
+  .xp-grid { grid-template-columns: repeat(15, 1fr); gap: 4px; }
+  .xp-cosmetics { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+/* ---------- chat ---------- */
+
+.chat { --chat-accent: var(--lp-orange); display: grid; gap: 0; padding: 0; margin-top: 18px; }
+.chat__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--lp-line); }
+.chat__head h2 { margin: 0; font-size: 14px; letter-spacing: -0.01em; }
+.chat__live { font: 650 10.5px ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--lp-muted); }
+.chat__live[data-state="live"] { color: #30d158; }
+.chat__list { list-style: none; margin: 0; padding: 6px 0; max-height: 420px; min-height: 160px; overflow-y: auto; overscroll-behavior: contain; }
+.chat__empty { padding: 34px 16px; text-align: center; color: var(--lp-muted); font-size: 13px; }
+.chat__msg { padding: 8px 16px; border-left: 2px solid transparent; }
+.chat__msg.is-mine { border-left-color: var(--chat-accent); background: #ffffff05; }
+.chat__msg.is-deleted .chat__body { color: var(--lp-muted); font-style: italic; }
+.chat__meta { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--lp-muted); }
+.chat__who { font-weight: 700; color: var(--lp-ink) !important; text-decoration: none; }
+.chat__who:hover { color: var(--chat-accent) !important; }
+.chat__lvl { font: 700 10px ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--chat-accent); }
+.chat__actions { margin-left: auto; display: inline-flex; gap: 4px; }
+.chat__act { appearance: none; border: 0; background: none; color: var(--lp-muted); font: 600 11px system-ui; cursor: pointer; min-height: 32px; padding: 0 6px; border-radius: 6px; }
+.chat__act:hover { color: var(--lp-ink); background: #ffffff0d; }
+.chat__body { margin: 3px 0 0; font-size: 13.5px; line-height: 1.5; color: #e6e6e6; overflow-wrap: anywhere; white-space: pre-wrap; }
+.chat__status { margin: 0; padding: 0 16px; min-height: 18px; font-size: 12px; color: #ffcdaa; }
+.chat__form { display: grid; gap: 8px; padding: 12px 16px 14px; border-top: 1px solid var(--lp-line); }
+.chat__note { margin: 0; font-size: 12.5px; color: var(--lp-muted); }
+.chat__input { width: 100%; resize: vertical; min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--lp-line); background: #0e0e0e; color: var(--lp-ink); font: 14px/1.45 system-ui, sans-serif; }
+.chat__input:focus { outline: 2px solid var(--chat-accent); outline-offset: 1px; }
+.chat__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.chat__emoji { display: flex; gap: 2px; flex-wrap: wrap; }
+.chat__emo { appearance: none; border: 0; background: none; font-size: 17px; min-width: 36px; min-height: 36px; border-radius: 8px; cursor: pointer; }
+.chat__emo:hover { background: #ffffff10; }
+.chat__send { min-width: 92px; }
+.coin-chat { margin-top: 18px; }
+@media (max-width: 560px) { .chat__list { max-height: 360px; } .chat__msg, .chat__head, .chat__form { padding-left: 13px; padding-right: 13px; } }
+
+/* ---------- check-in page: off state, tabs, legibility floor ---------- */
+
+.xp-off {
+  margin: 18px 0 0; padding: 18px; border: 1px solid var(--lp-line); border-left: 3px solid var(--lp-orange);
+  border-radius: 12px; background: var(--lp-panel); display: grid; gap: 10px; justify-items: start;
+}
+.xp-off h2 { margin: 0; font-size: 17px; }
+.xp-off p { margin: 0; font-size: 13px; line-height: 1.6; color: #d2d2d2; max-width: 60ch; }
+.xp-btn--link { display: inline-flex; align-items: center; text-decoration: none; }
+.xp-page .p-tabs { margin-top: 18px; }
+.xp-page .lp-tab { min-height: 44px; }
+.xp-table-wrap { overflow-x: auto; }
+/* Nothing on this page is set below 12px. */
+.xp-page .p-source,
+.xp-signin__seen,
+.xp-level__next,
+.xp-stat small,
+.xp-day__dow,
+.xp-day__val,
+.xp-cos__lvl,
+.xp-page .lp-table thead th { font-size: 12px; }
+.xp-day__val, .xp-day__dow { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) { .xp-day__val, .xp-day__dow { font-size: 12px; letter-spacing: 0; } }

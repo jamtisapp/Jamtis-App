@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Start a coin — jamtis</title>
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/balance.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html" aria-current="page">Create</a>
+      <a href="/directory.html">Spend XMR</a>
+      <a href="/wallet.html">Wallet</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <header class="xp-pagetitle">
+    <h2>Start something</h2>
+    <p>A few short steps, then a one-time create fee in XMR. Nothing is final until you pay.</p>
+  </header>
+
+  <form class="xp-create" id="form" novalidate>
+   <div class="xp-create-main">
+    <div class="xp-wizhead">
+      <ol class="xp-wizprogress" id="wizprogress" aria-label="Steps"></ol>
+      <div class="xp-say">
+        <p class="xp-say-bubble" id="wizsay">Not sure? A crowdfund is the safest for the people backing you.</p>
+      </div>
+    </div>
+
+    <section class="panel xp-step" id="steptype" aria-labelledby="step-type">
+      <h2 class="xp-step-h" id="step-type"><span aria-hidden="true">1</span> What are you starting?</h2>
+      <fieldset class="xp-types" id="types">
+        <legend class="sr-only">Type of launch</legend>
+        <label class="xp-type" for="type-crowdfund">
+          <input type="radio" name="type" id="type-crowdfund" value="crowdfund" />
+          <span class="xp-type-name">Crowdfund</span>
+          <span class="xp-type-line">Everyone is refunded if the goal is missed.</span>
+        </label>
+        <label class="xp-type" for="type-fair">
+          <input type="radio" name="type" id="type-fair" value="fair" />
+          <span class="xp-type-name">Fair launch</span>
+          <span class="xp-type-line">Nothing upfront but the fee.</span>
+        </label>
+        <label class="xp-type" for="type-pool">
+          <input type="radio" name="type" id="type-pool" value="pool" />
+          <span class="xp-type-name">Pool launch</span>
+          <span class="xp-type-line">You put in the first XMR yourself.</span>
+        </label>
+      </fieldset>
+      <details class="xp-learn">
+        <summary>Learn more about the three types</summary>
+        <p><b>Crowdfund:</b> you set a goal in XMR and a deadline. Backers' XMR waits in escrow. Reach the goal and trading opens, with that XMR backing the coin's units; miss it and every backer is refunded.</p>
+        <p><b>Fair launch:</b> the price starts low and rises as people buy. Once enough XMR is in, the coin moves to its trading pool on its own.</p>
+        <p><b>Pool launch:</b> you put in the opening XMR yourself, and trading starts against it right away.</p>
+      </details>
+    </section>
+
+    <section class="panel xp-step" id="stepname" aria-labelledby="step-name" hidden>
+      <h2 class="xp-step-h" id="step-name"><span aria-hidden="true">2</span> <strong class="xp-step-t" id="namehead">Name it</strong></h2>
+      <div class="xp-pair">
+        <div>
+          <label for="name" id="namelabel">Name</label>
+          <input id="name" name="name" maxlength="40" required autocomplete="off" placeholder="Dark Forest" />
+        </div>
+        <div>
+          <label for="symbol">Short symbol <small>2 to 10 letters or digits</small></label>
+          <input id="symbol" name="symbol" maxlength="10" required autocomplete="off" placeholder="MRCHAN" />
+        </div>
+      </div>
+      <div class="xp-picture">
+        <span class="xp-av xp-av-text xp-av-lg" id="picAv" aria-hidden="true">?</span>
+        <img class="xp-av xp-av-lg" id="picImg" alt="" width="64" height="64" hidden />
+        <div class="xp-picture-pick">
+          <label for="logoFile">Logo <small>optional · PNG, JPEG, WebP or GIF · square works best</small></label>
+          <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+          <label for="bannerFile">Banner <small>optional · wide, shown at 3:1</small></label>
+          <input id="bannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+          <img class="xp-banner-pv" id="bannerImg" alt="" hidden />
+          <p class="muted xb-small" id="picStatus" aria-live="polite">Pictures are resized in your browser, stripped of hidden data, stored on jamtis and locked into the coin at launch. They cannot be changed later.</p>
+        </div>
+      </div>
+      <details class="xp-learn" id="aboutfold">
+        <summary>Tell people about it <small>optional</small></summary>
+        <label for="tagline">One line about it</label>
+        <input id="tagline" maxlength="120" autocomplete="off" placeholder="What it is, in one sentence" />
+        <div id="aboutbox">
+          <label for="description" id="desclabel">What it is for <small>shown on its page</small></label>
+          <textarea id="description" maxlength="600" rows="4" placeholder="What the coin is, and how backers will know it happened"></textarea>
+          <div class="xp-pair">
+            <div>
+              <label for="who">Who is behind it</label>
+              <input id="who" maxlength="40" autocomplete="off" placeholder="A name or handle people know" />
+            </div>
+            <div>
+              <label for="website">Website</label>
+              <input id="website" maxlength="300" autocomplete="off" inputmode="url" placeholder="https://… or an .onion address" />
+            </div>
+          </div>
+          <div class="xp-pair">
+            <div>
+              <label for="linkx">X</label>
+              <input id="linkx" maxlength="300" autocomplete="off" inputmode="url" placeholder="@handle or x.com/handle" />
+            </div>
+            <div>
+              <label for="linktelegram">Telegram</label>
+              <input id="linktelegram" maxlength="300" autocomplete="off" inputmode="url" placeholder="@name or t.me/name" />
+            </div>
+          </div>
+          <label for="linkgithub">GitHub</label>
+          <input id="linkgithub" maxlength="300" autocomplete="off" inputmode="url" placeholder="github.com/owner or github.com/owner/repo" />
+          <p class="muted" id="linksnote">Links are optional. Each is checked and shown as its real address. You can change them after launch; every change is public on the coin page.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel xp-step" id="goalstep" aria-labelledby="step-goal" hidden>
+      <h2 class="xp-step-h" id="step-goal"><span aria-hidden="true">3</span> Goal and deadline</h2>
+      <div class="xp-pair">
+        <div>
+          <label for="goalXmr">Goal, in XMR</label>
+          <input id="goalXmr" inputmode="decimal" autocomplete="off" placeholder="10" />
+        </div>
+        <div>
+          <label for="deadlineDays">Days to reach it</label>
+          <input id="deadlineDays" inputmode="numeric" autocomplete="off" placeholder="7" />
+        </div>
+      </div>
+      <p class="muted" id="goalhint"></p>
+      <p class="xp-promise">
+        <b>The refund promise.</b> If the goal is missed, every backer gets their XMR back automatically.
+      </p>
+    </section>
+
+    <section class="panel xp-step" id="seedstep" aria-labelledby="step-seed" hidden>
+      <h2 class="xp-step-h" id="step-seed"><span aria-hidden="true">3</span> First XMR in the pool</h2>
+      <div id="seedbox">
+        <label for="seed">How much XMR do you put in?</label>
+        <input id="seed" inputmode="decimal" autocomplete="off" placeholder="10.0" />
+        <p class="muted" id="seedhint"></p>
+      </div>
+    </section>
+
+    <section class="panel xp-step" id="creatorfee" aria-labelledby="step-fee" hidden>
+      <h2 class="xp-step-h" id="step-fee"><span aria-hidden="true">3</span> Your share</h2>
+      <label for="creatorPct">Creator share on every buy and sell <small>· 0% to <span id="creatormax">4</span>%</small></label>
+      <input id="creatorPct" inputmode="decimal" autocomplete="off" value="1" placeholder="1" />
+      <p class="muted">You collect it on the coin's page with your recovery key. It can never be changed later.</p>
+      <label for="rewardsPct">Holder rewards on every buy and sell <small>· 0% to <span id="rewardsmax">1</span>%</small></label>
+      <input id="rewardsPct" inputmode="decimal" autocomplete="off" placeholder="0" />
+      <p class="muted">Paid to everyone holding the coin, in XMR. Optional. Fixed at launch.</p>
+      <details class="xp-learn">
+        <summary>Learn more about fees</summary>
+        <p>
+          Every buy and sell pays 1% to the platform, plus your creator share (0% to 4%), plus holder rewards
+          if you set them (0% to 1%). Your share and holder rewards together are at most 4%, so no trade pays
+          more than 5% in all. All of it is fixed at launch and can never be changed. There is no buyback.
+        </p>
+        <p id="poolfeenote">
+          The same fee applies once your coin is in its trading pool: no part of it stays in the pool.
+          Liquidity providers earn no fee share; pools are seeded by the team.
+        </p>
+      </details>
+    </section>
+
+    <section class="panel xp-step" id="reviewstep" aria-labelledby="step-review" hidden>
+      <h2 class="xp-step-h" id="step-review"><span aria-hidden="true">5</span> Check it and create</h2>
+      <p class="muted">Everything you picked is in the card. Go back to change anything; nothing is final until you pay.</p>
+      <details class="xp-learn xp-advanced" id="advanced">
+        <summary>Advanced settings <small>the defaults are right for almost everyone</small></summary>
+        <h3 class="xp-adv-h">The three rules behind your choice</h3>
+        <p class="muted">Picking a type sets these. The type follows what you pick here.</p>
+        <div id="modes"></div>
+        <p class="status" id="modenote" hidden aria-live="polite"></p>
+        <div id="sealedbox" hidden>
+          <label for="windowBlocks">Blocks a bidding window stays open</label>
+          <input id="windowBlocks" inputmode="numeric" autocomplete="off" placeholder="leave blank for the server default" />
+          <p class="muted">Every bid placed inside a window clears at one price when that window closes.</p>
+        </div>
+        <h3 class="xp-adv-h">Price curve</h3>
+        <p class="muted" id="gradnote">
+          Every coin moves to its trading pool at 10 XMR. The point at which that happens follows
+          from the price and slope below; it is not set separately.
+        </p>
+        <label for="supply">Total supply, in units <small>leave empty for the seamless supply</small></label>
+        <input id="supply" name="supply" inputmode="numeric" autocomplete="off" />
+        <label for="basePrice">Price of the first unit, in atomic units (1 XMR = 1e12)</label>
+        <input id="basePrice" name="basePrice" inputmode="numeric" autocomplete="off" />
+        <label for="slope">Price added per unit already sold, in atomic units</label>
+        <input id="slope" name="slope" inputmode="numeric" autocomplete="off" />
+      </details>
+    </section>
+
+    <p class="status" id="wizstatus" hidden aria-live="polite"></p>
+    <div class="xp-wiznav">
+      <button type="button" id="wizback">Back</button>
+      <span class="xp-wizcount" id="wizcount" aria-live="polite"></span>
+      <button type="button" class="primary" id="wiznext">Next</button>
+      <button type="submit" class="primary" id="wizcreate" hidden>Create</button>
+    </div>
+   </div>
+
+   <aside class="xp-create-side" aria-label="What you are about to create">
+    <div class="panel xp-receipt">
+      <p class="xp-receipt-kicker" id="pvKicker">What you are starting</p>
+      <div class="xp-receipt-id">
+        <span class="xp-av xp-av-text xp-av-lg" id="pvAv" aria-hidden="true">?</span>
+        <div>
+          <b id="pvName">Unnamed coin</b>
+          <span class="xp-ticker" id="pvSym">no symbol yet</span>
+        </div>
+      </div>
+      <p class="xp-receipt-modes" id="pvModes"></p>
+      <div id="preview" aria-live="polite"></div>
+      <button class="primary xp-receipt-go" type="submit" id="submit">Create</button>
+      <p class="muted" id="feeline"></p>
+      <p class="status" id="status" hidden></p>
+    </div>
+   </aside>
+  </form>
+
+  <section class="panel" id="payment" hidden>
+    <div class="xp-say">
+      <h2 class="xp-say-bubble" id="payhead">Pay the create fee</h2>
+    </div>
+    <p class="muted" id="paywhen">It goes live once this payment confirms.</p>
+    <p class="xp-quote" id="duenote"></p>
+    <div class="xp-paybox">
+      <div class="xp-qr" id="qr" role="img" aria-label="QR code of the payment address"></div>
+      <div class="xp-paybox-main">
+        <code class="xp-payaddr" id="payTo"></code>
+        <button class="primary xp-copybig" id="copy" type="button">Copy address</button>
+        <a class="xp-btn xp-btn-soft" id="uri" href="#">Open in a Monero wallet</a>
+      </div>
+    </div>
+    <p class="status" id="paystatus" hidden aria-live="polite"></p>
+    <details class="xp-learn">
+      <summary>Learn more about this payment</summary>
+      <dl class="kv" id="paymeta"></dl>
+      <p class="muted" id="payexplains"></p>
+    </details>
+    <div class="buttons" id="simbox" hidden>
+      <button type="button" id="simpay">Simulate the payment</button>
+    </div>
+  </section>
+
+  <footer class="small">
+    <p>What you create is a record in our book with public rules, not a token on the Monero chain. We hold the XMR; anyone can check the reserve.</p>
+  </footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/create.js"></script>
+</body>
+</html>

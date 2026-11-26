@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="lp.title">Litepaper — jamtis · Solana</title>
+<meta name="description" content="The five-minute version: a wXMR launchpad on Solana where a 2.00% creator fee is split on chain." data-i18n-attr="content:lp.desc">
+<meta name="theme-color" content="#000000"><link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Litepaper — jamtis · Solana" data-i18n-attr="content:lp.title">
+<meta property="og:description" content="The five-minute version: a wXMR launchpad on Solana where a 2.00% creator fee is split on chain." data-i18n-attr="content:lp.desc">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Litepaper — jamtis · Solana" data-i18n-attr="content:lp.title">
+<meta name="twitter:description" content="The five-minute version: a wXMR launchpad on Solana where a 2.00% creator fee is split on chain." data-i18n-attr="content:lp.desc">
+<style>
+  /* Money-flow diagram: wide tree on desktop, stacked list on phones (no sideways scroll). */
+  .lp-diagram-stack{display:none}
+  @media(max-width:560px){.lp-diagram-wide{display:none}.lp-diagram-stack{display:block}}
+</style>
+</head>
+<body>
+<header data-topbar></header>
+<main class="lp-page lp-docs">
+  <nav class="lp-docs-nav" aria-label="Documentation" data-i18n-attr="aria-label:docsnav.label">
+    <p class="lp-docs-nav-title" data-i18n="nav.docs">Docs</p>
+    <a href="docs.html" data-i18n="docsnav.overview">Overview</a>
+    <a href="litepaper.html" aria-current="page" data-i18n="foot.litepaper">Litepaper</a>
+    <a href="docs.html#start" data-i18n="docsnav.how">How it works</a>
+    <a href="docs.html#tokenomics" data-i18n="docsnav.tokenomics">Tokenomics</a>
+    <a href="docs.html#architecture" data-i18n="docsnav.architecture">Architecture</a>
+    <a href="docs.html#privacy" data-i18n="docsnav.privacy">Privacy &amp; security</a>
+    <a href="docs.html#proof" data-i18n="docsnav.proof">Proof</a>
+    <a href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+    <a href="risk.html" data-i18n="foot.risks">Risks</a>
+  </nav>
+
+  <article class="lp-doc">
+    <header class="lp-doc-head">
+      <p class="lp-doc-meta" data-i18n="lp.meta">Litepaper · version 0.1 · October 2026 · about 5 minutes</p>
+      <h1 data-i18n="lp.h1">Launch a coin. The fee is split on chain.</h1>
+      <p class="lp-doc-lede" data-i18n="lp.lede">The Solana side of jamtis is a place to launch and trade coins paired with wXMR on Solana. Every trade pays a 2.00% creator fee that a program splits on chain, and the launcher chooses where the biggest share goes, including to the coin's holders.</p>
+    </header>
+
+    <section aria-labelledby="lp-problem">
+      <h2 id="lp-problem" data-i18n="lp.s1.title">1. The gap</h2>
+      <p data-i18n="lp.s1.p1">People who hold Monero have almost nowhere to use it in public markets. Monero has no tokens and no smart contracts by design. Launchpads exist for SOL, USDC and ZEC. For XMR holders, there is no home.</p>
+      <p data-i18n="lp.s1.p2">Meanwhile, most launchpads keep their trading fees for the platform and the creator. Holders get the risk and none of the activity they create.</p>
+    </section>
+
+    <section aria-labelledby="lp-answer">
+      <h2 id="lp-answer" data-i18n="lp.s2.title">2. What we built</h2>
+      <ul>
+        <li data-i18n-html="lp.s2.li1"><strong>Coins paired with wXMR.</strong> Every coin trades against wrapped Monero on Solana, using Pump's live launch and trading programs. wXMR is admitted by Pump as a quote asset (verified on mainnet).</li>
+        <li data-i18n-html="lp.s2.li2"><strong>Start with SOL.</strong> You don't need wXMR first. The app routes SOL into wXMR for you, and checks every route before you sign.</li>
+        <li data-i18n-html="lp.s2.li3"><strong>A 2.00% creator fee, split on chain.</strong> On every trade of a coin launched here: 0.80% to the launcher's choice (their wallet, another wallet, the coin's holders or a Monero fund), 0.50% to liquidity, 0.50% to a buyback wallet, 0.20% to the pad. Paid in wXMR. <em>Live: the fee splitter program enforces the split. Coming: collecting and paying out the fees (not run yet), and buyback + burn.</em></li>
+        <li data-i18n-html="lp.s2.li4"><strong>A guide, not a maze.</strong> A short guided tour covers trading, launching and rewards, and a directory of 1,451 wallets, services and communities introduces the Monero ecosystem.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="lp-flow">
+      <h2 id="lp-flow" data-i18n="lp.s3.title">3. How money moves</h2>
+<pre class="lp-diagram lp-diagram-wide" aria-label="Money flow" data-i18n-attr="aria-label:lp.diagramLabel" data-i18n="lp.diagram">SOL ΓöÇΓöÇΓû║ wXMR ΓöÇΓöÇΓû║ coin              (you sign)
+                  Γöé
+       each trade pays 2.00% (wXMR)
+                  Γöé
+   ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+ 0.80%    0.50%       0.50%      0.20%
+ launcher liquidity   buyback    the pad
+                      + burn (coming)</pre>
+<pre class="lp-diagram lp-diagram-stack" aria-label="Money flow" data-i18n-attr="aria-label:lp.diagramLabel" data-i18n="lp.diagramStack">SOL ΓöÇΓöÇΓû║ wXMR ΓöÇΓöÇΓû║ coin
+(you sign)
+Γöé
+each trade pays 2.00% (wXMR)
+Γöé
+Γö£ΓöÇ 0.80% launcher's choice
+Γö£ΓöÇ 0.50% liquidity
+Γö£ΓöÇ 0.50% buyback + burn
+Γöé        (coming)
+ΓööΓöÇ 0.20% the pad</pre>
+      <p data-i18n="lp.s3.p1">Pump's own protocol fee is charged separately and goes to Pump. We cannot change it.</p>
+    </section>
+
+    <section aria-labelledby="lp-privacy">
+      <h2 id="lp-privacy" data-i18n="lp.s4.title">4. Privacy, plainly</h2>
+      <p data-i18n-html="lp.s4.p1"><strong>Trading here is public.</strong> wXMR lives on Solana, where balances and trades are visible. What this offers Monero holders is <em>access</em> to public markets, and a bridge back to native XMR, which keeps Monero's own privacy.</p>
+      <p data-i18n="lp.s4.p2">A native-XMR market, where positions are paid in real Monero, is a separate research project with its own custody trade-offs. We'll publish it as tested milestones, not promises.</p>
+    </section>
+
+    <section aria-labelledby="lp-status">
+      <h2 id="lp-status" data-i18n="lp.s5.title">5. Where we are</h2>
+      <ul class="lp-checklist">
+        <li><span class="lp-pill lp-pill-built" data-i18n="stage.built">Built</span> <span data-i18n="lp.s5.li1">Market, charts, SOL→wXMR routing with safety checks, coin-creation transactions, Monero directory.</span></li>
+        <li><span class="lp-pill lp-pill-built" data-i18n="stage.built">Built</span> <span data-i18n="lp.s5.li2">Fee splitter live on mainnet: 3 coins have launched through it so far.</span></li>
+        <li><span class="lp-pill lp-pill-planned" data-i18n="stage.planned">Planned</span> <span data-i18n="lp.s5.li3">Holder payouts for coins whose launcher picks holders, with public receipts. One-approval buys. Guided onboarding.</span></li>
+        <li><span class="lp-pill lp-pill-research" data-i18n="stage.research">Research</span> <span data-i18n="lp.s5.li4">Native XMR Lab.</span></li>
+      </ul>
+      <p data-i18n-html="lp.s5.p1">Holder payouts are a launch requirement, not a promise for later. See the full <a href="roadmap.html">roadmap</a>.</p>
+    </section>
+
+    <section aria-labelledby="lp-risk">
+      <h2 id="lp-risk" data-i18n="lp.s6.title">6. Risks</h2>
+      <p data-i18n-html="lp.s6.p1">Coins can go to zero. Rewards depend on trading volume and can be smaller than price losses. wXMR depends on a third-party bridge. Nothing here has had an independent security audit yet. Read the <a href="risk.html">full risk disclosure</a>.</p>
+    </section>
+
+    <div class="lp-isabella">
+      <p data-i18n-html="lp.isa.p"><strong>In short</strong> That's the short version. The <a href="docs.html">docs</a> have the details, and the <a href="docs.html#proof">proof section</a> has addresses you can check yourself.</p>
+    </div>
+  </article>
+</main>
+<footer data-foot></footer>
+<script type="module">import {mountChrome} from './js/app.js';mountChrome('litepaper.html');</script>
+</body>
+</html>

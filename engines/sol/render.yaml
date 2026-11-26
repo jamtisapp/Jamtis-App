@@ -1,0 +1,21 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+# One Node web service. It builds the transaction bundle, then serves the static
+# site and the small /api server (Solana RPC proxy, trade feed cache, metadata upload).
+services:
+  - type: web
+    name: monerochanpad
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node tools/serve.mjs
+    healthCheckPath: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Secrets: entered in the Render dashboard, never committed.
+      - key: SOLANA_RPC_URL
+        sync: false
+      - key: PINATA_JWT
+        sync: false
+      - key: JUPITER_API_KEY
+        sync: false

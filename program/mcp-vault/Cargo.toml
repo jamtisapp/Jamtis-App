@@ -1,0 +1,17 @@
+[package]
+name = "mcp-vault"
+version = "0.1.0"
+edition = "2021"
+description = "Monerochanpad fee splitter and LP vault"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "mcp_vault"
+
+[features]
+no-entrypoint = []
+default = []
+
+[dependencies]
+pinocchio = { workspace = true }
+solana-program = { workspace = true }

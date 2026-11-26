@@ -1,0 +1,34 @@
+[Unit]
+Description=xmrpad independent Monero witness node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=monero
+Group=monero
+EnvironmentFile=/etc/xmrpad-witness/witness.env
+ExecStart=/usr/local/bin/monerod --non-interactive --config-file=/etc/xmrpad-witness/monerod.conf
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=180
+UMask=0077
+LimitNOFILE=65536
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+ReadWritePaths=/var/lib/xmrpad-witness
+
+[Install]
+WantedBy=multi-user.target

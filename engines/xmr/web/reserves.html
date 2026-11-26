@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Proof of reserves — jamtis</title>
+<meta name="description" content="Check that the jamtis wallet holds the Monero it owes, with a reserve proof anyone can verify." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/wallet.html">Wallet</a>
+      <a href="/faucet.html">Faucet</a>
+      <a href="/reserves.html" aria-current="page">Reserves</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <main class="doc">
+    <section class="panel xp-intro">
+      <div>
+      <h2 style="margin-top:0">Proof of reserves</h2>
+      <p>
+        <strong>Is all the money there?</strong> We hold everyone's XMR. Here is what our wallet holds next to what we owe,
+        with a signed proof you can check yourself.
+      </p>
+      <div id="state" aria-live="polite">
+        <div class="skeleton" aria-hidden="true"></div>
+        <p class="muted">Asking the wallet for a fresh proof. This can take a little while…</p>
+      </div>
+      <div class="buttons">
+        <button type="button" id="reload">Reload</button>
+      </div>
+      </div>
+    </section>
+
+    <section class="panel" id="coverpanel" hidden>
+      <h2 style="margin-top:0">Held vs owed</h2>
+      <div class="cover">
+        <div class="cell"><div class="k">Wallet balance</div><div class="v" id="balance"></div></div>
+        <div class="cell"><div class="k">Owed to supporters</div><div class="v" id="owed"></div></div>
+      </div>
+      <div class="xp-cover-meter" id="covermeter" hidden>
+        <div class="xp-cover-track" role="img" id="covertrack"><i id="coverfill"></i></div>
+        <p class="muted" id="covertext"></p>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <details class="xp-learn">
+      <summary>Learn more: the exact figures</summary>
+      <dl class="kv">
+        <dt>Unlocked (spendable now)</dt><dd id="unlocked"></dd>
+        <dt>Network</dt><dd id="network"></dd>
+        <dt>Block height when signed</dt><dd id="height"></dd>
+        <dt>Signed at</dt><dd id="generated"></dd>
+        <dt>Next fresh proof after</dt><dd id="expires"></dd>
+      </dl>
+      <p class="muted">
+        A new proof is made at most every 10 minutes, because building one is slow for the wallet.
+        The balance shown is what the wallet reports; the figure that counts is the one
+        <code>check_reserve_proof</code> gives you.
+      </p>
+      </details>
+    </section>
+
+    <section class="panel" id="vaultpanel" hidden>
+      <h2 style="margin-top:0">The multisig vault</h2>
+      <p id="vaultmodel"></p>
+      <div id="vaultbody"></div>
+    </section>
+
+    <details class="panel xp-fold" id="techfold">
+      <summary><span>Learn more: the signed proof</span> <small>and how to check it yourself</small></summary>
+    <section class="panel" id="rootpanel" hidden>
+      <h2 style="margin-top:0">What is owed, as one signed fingerprint</h2>
+      <p>
+        Every unspent note and liquidity position is hashed into one fingerprint (a Merkle root)
+        and signed. You can ask for a proof that your own note is inside it. The reserve proof's
+        message names this root, so the proof is tied to this exact list.
+      </p>
+      <div id="rootbody"></div>
+    </section>
+
+    <section class="panel" id="proofpanel" hidden>
+      <h2 style="margin-top:0">The proof</h2>
+      <h3 id="h-address">Wallet address</h3>
+      <div class="copyrow"><pre id="address" aria-labelledby="h-address"></pre><button class="small" type="button" data-copy="address" aria-label="copy wallet address">copy</button></div>
+      <h3 id="h-message">Message (signed exactly as written, no spaces)</h3>
+      <div class="copyrow"><pre id="message" aria-labelledby="h-message"></pre><button class="small" type="button" data-copy="message" aria-label="copy message">copy</button></div>
+      <h3 id="h-signature">Signature</h3>
+      <div class="copyrow"><pre id="signature" class="clip" tabindex="0" aria-labelledby="h-signature"></pre><button class="small" type="button" data-copy="signature" aria-label="copy signature">copy</button></div>
+    </section>
+
+    <section class="panel" id="verifypanel" hidden>
+      <h2 style="margin-top:0">Check it yourself</h2>
+      <h3>With the jamtis verifier</h3>
+      <p>
+        Download <a href="/verify.mjs" download="verify.mjs">verify.mjs</a> (one file, no dependencies, read it
+        first) and run <code>node verify.mjs reserves <span class="xp-origin"></span></code>. It checks the
+        liability root's signature and that the proof's message names what is owed, then prints the exact
+        wallet command. Add <code>--wallet-rpc http://127.0.0.1:&lt;port&gt;</code> pointing at a
+        monero-wallet-rpc you run and it calls <code>check_reserve_proof</code> for you.
+        <code>node verify.mjs <span class="xp-origin"></span></code> checks the rules and the reserves together.
+      </p>
+      <h3>With monero-wallet-cli</h3>
+      <ol class="xp-steps" id="clisteps"></ol>
+      <div class="copyrow"><pre id="clicmd"></pre><button class="small" type="button" data-copy="clicmd">copy</button></div>
+      <p class="muted">Not set up? The <a href="/faucet.html">faucet guide</a> shows how to make a stagenet wallet and which public node to use.</p>
+
+      <h3>With monero-wallet-rpc</h3>
+      <p id="rpcnote"></p>
+      <div class="copyrow"><pre id="rpcbody" class="clip" tabindex="0"></pre><button class="small" type="button" data-copy="rpcbody">copy</button></div>
+
+      <h3>Reading the answer</h3>
+      <p id="reading"></p>
+    </section>
+    </details>
+
+    <section class="panel xp-caveats" id="caveatpanel" hidden>
+      <h2 style="margin-top:0">What this does not prove</h2>
+      <ul id="caveats"></ul>
+    </section>
+  </main>
+
+  <footer class="small">
+    <p>Data from <a href="/api/reserves">/api/reserves</a>. If the wallet cannot sign, this page says so; it never shows a stand-in proof.</p>
+  </footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/reserves.js"></script>
+</body>
+</html>

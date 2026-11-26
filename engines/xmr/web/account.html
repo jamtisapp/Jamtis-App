@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Sign in — jamtis</title>
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/account.css" />
+<!-- Passwords and PINs are stretched with Argon2id (vendored hash-wasm) in this page only. -->
+<link rel="modulepreload" href="/js/account-crypto.js" />
+</head>
+<body class="ac-app">
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>Signing in needs JavaScript.</strong> Your recovery key is unlocked in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/wallet.html">Wallet</a>
+      <a href="/security.html">Security</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+  <p class="status" id="linkstatus" role="status" hidden></p>
+
+  <section class="panel" id="off" hidden aria-labelledby="offhead">
+    <h2 id="offhead">Sign-in is not on here</h2>
+    <p class="ac-lead">This server only uses your recovery key. Your <a href="/wallet.html">wallet page</a> shows it.</p>
+  </section>
+
+  <p class="panel ac-empty" id="loading">Loading…</p>
+
+  <!-- Signed out: three ways in. -->
+  <section class="panel ac-hero" id="choose" hidden aria-labelledby="choosehead">
+    <div>
+      <p class="xp-kicker">Your account</p>
+      <h2 id="choosehead">Sign in</h2>
+    </div>
+    <div class="xp-say ac-say">
+      <p class="xp-say-bubble" id="say" aria-live="polite">Four ways in, all to the same account. New here? Pick “Sign-in name” to make an account with a name and a password.</p>
+    </div>
+    <ul class="ac-choices">
+      <li><button class="ac-choice" type="button" data-way="name" id="way-name"></button></li>
+      <li><button class="ac-choice" type="button" data-way="passkey" id="way-passkey"></button></li>
+      <li><button class="ac-choice" type="button" data-way="email" id="way-email"></button></li>
+      <li><button class="ac-choice" type="button" data-way="seed" id="way-seed"></button></li>
+    </ul>
+    <p class="ac-privacy">No real names, no email needed, no phone numbers, nothing from other sites. Your recovery key is locked and unlocked in this browser; the server only ever stores it locked.</p>
+  </section>
+
+  <!-- One flow at a time; filled by account.js. -->
+  <section class="panel ac-flow" id="flow" hidden aria-labelledby="flowhead">
+    <button class="ac-link ac-back" type="button" id="back">← Other ways to sign in</button>
+    <h2 id="flowhead" tabindex="-1"></h2>
+    <div id="flowbody"></div>
+    <p class="status" id="flowstatus" role="status" hidden></p>
+  </section>
+
+  <!-- Signed in. -->
+  <section class="panel" id="signedin" hidden aria-labelledby="mehead">
+    <p class="xp-kicker">Your account</p>
+    <h2 id="mehead">You are signed in</h2>
+    <div class="ac-me" id="mesummary"></div>
+    <div class="ac-row">
+      <a class="xp-btn xp-btn-primary" href="/security.html">Protect your money</a>
+      <button class="ac-ghost" type="button" id="logout">Sign out</button>
+    </div>
+    <p class="status" id="mestatus" role="status" hidden></p>
+  </section>
+
+  <section class="panel ac-flow" id="task" hidden aria-labelledby="taskhead">
+    <h2 id="taskhead" tabindex="-1"></h2>
+    <div id="taskbody"></div>
+    <p class="status" id="taskstatus" role="status" hidden></p>
+  </section>
+
+  <section class="panel" id="ways" hidden aria-labelledby="wayshead">
+    <h2 id="wayshead">Ways to sign in</h2>
+    <p class="ac-lead">Add a second way in, so losing one device never locks you out.</p>
+    <ul class="ac-list" id="waylist"></ul>
+    <p class="status" id="waystatus" role="status" hidden></p>
+  </section>
+
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/account.js"></script>
+</body>
+</html>

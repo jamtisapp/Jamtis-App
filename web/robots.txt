@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /jamtis/
+Allow: /app
+Disallow: /api/
+
+# Replace with the absolute public URL once the domain is fixed.
+Sitemap: /jamtis/sitemap.xml

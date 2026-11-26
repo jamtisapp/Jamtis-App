@@ -1,0 +1,487 @@
+{
+  "cluster": "devnet",
+  "mints": {
+    "TOKEN": {
+      "mint": "B2ZLx9Hr5we14XTvd9FW1yUvwFbcgKTWLvDXdA6cPZXF",
+      "decimals": 6,
+      "program": "spl-token",
+      "note": "devnet stand-in"
+    },
+    "wXMR-dev": {
+      "mint": "4EkdSZ9873n9QhjMcBfcqAFSje8wGbryAVM8orLeEzA1",
+      "decimals": 8,
+      "program": "spl-token",
+      "note": "devnet stand-in"
+    },
+    "ZEC-dev": {
+      "mint": "DHy4repJpbsD1nrGTGP2khXjmRpBGhRVXdjiAnbC7GsQ",
+      "decimals": 8,
+      "program": "spl-token",
+      "note": "devnet stand-in"
+    },
+    "wNEAR-dev": {
+      "mint": "9QDFYtLDBfTcJ5LEntio4dmqzyMKEX1dPWRpRiAGLCmE",
+      "decimals": 8,
+      "program": "spl-token",
+      "note": "devnet stand-in"
+    }
+  },
+  "pools": {
+    "xmr": {
+      "label": "TOKEN/wXMR (main)",
+      "pool": "CeAaYiHgQgjseG4GEQufEmycnBABoAHmuDrzP45H7h66",
+      "tokenA": "B2ZLx9Hr5we14XTvd9FW1yUvwFbcgKTWLvDXdA6cPZXF",
+      "tokenB": "4EkdSZ9873n9QhjMcBfcqAFSje8wGbryAVM8orLeEzA1",
+      "collectFeeMode": "Compounding (2)",
+      "compoundingFeeBps": 5000,
+      "baseFeeBps": 100,
+      "activationType": "Timestamp",
+      "position": "EW5zBPdMfKr9E4iUvkHtcQtJcYzadoBp8CDs7fNhx28D",
+      "positionNft": "5MkaEFAJuXJEx8FTtUy3QPGD29EUABGkBFh4REcRHaW5",
+      "positionNftAccount": "HbptePeBfv3cpcTJrQows8c8ARKM9grTDNbmD67qBoFo",
+      "seed": {
+        "a": "1000000",
+        "b": "10"
+      },
+      "createSig": "37P5LRyNsxh2EttkjxB4Y8fenKDF1sfYj1CfPeqaxWUuwyhxy91eWzbLkB38wLr5teD2mzJ4HsV9LnZPjkj88bSB",
+      "lastReport": {
+        "at": "2026-11-08T19:22:25.000Z",
+        "growthFactor": "1.000466930",
+        "reserves": {
+          "TOKEN": "760345.853145",
+          "wXMR-dev": "7.90305417"
+        }
+      },
+      "lock": {
+        "kind": "inner vesting",
+        "percent": 90,
+        "lockedLiquidity": "525003536593170631341739165429",
+        "cliff": "2026-11-08T19:22:07.000Z",
+        "cliffPoint": "1794165727",
+        "cliffUnlockLiquidity": "131250884148292657835434791358",
+        "liquidityPerPeriod": "131250884148292657835434791357",
+        "periods": 3,
+        "periodSeconds": 300,
+        "fullyUnlocked": "2026-11-08T19:37:07.000Z"
+      },
+      "proofs": {
+        "P1_withdrawLockedBeforeCliff": {
+          "rejected": true,
+          "sig": "4ndMp4UD8MRBG9jvzJvnvCk6Tj8ZNznDPqjqeCzkMM9sGo4dwtxAmAMguqHzkgprZYFm9Z8P6xeePQ38hTouTLyX",
+          "error": "Program log: AnchorError thrown in programs/cp-amm/src/instructions/ix_remove_liquidity.rs:123. Error Code: InsufficientLiquidity. Error Number: 6023. Error Message: Insufficient liquidity."
+        },
+        "P2_addToLockedPosition": {
+          "ok": true,
+          "sig": "63NgWPq79eG2PvbY4ew7dCDEwqMVcfa4qibTkjWVVD3qT5mRQqcSQK15WHKWJvVtPxeu9he5T6p2WKK3Pgy5GM4z",
+          "unlockedDelta": "29166863236298755443088822826",
+          "vestingUnchanged": true
+        },
+        "P4_cannotShorten": {
+          "innerRelock": {
+            "rejected": true,
+            "sig": "5N1vacQ9stif4iZbGHmBWSsCcytVjKmJt4fhi7dxoBfXqvNWY7VoqH5uUfR9MtJUxNws5PhmVupaHUXz5fTpbXkS",
+            "error": "Program log: AnchorError thrown in programs/cp-amm/src/instructions/ix_lock_inner_position.rs:48. Error Code: InvalidVestingAccount. Error Number: 6024. Error Message: Invalid vesting account."
+          },
+          "externalRelock": {
+            "rejected": true,
+            "sig": "4EvjHba44JwYMBSAm9vb5rqGxsNMuiebNJwLXTDkFjecthg49VsG5d2x4VEpVonyjdcijBELB7hVtu2ewypNPZsJ",
+            "error": "Program log: AnchorError thrown in programs/cp-amm/src/state/position.rs:165. Error Code: InsufficientLiquidity. Error Number: 6023. Error Message: Insufficient liquidity."
+          },
+          "scheduleUnchanged": true
+        },
+        "P3_withdrawUnlocked": {
+          "ok": true,
+          "sig": "2gVhap5jwvJMi3NaqYccdk3QmJMSj5HQq6mm7yUt3is4oyJQUUFBQqVKXUoEnE5uGvXjZfWWmjB67EDC6tXcKE6C",
+          "withdrawn": "29166863236298755443088822826",
+          "vestingUnchanged": true
+        },
+        "P5_withdrawAfterCliff": {
+          "ok": true,
+          "sig": "4yH2Kc3dTp4byHkyQnnyUAenRjMZm5YdRaddVfUd5gysWwtnWXkMUBHtWosjy3roQqHPzmEG4gWUcquBB4p9vCVx",
+          "withdrawn": "131250884148292657835434791358",
+          "elapsedPeriods": 0,
+          "unlockedBefore": "58333726288130070149082129493",
+          "maxAttempted": "189584610436422727984516920851"
+        }
+      },
+      "ledger": {
+        "compoundingFee": "480196",
+        "claimingFee": "480197",
+        "protocolFee": "240095",
+        "swaps": 7
+      }
+    },
+    "zec": {
+      "label": "TOKEN/ZEC (side)",
+      "pool": "8wPcDoqMtJksNoiN2TrjovSKbgRFhoADQwVMizqRkZLr",
+      "tokenA": "B2ZLx9Hr5we14XTvd9FW1yUvwFbcgKTWLvDXdA6cPZXF",
+      "tokenB": "DHy4repJpbsD1nrGTGP2khXjmRpBGhRVXdjiAnbC7GsQ",
+      "collectFeeMode": "Compounding (2)",
+      "compoundingFeeBps": 5000,
+      "baseFeeBps": 100,
+      "activationType": "Timestamp",
+      "position": "8cf5HDEZhv6cEMEMH4DsZCG4CymeYZkuRZ5kzZQ75bhc",
+      "positionNft": "5KY2avSc4x1Az25GgVKk81yLh7uaRT9iufEhBbSmhT6z",
+      "positionNftAccount": "FRCmzgQbo4Jn39tWXkxHe49J6Jk4LNhAWdckwbqLpKEK",
+      "seed": {
+        "a": "1000000",
+        "b": "70"
+      },
+      "createSig": "63ctBUVCtMHgKCmVsTzteNTcxGwqP7CWusAbQawgo1YYrP2KKTRuCAEb9oqFLYSVjN4PaQsbidcaCmJj9SYbGgBm",
+      "lastReport": {
+        "at": "2026-11-08T19:22:25.000Z",
+        "growthFactor": "1.000234960",
+        "reserves": {
+          "TOKEN": "981060.622041",
+          "ZEC-dev": "71.36811472"
+        }
+      },
+      "lock": {
+        "kind": "inner vesting",
+        "percent": 90,
+        "lockedLiquidity": "1389028801176492918110663536423",
+        "cliff": "2026-11-08T19:22:08.000Z",
+        "cliffPoint": "1794165728",
+        "cliffUnlockLiquidity": "347257200294123229527665884108",
+        "liquidityPerPeriod": "347257200294123229527665884105",
+        "periods": 3,
+        "periodSeconds": 300,
+        "fullyUnlocked": "2026-11-08T19:37:08.000Z"
+      },
+      "ledger": {
+        "compoundingFee": "1660553",
+        "claimingFee": "1660556",
+        "protocolFee": "830275",
+        "swaps": 5
+      }
+    },
+    "near": {
+      "label": "TOKEN/wNEAR (side)",
+      "pool": "CAiM6GuXuzwovXysT5V7oA1itzb9cqZninwXjv5GNczg",
+      "tokenA": "B2ZLx9Hr5we14XTvd9FW1yUvwFbcgKTWLvDXdA6cPZXF",
+      "tokenB": "9QDFYtLDBfTcJ5LEntio4dmqzyMKEX1dPWRpRiAGLCmE",
+      "collectFeeMode": "Compounding (2)",
+      "compoundingFeeBps": 5000,
+      "baseFeeBps": 100,
+      "activationType": "Timestamp",
+      "position": "G5HKBSAV88YnZT2GPuvq4jrvNYwrXCzM266FvCpN7y3j",
+      "positionNft": "7PpQCP3Atb78rVWcbY6XysfTLjhc89K18YTgdZ4LsGs1",
+      "positionNftAccount": "da4zFPzC4oRSTeZRcVXTVrnnVBSuf5txnKJnrggJvWM",
+      "seed": {
+        "a": "1000000",
+        "b": "1000"
+      },
+      "createSig": "2KBFSnH9h47WhZ66hvBTchYS16jo8dx1jCWsvNaQKqwxLPLSWPFqtpHLvSnpTAJ2imcazCLymJSeTchVwBQhJRW8",
+      "lastReport": {
+        "at": "2026-11-08T19:22:25.000Z",
+        "growthFactor": "1.000196077",
+        "reserves": {
+          "TOKEN": "990682.629229",
+          "wNEAR-dev": "1009.60292119"
+        }
+      },
+      "lock": {
+        "kind": "inner vesting",
+        "percent": 90,
+        "lockedLiquidity": "5250035398442462883886790122794",
+        "cliff": "2026-11-08T19:22:09.000Z",
+        "cliffPoint": "1794165729",
+        "cliffUnlockLiquidity": "1312508849610615720971697530700",
+        "liquidityPerPeriod": "1312508849610615720971697530698",
+        "periods": 3,
+        "periodSeconds": 300,
+        "fullyUnlocked": "2026-11-08T19:37:09.000Z"
+      },
+      "ledger": {
+        "compoundingFee": "19721547",
+        "claimingFee": "19721550",
+        "protocolFee": "9860772",
+        "swaps": 5
+      }
+    }
+  },
+  "txs": [
+    {
+      "label": "fund 0.35 devnet SOL from 23My9MEmBjLZyKFcBQpNFwxCACXRC86HP9Vgvs9fTWuT",
+      "sig": "5TE2Ca3g6Den94nRKk431auHBR3tTbS5VRpUCeZLCRVmAXc7rdznyGBSAkD7mqdzfQaRtXfutSNjgkoeXU9fqnJy",
+      "ok": true,
+      "at": "2026-11-08T19:04:28.668Z"
+    },
+    {
+      "label": "mint 100000000 TOKEN",
+      "sig": "57PLpL9xXgD3xZF2d9jrpinNcwyn2whqq2dvhQBbHoAyJKJJCz4P73y7iHchfzXuk1fBCkYkcdtLnzgi1wBSsPuG",
+      "ok": true,
+      "at": "2026-11-08T19:04:31.463Z"
+    },
+    {
+      "label": "mint 1000 wXMR-dev",
+      "sig": "2ohRoBv3hLRuAn61SE31okEcPybTJu5EXW3sLSQNzUnNHyh68W943S4vD79kqEgsJ39S48qhmaEzN89xQTH4DGbi",
+      "ok": true,
+      "at": "2026-11-08T19:04:34.241Z"
+    },
+    {
+      "label": "mint 10000 ZEC-dev",
+      "sig": "515Gf2b2XfQBfoNVEbberrG3y63SqRARzbWcggwWZK3f7HBCCyFatbyQenjKVdeyboWPmEyi5VNxNxsFpAzGNafp",
+      "ok": true,
+      "at": "2026-11-08T19:04:37.105Z"
+    },
+    {
+      "label": "mint 200000 wNEAR-dev",
+      "sig": "2K6o7BEbh8qhMsWk5qF8aTKgz4NS366c1MAdtmaAUvoWYXggCrNPaJkBvF2jK5PR8xG48E9Wcu4enXQrS3FGfk2g",
+      "ok": true,
+      "at": "2026-11-08T19:04:40.374Z"
+    },
+    {
+      "label": "create DAMM v2 compounding pool TOKEN/wXMR (main)",
+      "sig": "37P5LRyNsxh2EttkjxB4Y8fenKDF1sfYj1CfPeqaxWUuwyhxy91eWzbLkB38wLr5teD2mzJ4HsV9LnZPjkj88bSB",
+      "ok": true,
+      "at": "2026-11-08T19:05:19.127Z"
+    },
+    {
+      "label": "create DAMM v2 compounding pool TOKEN/ZEC (side)",
+      "sig": "63ctBUVCtMHgKCmVsTzteNTcxGwqP7CWusAbQawgo1YYrP2KKTRuCAEb9oqFLYSVjN4PaQsbidcaCmJj9SYbGgBm",
+      "ok": true,
+      "at": "2026-11-08T19:05:24.771Z"
+    },
+    {
+      "label": "create DAMM v2 compounding pool TOKEN/wNEAR (side)",
+      "sig": "2KBFSnH9h47WhZ66hvBTchYS16jo8dx1jCWsvNaQKqwxLPLSWPFqtpHLvSnpTAJ2imcazCLymJSeTchVwBQhJRW8",
+      "ok": true,
+      "at": "2026-11-08T19:05:27.217Z"
+    },
+    {
+      "label": "inner-vesting lock 90% of TOKEN/wXMR (main) position (cliff +900s, 3x300s)",
+      "sig": "2sxXP9u1HWvhMwYWs7JLM4exgtVu2fCUWDrvHrDJPKdsUvSYYv77eLfXDSDkes7q3Bsm2YP6QuQzn1Pea3NSb3pQ",
+      "ok": true,
+      "at": "2026-11-08T19:07:10.531Z"
+    },
+    {
+      "label": "inner-vesting lock 90% of TOKEN/ZEC (side) position (cliff +900s, 3x300s)",
+      "sig": "4T6GPRrECSrguFZdxG96H612tjSbCoNSsN4i4EaVGLj77MfJLc8XLJA5pLycVBpumRjBx2M9p33KuNEGkkGQRoWs",
+      "ok": true,
+      "at": "2026-11-08T19:07:11.416Z"
+    },
+    {
+      "label": "inner-vesting lock 90% of TOKEN/wNEAR (side) position (cliff +900s, 3x300s)",
+      "sig": "4bCrzbxSpBk2xHXznJkmNWqdM9DVtKXsNjuwMXcMhG9dMsxy5fDyFBre6uLZYLRqxMUhqS54GrwQRiUZDdJt5Sce",
+      "ok": true,
+      "at": "2026-11-08T19:07:12.354Z"
+    },
+    {
+      "label": "P1 withdraw locked liquidity before cliff (xmr)",
+      "sig": "4ndMp4UD8MRBG9jvzJvnvCk6Tj8ZNznDPqjqeCzkMM9sGo4dwtxAmAMguqHzkgprZYFm9Z8P6xeePQ38hTouTLyX",
+      "ok": false,
+      "expectedFailure": true,
+      "error": "Program log: AnchorError thrown in programs/cp-amm/src/instructions/ix_remove_liquidity.rs:123. Error Code: InsufficientLiquidity. Error Number: 6023. Error Message: Insufficient liquidity.",
+      "at": "2026-11-08T19:08:04.744Z"
+    },
+    {
+      "label": "P2 add 0.5 wXMR-dev liquidity to vesting-locked position (xmr)",
+      "sig": "63NgWPq79eG2PvbY4ew7dCDEwqMVcfa4qibTkjWVVD3qT5mRQqcSQK15WHKWJvVtPxeu9he5T6p2WKK3Pgy5GM4z",
+      "ok": true,
+      "at": "2026-11-08T19:08:05.714Z"
+    },
+    {
+      "label": "P3 withdraw unlocked liquidity while vesting stays locked (xmr)",
+      "sig": "2gVhap5jwvJMi3NaqYccdk3QmJMSj5HQq6mm7yUt3is4oyJQUUFBQqVKXUoEnE5uGvXjZfWWmjB67EDC6tXcKE6C",
+      "ok": true,
+      "at": "2026-11-08T19:08:06.940Z"
+    },
+    {
+      "label": "P4a shorten schedule: re-lock inner vesting with cliff +10s (xmr)",
+      "sig": "5N1vacQ9stif4iZbGHmBWSsCcytVjKmJt4fhi7dxoBfXqvNWY7VoqH5uUfR9MtJUxNws5PhmVupaHUXz5fTpbXkS",
+      "ok": false,
+      "expectedFailure": true,
+      "error": "Program log: AnchorError thrown in programs/cp-amm/src/instructions/ix_lock_inner_position.rs:48. Error Code: InvalidVestingAccount. Error Number: 6024. Error Message: Invalid vesting account.",
+      "at": "2026-11-08T19:08:39.394Z"
+    },
+    {
+      "label": "P4b shorten schedule: re-lock the locked liquidity under a new vesting account, cliff +10s (xmr)",
+      "sig": "4EvjHba44JwYMBSAm9vb5rqGxsNMuiebNJwLXTDkFjecthg49VsG5d2x4VEpVonyjdcijBELB7hVtu2ewypNPZsJ",
+      "ok": false,
+      "expectedFailure": true,
+      "error": "Program log: AnchorError thrown in programs/cp-amm/src/state/position.rs:165. Error Code: InsufficientLiquidity. Error Number: 6023. Error Message: Insufficient liquidity.",
+      "at": "2026-11-08T19:08:40.352Z"
+    },
+    {
+      "label": "round 1 buy: 0.1 wXMR-dev -> ~9802.950705 TOKEN (TOKEN/wXMR (main))",
+      "sig": "2xeQCKGqV5HGCji7NSG8dQ3McwezBJCZG7cPkFGQoTMxpH74g6PGwXurahgVR7s8MjJyUsx5rxTjV2w1Y6ayXag4",
+      "ok": true,
+      "at": "2026-11-08T19:09:20.571Z"
+    },
+    {
+      "label": "round 1 sell: 9802.950705 TOKEN -> ~0.09801388 wXMR-dev (TOKEN/wXMR (main))",
+      "sig": "5Smkaxugvx8T18q9aJymQ5nvkGTXRXAZjBXr8xezmrqJMVpaArPWU9vnzwGugFJRT46c3JzzVmzyHPtzb1bzd6kc",
+      "ok": true,
+      "at": "2026-11-08T19:09:21.617Z"
+    },
+    {
+      "label": "round 2 buy: 0.10000792 wXMR-dev -> ~9802.950529 TOKEN (TOKEN/wXMR (main))",
+      "sig": "MKmCW71RuPXovoKFTEFrq9dvZgo5CAJHoq83Gp4ASkHGZeQsUtTTLCuFftRc2NrNv5xjmgU1Eo1Q2EZufuauQCa",
+      "ok": true,
+      "at": "2026-11-08T19:09:22.840Z"
+    },
+    {
+      "label": "round 2 sell: 9802.950529 TOKEN -> ~0.09802164 wXMR-dev (TOKEN/wXMR (main))",
+      "sig": "hGbPJEGJpkoKBDb5ndWfxjcVsQhT8q5DybPA1fdtMcgJC3bKqzibJZRBKeSoYBtT7M36zEgdusu34VhTSVSggYW",
+      "ok": true,
+      "at": "2026-11-08T19:09:23.822Z"
+    },
+    {
+      "label": "round 1 buy: 0.7 ZEC-dev -> ~9802.95076 TOKEN (TOKEN/ZEC (side))",
+      "sig": "PMWUC1squqBTghm2K8UNnLpcUx34MxD8snBAhB3r3HEquRL9uY4p7C5qjgbStmAj7HVUxcNFG7DZgpEmiGjFVWF",
+      "ok": true,
+      "at": "2026-11-08T19:09:33.056Z"
+    },
+    {
+      "label": "round 1 sell: 9802.95076 TOKEN -> ~0.68609716 ZEC-dev (TOKEN/ZEC (side))",
+      "sig": "63artaoQY7UGYUnCLQJ3nv4zSyinirH8qDStmwdHVSHYjxDwRuGP1he78MYg4jLskK9broTeo6CAbRAd4w8cTwyX",
+      "ok": true,
+      "at": "2026-11-08T19:09:34.282Z"
+    },
+    {
+      "label": "round 2 buy: 0.70005544 ZEC-dev -> ~9802.950588 TOKEN (TOKEN/ZEC (side))",
+      "sig": "2UnfGULU5scPW445gwhtR5jZ5HV1BwmWnn2q98pV4os6EEu5uMuXa4TDq4SKqw7oBsLa8sTwY914kMsa1EwDG2pj",
+      "ok": true,
+      "at": "2026-11-08T19:09:38.023Z"
+    },
+    {
+      "label": "round 2 sell: 9802.950588 TOKEN -> ~0.6861515 ZEC-dev (TOKEN/ZEC (side))",
+      "sig": "5zQFVQeMNbXCFy6cvP1mSWdrFhCKh153wQUefe66EZY22YEc8ycZ5JztUJAZ6fbWFwBRYURDTwSEKUVFjcxEm1UM",
+      "ok": true,
+      "at": "2026-11-08T19:09:41.735Z"
+    },
+    {
+      "label": "round 1 buy: 10 wNEAR-dev -> ~9802.95078 TOKEN (TOKEN/wNEAR (side))",
+      "sig": "61mkei6t3d97prs6hVeJM8qTHJ6PQCGBVXpvzoHRauJN5ymSggdgRL2oFYKcdYv4RaAdmUy3UNZY9uhULEvMkmzK",
+      "ok": true,
+      "at": "2026-11-08T19:09:46.156Z"
+    },
+    {
+      "label": "round 1 sell: 9802.95078 TOKEN -> ~9.80138818 wNEAR-dev (TOKEN/wNEAR (side))",
+      "sig": "5YCkQNHJmzBcws1jYeaBUD8Gz2TuNMWHH9zZQngi6KG9f5Zy7YsKR7kci1WpgaEt65oFuft7fdXRZa2FtBWWbUNw",
+      "ok": true,
+      "at": "2026-11-08T19:09:49.110Z"
+    },
+    {
+      "label": "round 2 buy: 10.00079209 wNEAR-dev -> ~9802.950767 TOKEN (TOKEN/wNEAR (side))",
+      "sig": "kXQT4o2wuQXipVp8dDERdDL4pYCWWxW4xn3KGEJur85iiyHaeQUMD4HzmWcGYzvPMgxHfdhPM8oCwGFrVc4vegY",
+      "ok": true,
+      "at": "2026-11-08T19:09:53.695Z"
+    },
+    {
+      "label": "round 2 sell: 9802.950767 TOKEN -> ~9.80216453 wNEAR-dev (TOKEN/wNEAR (side))",
+      "sig": "BpjhTjxkZXSd872eK1U49K18TJeyXzBYmf6yd3iiqCZNxndyRQqj9qiqgfGdf7b9ACXCrPyB24Lp3eYHxXZYxuo",
+      "ok": true,
+      "at": "2026-11-08T19:09:56.281Z"
+    },
+    {
+      "label": "shock: large TOKEN buy in wXMR pool: 0.50007921 wXMR-dev -> ~47165.315439 TOKEN (TOKEN/wXMR (main))",
+      "sig": "ZrZ837arF3r4yP5CJwgDjBZDyGHWiVRuswkH4ZQ5VQEDWJpvgsWcb9261SGa4Fvn9mCtWi1NXuiZvwnVYUCypds",
+      "ok": true,
+      "at": "2026-11-08T19:09:59.537Z"
+    },
+    {
+      "label": "arb leg 1 buy TOKEN cheap: 1.36521625 ZEC-dev -> ~18939.375196 TOKEN (TOKEN/ZEC (side))",
+      "sig": "aN7q1CxBLXWNjj7mCRSnZqmwoReuaguzbDyG1E6jqJXY9rYh6PxD4CX7HamXLuXswXhrAtV3bhNVYxFHkqgR9cJ",
+      "ok": true,
+      "at": "2026-11-08T19:10:05.730Z"
+    },
+    {
+      "label": "arb leg 2 sell TOKEN dear: 18939.375196 TOKEN -> ~0.20256738 wXMR-dev (TOKEN/wXMR (main))",
+      "sig": "2MVAqAcFRVEWrGQYyhT6j5G8B19hq47PuqymdqHN3qE21ABst6hUdBNRfjw6k4D9gvNu4xCMSiX99hxtXsq3SipM",
+      "ok": true,
+      "at": "2026-11-08T19:10:09.008Z"
+    },
+    {
+      "label": "arb leg 1 buy TOKEN cheap: 9.50150503 wNEAR-dev -> ~9317.370109 TOKEN (TOKEN/wNEAR (side))",
+      "sig": "2XUs7yXqnvQw2DJWcAEVZbnxE3Q5p14Vdp1VNhbrSfM1iEFcjF6Uqjak7aRKfCpF1XqGxgm5Ge1TPwcMzgUkt9AS",
+      "ok": true,
+      "at": "2026-11-08T19:10:13.654Z"
+    },
+    {
+      "label": "arb leg 2 sell TOKEN dear: 9317.370109 TOKEN -> ~0.09679208 wXMR-dev (TOKEN/wXMR (main))",
+      "sig": "4hq7MTcKkTqjpvFrfwGpUfEELa8xLkbkUY8pRdY7RMnZSDm3hhg9Dvwxa8KqjsnaswTmdpghUAuojc7SSp2jrpKu",
+      "ok": true,
+      "at": "2026-11-08T19:10:17.232Z"
+    },
+    {
+      "label": "P5 after cliff: withdraw cliff-released liquidity (xmr)",
+      "sig": "4yH2Kc3dTp4byHkyQnnyUAenRjMZm5YdRaddVfUd5gysWwtnWXkMUBHtWosjy3roQqHPzmEG4gWUcquBB4p9vCVx",
+      "ok": true,
+      "at": "2026-11-08T19:22:18.715Z"
+    }
+  ],
+  "payer": "4Z1jPvwub7XaXAfEXS1apdD5EneKuhmWeCqBCrm4dRF3",
+  "simulations": [
+    {
+      "label": "permanent lock 10% xmr",
+      "ok": true,
+      "unitsConsumed": 6803,
+      "at": "2026-11-08T19:07:08.710Z"
+    }
+  ],
+  "swapSim": {
+    "at": "2026-11-08T19:10:18.113Z",
+    "rounds": 2,
+    "sizeBps": 100,
+    "before": {
+      "xmr": {
+        "a": "999999992646",
+        "b": "1000000001",
+        "L": "583337264725975108861776456522",
+        "growth": 1.000000001001,
+        "priceB": 0.00001000000008354,
+        "lpClaimB": "0",
+        "priceXmr": 0.00001000000008354
+      },
+      "zec": {
+        "a": "999999997237",
+        "b": "7000000000",
+        "L": "1543365336485222094160581313182",
+        "growth": 1,
+        "priceB": 0.00007000000019340999,
+        "lpClaimB": "0",
+        "priceXmr": 0.000010000000027629999
+      },
+      "near": {
+        "a": "999999999338",
+        "b": "100000000000",
+        "L": "5833372666780744278356277520260",
+        "growth": 1,
+        "priceB": 0.001000000000662,
+        "lpClaimB": "0",
+        "priceXmr": 0.00001000000000662
+      }
+    },
+    "after": {
+      "xmr": {
+        "a": "981091422512",
+        "b": "1019748924",
+        "L": "583337264725975108861776456522",
+        "growth": 1.000466929811,
+        "priceB": 0.000010394025476127605,
+        "lpClaimB": "960393",
+        "priceXmr": 0.000010394025476127605
+      },
+      "zec": {
+        "a": "981060622041",
+        "b": "7136811472",
+        "L": "1543365336485222094160581313182",
+        "growth": 1.000234960208,
+        "priceB": 0.00007274587636748243,
+        "lpClaimB": "3321109",
+        "priceXmr": 0.000010392268052497489
+      },
+      "near": {
+        "a": "990682629229",
+        "b": "100960292119",
+        "L": "5833372666780744278356277520260",
+        "growth": 1.000196077104,
+        "priceB": 0.0010190982373191753,
+        "lpClaimB": "39443097",
+        "priceXmr": 0.000010190982373191753
+      }
+    }
+  }
+}

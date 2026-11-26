@@ -1,0 +1,45 @@
+{
+  "entries": [
+    {
+      "date": "2026-10-24",
+      "release": "next",
+      "title": "Trading terminal redesign and classic candlestick charts",
+      "type": "feature",
+      "changes": [
+        "Classic candlestick charts on every project page and in the Trade terminal, with 1m to 1d intervals and volume bars. The 3D voxel chart remains one click away.",
+        "Buy and sell pressure panel: price change, volume, total volume, buy and sell counts for 5m, 1h, 6h and 24h windows.",
+        "Terminal layout rebuilt around the chart, with a slim trading rail and the project list moved into a drawer.",
+        "Sign-in name and password accounts, kept separate from your public username.",
+        "Every chart now sits in its own galaxy: a nebula and starfield seeded from the project, with the last price shown as a glowing star.",
+        "Stellar class badge (Protostar, Ignition, Supernova, Accreting, Main sequence, Cooling, Collapsing) read from the last 24 hours of trades.",
+        "Your own buys and sells are marked on the chart. The markers come from this device only and are never sent anywhere.",
+        "Sell depth on every project page: how much can be sold at once before the price drops 2%, 5% and 10%."
+      ],
+      "why": "Traders read candles first. The new layout puts price action and order flow on one screen without leaving jamtis."
+    },
+    {
+      "date": "2026-10-24",
+      "release": "f0a3ff653f72",
+      "title": "Sell fix, documentation and navigation",
+      "type": "fix",
+      "changes": [
+        "Fixed: selling into your balance was refused for testers whose buys used a fresh note key.",
+        "New Docs guide covering accounts, deposits, buying, selling, withdrawals, launches, referrals and fees.",
+        "Every page is now listed in the sidebar, with Home first."
+      ],
+      "why": "A sell must always work when the buy did. Clear documentation lowers support load and mistakes."
+    },
+    {
+      "date": "2026-10-23",
+      "release": "6d7e760b627b",
+      "title": "Project artwork and fresher prices",
+      "type": "feature",
+      "changes": [
+        "Creators can add a logo and banner. Images are resized in the browser, stripped of hidden metadata and stored on jamtis itself.",
+        "Artwork is locked into the project record at launch and cannot be swapped later.",
+        "Buys now fetch a fresh price at the moment you press Buy, so price protection no longer trips on a stale quote."
+      ],
+      "why": "Projects need an identity, and buyers need to know it cannot change after they buy."
+    }
+  ]
+}

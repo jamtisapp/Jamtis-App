@@ -1,0 +1,126 @@
+/* Profiles and leaderboards. Brand palette only: Monero orange #ff6600, Monero
+ * grey, white, black and neutral greys. Green and red appear only as up/down. */
+
+.p-page { max-width: 1000px; }
+
+/* ---------- shared text ---------- */
+
+.p-dim { color: var(--lp-muted); font-size: 12px; }
+.p-source { margin: 16px 0 0; color: var(--lp-muted); font-size: 11px; line-height: 1.55; }
+.p-warn { margin: 14px 0 0; padding: 11px 13px; border: 1px solid var(--lp-orange); border-radius: 10px; background: #2a2018; color: #ffcdaa; font-size: 12px; line-height: 1.5; }
+.p-error { margin: 14px 0; padding: 11px 13px; border: 1px solid var(--lp-red); border-radius: 10px; background: #2b1d1f; color: #ffc4cb; font-size: 12px; overflow-wrap: anywhere; }
+.p-loading { padding: 44px 20px; text-align: center; color: var(--lp-muted); font-size: 13px; }
+.p-title { font-size: clamp(26px, 6vw, 40px); font-weight: 780; letter-spacing: -1px; margin: 0 0 10px; }
+.p-lede { max-width: 62ch; color: var(--lp-muted); font-size: 14px; line-height: 1.6; margin: 0; }
+.p-viewnote { margin: 10px 0 18px; color: var(--lp-muted); font-size: 12px; }
+
+/* ---------- profile header ---------- */
+
+.p-who { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start; margin: 6px 0 14px; }
+.p-avatar { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: #333; color: var(--lp-orange); font: 800 20px/1 system-ui, monospace; text-transform: uppercase; }
+.p-who-main { min-width: 0; }
+.p-addr { font: 750 clamp(22px, 5vw, 32px)/1.15 system-ui, monospace; letter-spacing: -0.5px; margin: 0; overflow-wrap: anywhere; }
+.p-sub { margin: 8px 0 12px; color: var(--lp-muted); font-size: 12.5px; max-width: 58ch; line-height: 1.55; }
+.p-who-actions { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+.p-copy { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--lp-line); background: var(--lp-raised); color: var(--lp-ink); font: 600 12.5px system-ui; cursor: pointer; }
+.p-copy:hover { border-color: var(--lp-orange); color: var(--lp-orange); }
+.p-addrbar { margin: 0 0 12px; padding: 9px 12px; border: 1px solid var(--lp-line); border-radius: 10px; background: #191919; overflow-x: auto; }
+.p-addr-full { font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--lp-muted); white-space: nowrap; }
+.p-mktsrc { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
+
+/* ---------- panel ---------- */
+
+.p-panel { margin: 20px 0 0; min-height: 120px; }
+.p-tabs, .lp-tabs { margin-top: 4px; }
+
+.p-note { padding: 15px 17px; border: 1px solid var(--lp-line); border-left: 3px solid var(--lp-orange); border-radius: 12px; background: var(--lp-panel); margin-bottom: 18px; }
+.p-note strong { display: block; font-size: 13px; margin-bottom: 6px; }
+.p-note p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: #d2d2d2; }
+.p-note p:last-child { margin-bottom: 0; }
+.p-note .p-warn { margin-top: 10px; }
+
+.p-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--lp-line); border: 1px solid var(--lp-line); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+.p-sum > div { background: var(--lp-panel); padding: 14px 15px; display: grid; gap: 5px; }
+.p-sum small { font: 650 10px system-ui; letter-spacing: 0.13em; text-transform: uppercase; color: var(--lp-muted); }
+.p-sum b { font: 730 19px system-ui; font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
+
+.p-balances { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.p-balance { border: 1px solid var(--lp-line); border-radius: 12px; background: var(--lp-panel); padding: 14px 15px; display: grid; gap: 4px; }
+.p-balance small { font: 650 10px system-ui; letter-spacing: 0.13em; text-transform: uppercase; color: var(--lp-muted); }
+.p-balance b { font: 730 20px system-ui; font-variant-numeric: tabular-nums; }
+
+/* ---------- holdings ---------- */
+
+.p-holds { display: grid; gap: 1px; background: var(--lp-line); border: 1px solid var(--lp-line); border-radius: 12px; overflow: hidden; }
+.p-hold { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; background: var(--lp-panel); text-decoration: none; }
+a.p-hold:hover { background: #262626; }
+.p-hold--plain { cursor: default; }
+.p-hold-id { min-width: 0; }
+.p-hold-ticker { display: block; font: 700 14px system-ui; color: var(--lp-orange); overflow-wrap: anywhere; }
+.p-hold-name { display: block; font-size: 11.5px; color: var(--lp-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-hold-fig { text-align: right; display: grid; gap: 3px; }
+.p-hold-fig b { font: 700 14px system-ui; font-variant-numeric: tabular-nums; }
+.p-hold-fig small { font-size: 11px; color: var(--lp-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- trades ---------- */
+
+.p-trades { display: grid; gap: 1px; background: var(--lp-line); border: 1px solid var(--lp-line); border-radius: 12px; overflow: hidden; }
+.p-trade { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; background: var(--lp-panel); text-decoration: none; }
+.p-trade:hover { background: #262626; }
+.p-trade-side { font: 700 10.5px system-ui; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 0; border-radius: 6px; text-align: center; background: #2c2c2c; color: var(--lp-ink); }
+.p-trade-side.buy { color: var(--lp-green); }
+.p-trade-side.sell { color: var(--lp-red); }
+.p-trade-id { min-width: 0; }
+.p-trade-id b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-trade-id small { display: block; font-size: 11px; color: var(--lp-muted); }
+.p-trade-price { text-align: right; display: grid; gap: 2px; }
+.p-trade-price strong { font: 700 13.5px system-ui; font-variant-numeric: tabular-nums; }
+.p-trade-price small { font-size: 10.5px; color: var(--lp-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- empty ---------- */
+
+.p-empty { padding: 40px 24px; text-align: center; border: 1px solid var(--lp-line); border-radius: 12px; background: var(--lp-panel); }
+.p-empty img { width: 118px; height: 118px; object-fit: contain; margin-bottom: 14px; }
+.p-empty strong { display: block; font-size: 17px; margin-bottom: 9px; }
+.p-empty p { margin: 0 auto 10px; max-width: 56ch; font-size: 13px; line-height: 1.6; color: #cfcfcf; }
+.p-empty p:last-of-type { margin-bottom: 0; }
+.p-empty .lp-button { margin-top: 16px; }
+
+/* ---------- leaderboard ---------- */
+
+.p-table th[scope=row] { display: grid; grid-template-columns: 26px auto; gap: 9px; align-items: center; }
+.p-rank { color: var(--lp-muted); font-size: 12px; }
+.p-wallet { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; color: var(--lp-ink); overflow-wrap: anywhere; }
+.p-wallet:hover { color: var(--lp-orange); }
+.p-flag { grid-column: 2; font: 650 9.5px system-ui; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lp-orange); border: 1px solid var(--lp-orange); border-radius: 20px; padding: 2px 8px; width: fit-content; }
+.p-table td.num, .p-table th.num { font-variant-numeric: tabular-nums; text-align: right; }
+.p-flagline { margin: 14px 0 0; color: var(--lp-muted); font-size: 11.5px; line-height: 1.6; }
+.p-note-soft { margin: 10px 0 0; padding: 11px 13px; border: 1px solid var(--lp-line); border-radius: 10px; background: #1f1f1f; color: var(--lp-muted); font-size: 12px; line-height: 1.55; }
+.p-legend { margin: 26px 0 0; border: 1px solid var(--lp-line); border-radius: 12px; background: var(--lp-panel); padding: 18px; }
+.p-legend h2 { font-size: 15px; margin: 0 0 12px; }
+.p-legend ul { margin: 0; padding-left: 18px; display: grid; gap: 9px; }
+.p-legend li { font-size: 12.5px; line-height: 1.6; color: #cfcfcf; }
+.p-legend b { color: var(--lp-ink); }
+
+/* ---------- footer note ---------- */
+
+.p-foot { margin: 34px 0 0; border-top: 1px solid var(--lp-line); padding-top: 22px; }
+.p-foot h2 { font-size: 15px; margin: 0 0 9px; }
+.p-foot p { margin: 0; max-width: 70ch; font-size: 12.5px; line-height: 1.65; color: var(--lp-muted); }
+.p-foot p + p { margin-top: 10px; }
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 760px) {
+  .p-who { grid-template-columns: 48px minmax(0, 1fr); gap: 13px; }
+  .p-avatar { width: 48px; height: 48px; border-radius: 13px; font-size: 16px; }
+  .p-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-sum b { font-size: 17px; }
+  .p-trade { grid-template-columns: 46px minmax(0, 1fr); row-gap: 6px; padding: 12px 13px; }
+  .p-trade-price { grid-column: 2; text-align: left; }
+  .p-trade-side { font-size: 9.5px; }
+  .p-hold { padding: 12px 13px; }
+  .p-empty { padding: 30px 18px; }
+  .p-table { font-size: 12.5px; }
+  .p-table th, .p-table td { padding: 10px 9px; }
+}

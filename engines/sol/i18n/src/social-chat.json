@@ -1,0 +1,200 @@
+{
+  "chat.coinTitle": {
+    "en": "Coin chat", "zh": "币种聊天", "es": "Chat de la moneda", "pt": "Chat da moeda", "ru": "Чат монеты", "ko": "코인 채팅", "ja": "コインチャット", "tr": "Coin sohbeti", "vi": "Chat của coin", "id": "Obrolan koin", "fr": "Chat du coin", "de": "Coin-Chat", "hi": "कॉइन चैट"
+  },
+  "chat.messagesLabel": {
+    "en": "{title} messages", "zh": "{title} 消息", "es": "Mensajes de {title}", "pt": "Mensagens de {title}", "ru": "Сообщения: {title}", "ko": "{title} 메시지", "ja": "{title} のメッセージ", "tr": "{title} mesajları", "vi": "Tin nhắn {title}", "id": "Pesan {title}", "fr": "Messages : {title}", "de": "Nachrichten: {title}", "hi": "{title} संदेश"
+  },
+  "chat.live.connecting": {
+    "en": "connecting…", "zh": "连接中…", "es": "conectando…", "pt": "conectando…", "ru": "подключение…", "ko": "연결 중…", "ja": "接続中…", "tr": "bağlanıyor…", "vi": "đang kết nối…", "id": "menghubungkan…", "fr": "connexion…", "de": "verbinde…", "hi": "कनेक्ट हो रहा है…"
+  },
+  "chat.live.live": {
+    "en": "live", "zh": "实时", "es": "en vivo", "pt": "ao vivo", "ru": "в эфире", "ko": "실시간", "ja": "ライブ", "tr": "canlı", "vi": "trực tiếp", "id": "langsung", "fr": "en direct", "de": "live", "hi": "लाइव"
+  },
+  "chat.live.polling": {
+    "en": "refreshing every 20s", "zh": "每 20 秒刷新", "es": "se actualiza cada 20 s", "pt": "atualiza a cada 20 s", "ru": "обновление каждые 20 с", "ko": "20초마다 새로고침", "ja": "20秒ごとに更新", "tr": "20 sn'de bir yenileniyor", "vi": "làm mới mỗi 20 giây", "id": "diperbarui tiap 20 dtk", "fr": "actualisé toutes les 20 s", "de": "alle 20 s aktualisiert", "hi": "हर 20 सेकंड में रीफ़्रेश"
+  },
+  "chat.live.reconnecting": {
+    "en": "reconnecting…", "zh": "重新连接中…", "es": "reconectando…", "pt": "reconectando…", "ru": "переподключение…", "ko": "재연결 중…", "ja": "再接続中…", "tr": "yeniden bağlanıyor…", "vi": "đang kết nối lại…", "id": "menghubungkan ulang…", "fr": "reconnexion…", "de": "verbinde neu…", "hi": "फिर से कनेक्ट हो रहा है…"
+  },
+  "chat.loading": {
+    "en": "Loading…", "zh": "加载中…", "es": "Cargando…", "pt": "Carregando…", "ru": "Загрузка…", "ko": "불러오는 중…", "ja": "読み込み中…", "tr": "Yükleniyor…", "vi": "Đang tải…", "id": "Memuat…", "fr": "Chargement…", "de": "Lädt…", "hi": "लोड हो रहा है…"
+  },
+  "chat.empty.global": {
+    "en": "No messages yet. Say hello.", "zh": "还没有消息。来打个招呼吧。", "es": "Aún no hay mensajes. Saluda.", "pt": "Nenhuma mensagem ainda. Diga oi.", "ru": "Сообщений пока нет. Поздоровайтесь.", "ko": "아직 메시지가 없습니다. 인사를 남겨 보세요.", "ja": "まだメッセージはありません。あいさつしてみましょう。", "tr": "Henüz mesaj yok. Merhaba de.", "vi": "Chưa có tin nhắn nào. Chào một câu đi.", "id": "Belum ada pesan. Sapa dulu.", "fr": "Aucun message pour l'instant. Dites bonjour.", "de": "Noch keine Nachrichten. Sag hallo.", "hi": "अभी कोई संदेश नहीं। हैलो कहिए।"
+  },
+  "chat.empty.coin": {
+    "en": "No messages in this coin's room yet.", "zh": "这个币的聊天室还没有消息。", "es": "Aún no hay mensajes en la sala de esta moneda.", "pt": "Ainda não há mensagens na sala desta moeda.", "ru": "В комнате этой монеты пока нет сообщений.", "ko": "이 코인의 방에는 아직 메시지가 없습니다.", "ja": "このコインのルームにはまだメッセージがありません。", "tr": "Bu coinin odasında henüz mesaj yok.", "vi": "Phòng của coin này chưa có tin nhắn.", "id": "Belum ada pesan di ruang koin ini.", "fr": "Aucun message dans le salon de ce coin pour l'instant.", "de": "Noch keine Nachrichten im Raum dieses Coins.", "hi": "इस कॉइन के रूम में अभी कोई संदेश नहीं।"
+  },
+  "chat.remove": {
+    "en": "Remove", "zh": "删除", "es": "Quitar", "pt": "Remover", "ru": "Удалить", "ko": "삭제", "ja": "削除", "tr": "Kaldır", "vi": "Gỡ", "id": "Hapus", "fr": "Retirer", "de": "Entfernen", "hi": "हटाएँ"
+  },
+  "chat.removeAria": {
+    "en": "Remove this message", "zh": "删除这条消息", "es": "Quitar este mensaje", "pt": "Remover esta mensagem", "ru": "Удалить это сообщение", "ko": "이 메시지 삭제", "ja": "このメッセージを削除", "tr": "Bu mesajı kaldır", "vi": "Gỡ tin nhắn này", "id": "Hapus pesan ini", "fr": "Retirer ce message", "de": "Diese Nachricht entfernen", "hi": "यह संदेश हटाएँ"
+  },
+  "chat.report": {
+    "en": "Report", "zh": "举报", "es": "Reportar", "pt": "Denunciar", "ru": "Пожаловаться", "ko": "신고", "ja": "報告", "tr": "Bildir", "vi": "Báo cáo", "id": "Laporkan", "fr": "Signaler", "de": "Melden", "hi": "रिपोर्ट करें"
+  },
+  "chat.reportAria": {
+    "en": "Report this message", "zh": "举报这条消息", "es": "Reportar este mensaje", "pt": "Denunciar esta mensagem", "ru": "Пожаловаться на это сообщение", "ko": "이 메시지 신고", "ja": "このメッセージを報告", "tr": "Bu mesajı bildir", "vi": "Báo cáo tin nhắn này", "id": "Laporkan pesan ini", "fr": "Signaler ce message", "de": "Diese Nachricht melden", "hi": "इस संदेश की रिपोर्ट करें"
+  },
+  "chat.levelTitle": {
+    "en": "Level {n}", "zh": "等级 {n}", "es": "Nivel {n}", "pt": "Nível {n}", "ru": "Уровень {n}", "ko": "레벨 {n}", "ja": "レベル {n}", "tr": "Seviye {n}", "vi": "Cấp {n}", "id": "Level {n}", "fr": "Niveau {n}", "de": "Level {n}", "hi": "लेवल {n}"
+  },
+  "chat.levelShort": {
+    "en": "L{n}", "zh": "Lv{n}", "es": "N{n}", "pt": "N{n}", "ru": "Ур{n}", "ko": "Lv{n}", "ja": "Lv{n}", "tr": "S{n}", "vi": "C{n}", "id": "L{n}", "fr": "N{n}", "de": "L{n}", "hi": "L{n}"
+  },
+  "chat.removed": {
+    "en": "Message removed.", "zh": "消息已删除。", "es": "Mensaje eliminado.", "pt": "Mensagem removida.", "ru": "Сообщение удалено.", "ko": "삭제된 메시지입니다.", "ja": "メッセージは削除されました。", "tr": "Mesaj kaldırıldı.", "vi": "Tin nhắn đã bị gỡ.", "id": "Pesan dihapus.", "fr": "Message retiré.", "de": "Nachricht entfernt.", "hi": "संदेश हटाया गया।"
+  },
+  "chat.readOnly": {
+    "en": "This room is read-only.", "zh": "这个聊天室为只读。", "es": "Esta sala es de solo lectura.", "pt": "Esta sala é somente leitura.", "ru": "Эта комната только для чтения.", "ko": "이 방은 읽기 전용입니다.", "ja": "このルームは閲覧のみです。", "tr": "Bu oda salt okunur.", "vi": "Phòng này chỉ được đọc.", "id": "Ruang ini hanya bisa dibaca.", "fr": "Ce salon est en lecture seule.", "de": "Dieser Raum ist schreibgeschützt.", "hi": "यह रूम केवल पढ़ने के लिए है।"
+  },
+  "chat.signNote": {
+    "en": "Sign in to post. One signature for this visit; it does not authorize spending.", "zh": "登录后即可发言。本次访问只需签名一次，签名不授权任何花费。", "es": "Inicia sesión para escribir. Una firma por visita; no autoriza ningún gasto.", "pt": "Entre para postar. Uma assinatura por visita; ela não autoriza nenhum gasto.", "ru": "Войдите, чтобы писать. Одна подпись на визит; она не разрешает никаких трат.", "ko": "글을 쓰려면 로그인하세요. 이번 방문에 서명 한 번이면 되며, 지출 권한은 주지 않습니다.", "ja": "投稿するにはサインインしてください。今回の訪問につき署名は1回だけで、支出の許可にはなりません。", "tr": "Yazmak için giriş yap. Bu ziyaret için tek imza; harcama yetkisi vermez.", "vi": "Đăng nhập để gửi tin. Một chữ ký cho lần truy cập này; không cấp quyền chi tiêu.", "id": "Masuk untuk mengirim. Satu tanda tangan untuk kunjungan ini; tidak mengizinkan pengeluaran.", "fr": "Connectez-vous pour écrire. Une signature pour cette visite ; elle n'autorise aucune dépense.", "de": "Melde dich an, um zu schreiben. Eine Signatur pro Besuch; sie erlaubt keine Ausgaben.", "hi": "पोस्ट करने के लिए साइन इन करें। इस विज़िट के लिए एक सिग्नेचर; यह कोई खर्च अधिकृत नहीं करता।"
+  },
+  "chat.walletNote": {
+    "en": "Open this page in a Solana wallet browser to post. Anyone can read.", "zh": "在 Solana 钱包浏览器中打开此页面即可发言。任何人都能阅读。", "es": "Abre esta página en el navegador de una wallet de Solana para escribir. Cualquiera puede leer.", "pt": "Abra esta página no navegador de uma carteira Solana para postar. Qualquer pessoa pode ler.", "ru": "Откройте страницу в браузере кошелька Solana, чтобы писать. Читать может любой.", "ko": "글을 쓰려면 Solana 지갑 브라우저에서 이 페이지를 여세요. 읽기는 누구나 가능합니다.", "ja": "投稿するには Solana ウォレットのブラウザでこのページを開いてください。閲覧は誰でもできます。", "tr": "Yazmak için bu sayfayı bir Solana cüzdan tarayıcısında aç. Herkes okuyabilir.", "vi": "Mở trang này trong trình duyệt ví Solana để gửi tin. Ai cũng đọc được.", "id": "Buka halaman ini di browser dompet Solana untuk mengirim. Siapa pun bisa membaca.", "fr": "Ouvrez cette page dans le navigateur d'un wallet Solana pour écrire. Tout le monde peut lire.", "de": "Öffne die Seite im Browser einer Solana-Wallet, um zu schreiben. Lesen kann jeder.", "hi": "पोस्ट करने के लिए यह पेज किसी Solana वॉलेट ब्राउज़र में खोलें। पढ़ कोई भी सकता है।"
+  },
+  "chat.signIn": {
+    "en": "Sign in to chat", "zh": "登录聊天", "es": "Inicia sesión para chatear", "pt": "Entrar para conversar", "ru": "Войти в чат", "ko": "로그인하고 채팅", "ja": "サインインしてチャット", "tr": "Sohbet için giriş yap", "vi": "Đăng nhập để chat", "id": "Masuk untuk mengobrol", "fr": "Se connecter pour discuter", "de": "Zum Chatten anmelden", "hi": "चैट के लिए साइन इन करें"
+  },
+  "chat.placeholder.coin": {
+    "en": "Say something. Only this coin's address can be posted here.", "zh": "说点什么。这里只能发布这个币的地址。", "es": "Escribe algo. Aquí solo se puede publicar la dirección de esta moneda.", "pt": "Diga algo. Aqui só pode ser postado o endereço desta moeda.", "ru": "Напишите что-нибудь. Здесь можно публиковать только адрес этой монеты.", "ko": "한마디 남겨 보세요. 여기에는 이 코인의 주소만 올릴 수 있습니다.", "ja": "何か書いてください。ここに投稿できるアドレスはこのコインのものだけです。", "tr": "Bir şey yaz. Burada yalnızca bu coinin adresi paylaşılabilir.", "vi": "Nói gì đó. Ở đây chỉ được đăng địa chỉ của coin này.", "id": "Tulis sesuatu. Hanya alamat koin ini yang boleh diposting di sini.", "fr": "Écrivez quelque chose. Seule l'adresse de ce coin peut être publiée ici.", "de": "Schreib etwas. Hier darf nur die Adresse dieses Coins gepostet werden.", "hi": "कुछ लिखिए। यहाँ सिर्फ़ इसी कॉइन का पता पोस्ट किया जा सकता है।"
+  },
+  "chat.placeholder.global": {
+    "en": "Say something. No links or addresses.", "zh": "说点什么。禁止链接和地址。", "es": "Escribe algo. Sin enlaces ni direcciones.", "pt": "Diga algo. Sem links nem endereços.", "ru": "Напишите что-нибудь. Без ссылок и адресов.", "ko": "한마디 남겨 보세요. 링크와 주소는 안 됩니다.", "ja": "何か書いてください。リンクとアドレスは禁止です。", "tr": "Bir şey yaz. Bağlantı ve adres yok.", "vi": "Nói gì đó. Không link, không địa chỉ.", "id": "Tulis sesuatu. Tanpa tautan atau alamat.", "fr": "Écrivez quelque chose. Ni liens ni adresses.", "de": "Schreib etwas. Keine Links, keine Adressen.", "hi": "कुछ लिखिए। कोई लिंक या पता नहीं।"
+  },
+  "chat.inputAria": {
+    "en": "Message", "zh": "消息", "es": "Mensaje", "pt": "Mensagem", "ru": "Сообщение", "ko": "메시지", "ja": "メッセージ", "tr": "Mesaj", "vi": "Tin nhắn", "id": "Pesan", "fr": "Message", "de": "Nachricht", "hi": "संदेश"
+  },
+  "chat.emojiAria": {
+    "en": "Insert emoji", "zh": "插入表情", "es": "Insertar emoji", "pt": "Inserir emoji", "ru": "Вставить эмодзи", "ko": "이모지 넣기", "ja": "絵文字を挿入", "tr": "Emoji ekle", "vi": "Chèn emoji", "id": "Sisipkan emoji", "fr": "Insérer un emoji", "de": "Emoji einfügen", "hi": "इमोजी डालें"
+  },
+  "chat.emojiInsert": {
+    "en": "Insert {emoji}", "zh": "插入 {emoji}", "es": "Insertar {emoji}", "pt": "Inserir {emoji}", "ru": "Вставить {emoji}", "ko": "{emoji} 넣기", "ja": "{emoji} を挿入", "tr": "{emoji} ekle", "vi": "Chèn {emoji}", "id": "Sisipkan {emoji}", "fr": "Insérer {emoji}", "de": "{emoji} einfügen", "hi": "{emoji} डालें"
+  },
+  "chat.send": {
+    "en": "Send", "zh": "发送", "es": "Enviar", "pt": "Enviar", "ru": "Отправить", "ko": "보내기", "ja": "送信", "tr": "Gönder", "vi": "Gửi", "id": "Kirim", "fr": "Envoyer", "de": "Senden", "hi": "भेजें"
+  },
+  "chat.sending": {
+    "en": "Sending…", "zh": "发送中…", "es": "Enviando…", "pt": "Enviando…", "ru": "Отправка…", "ko": "보내는 중…", "ja": "送信中…", "tr": "Gönderiliyor…", "vi": "Đang gửi…", "id": "Mengirim…", "fr": "Envoi…", "de": "Sende…", "hi": "भेजा जा रहा है…"
+  },
+  "chat.sentXp": {
+    "en": "Sent. +{xp} XP for showing up today.", "zh": "已发送。今日到场 +{xp} XP。", "es": "Enviado. +{xp} XP por pasarte hoy.", "pt": "Enviado. +{xp} XP por aparecer hoje.", "ru": "Отправлено. +{xp} XP за то, что заглянули сегодня.", "ko": "보냈습니다. 오늘 들러 주셔서 +{xp} XP.", "ja": "送信しました。今日の来訪で +{xp} XP。", "tr": "Gönderildi. Bugün uğradığın için +{xp} XP.", "vi": "Đã gửi. +{xp} XP vì hôm nay có mặt.", "id": "Terkirim. +{xp} XP karena hadir hari ini.", "fr": "Envoyé. +{xp} XP pour votre passage du jour.", "de": "Gesendet. +{xp} XP fürs Vorbeischauen heute.", "hi": "भेजा गया। आज आने के लिए +{xp} XP।"
+  },
+  "chat.reported": {
+    "en": "Reported. A moderator will look at it.", "zh": "已举报。管理员会查看。", "es": "Reportado. Un moderador lo revisará.", "pt": "Denunciado. Um moderador vai analisar.", "ru": "Жалоба отправлена. Модератор посмотрит.", "ko": "신고했습니다. 운영자가 확인합니다.", "ja": "報告しました。モデレーターが確認します。", "tr": "Bildirildi. Bir moderatör bakacak.", "vi": "Đã báo cáo. Người kiểm duyệt sẽ xem xét.", "id": "Dilaporkan. Moderator akan memeriksanya.", "fr": "Signalé. Un modérateur va regarder.", "de": "Gemeldet. Ein Moderator sieht es sich an.", "hi": "रिपोर्ट हो गया। एक मॉडरेटर इसे देखेगा।"
+  },
+  "chat.removedToast": {
+    "en": "Removed.", "zh": "已删除。", "es": "Eliminado.", "pt": "Removido.", "ru": "Удалено.", "ko": "삭제했습니다.", "ja": "削除しました。", "tr": "Kaldırıldı.", "vi": "Đã gỡ.", "id": "Dihapus.", "fr": "Retiré.", "de": "Entfernt.", "hi": "हटा दिया गया।"
+  },
+  "chat.hold.empty": {
+    "en": "Write something first.", "zh": "请先写点内容。", "es": "Escribe algo primero.", "pt": "Escreva algo primeiro.", "ru": "Сначала напишите что-нибудь.", "ko": "먼저 내용을 입력하세요.", "ja": "まず何か書いてください。", "tr": "Önce bir şey yaz.", "vi": "Hãy viết gì đó trước.", "id": "Tulis sesuatu dulu.", "fr": "Écrivez d'abord quelque chose.", "de": "Schreib zuerst etwas.", "hi": "पहले कुछ लिखिए।"
+  },
+  "chat.hold.tooLong": {
+    "en": "Keep it under {max} characters.", "zh": "请控制在 {max} 个字符以内。", "es": "Máximo {max} caracteres.", "pt": "Use no máximo {max} caracteres.", "ru": "Не больше {max} символов.", "ko": "{max}자 이내로 써 주세요.", "ja": "{max} 文字以内にしてください。", "tr": "En fazla {max} karakter.", "vi": "Tối đa {max} ký tự.", "id": "Maksimal {max} karakter.", "fr": "{max} caractères maximum.", "de": "Höchstens {max} Zeichen.", "hi": "{max} अक्षरों से कम रखें।"
+  },
+  "chat.hold.invisible": {
+    "en": "That message contains invisible or control characters.", "zh": "这条消息包含不可见字符或控制字符。", "es": "Ese mensaje tiene caracteres invisibles o de control.", "pt": "Essa mensagem tem caracteres invisíveis ou de controle.", "ru": "В сообщении есть невидимые или управляющие символы.", "ko": "보이지 않는 문자나 제어 문자가 들어 있습니다.", "ja": "不可視文字または制御文字が含まれています。", "tr": "Mesajda görünmez veya kontrol karakterleri var.", "vi": "Tin nhắn có ký tự ẩn hoặc ký tự điều khiển.", "id": "Pesan itu berisi karakter tak terlihat atau karakter kontrol.", "fr": "Ce message contient des caractères invisibles ou de contrôle.", "de": "Die Nachricht enthält unsichtbare oder Steuerzeichen.", "hi": "इस संदेश में अदृश्य या कंट्रोल अक्षर हैं।"
+  },
+  "chat.hold.foreignMint": {
+    "en": "Only this room's coin address can be posted here.", "zh": "这里只能发布本聊天室对应币的地址。", "es": "Aquí solo se puede publicar la dirección de la moneda de esta sala.", "pt": "Aqui só pode ser postado o endereço da moeda desta sala.", "ru": "Здесь можно публиковать только адрес монеты этой комнаты.", "ko": "여기에는 이 방 코인의 주소만 올릴 수 있습니다.", "ja": "ここに投稿できるのはこのルームのコインのアドレスだけです。", "tr": "Burada yalnızca bu odanın coin adresi paylaşılabilir.", "vi": "Ở đây chỉ được đăng địa chỉ coin của phòng này.", "id": "Hanya alamat koin ruang ini yang boleh diposting di sini.", "fr": "Seule l'adresse du coin de ce salon peut être publiée ici.", "de": "Hier darf nur die Coin-Adresse dieses Raums gepostet werden.", "hi": "यहाँ सिर्फ़ इस रूम के कॉइन का पता पोस्ट किया जा सकता है।"
+  },
+  "chat.hold.link": {
+    "en": "Links are not allowed in chat.", "zh": "聊天中不允许发链接。", "es": "No se permiten enlaces en el chat.", "pt": "Links não são permitidos no chat.", "ru": "Ссылки в чате запрещены.", "ko": "채팅에서는 링크를 쓸 수 없습니다.", "ja": "チャットではリンクは禁止です。", "tr": "Sohbette bağlantıya izin yok.", "vi": "Không được gửi link trong chat.", "id": "Tautan tidak diizinkan di obrolan.", "fr": "Les liens sont interdits dans le chat.", "de": "Links sind im Chat nicht erlaubt.", "hi": "चैट में लिंक की अनुमति नहीं है।"
+  },
+  "chat.hold.promo": {
+    "en": "Held for a moderator: that reads as promotion.", "zh": "已交给管理员审核：内容看起来像推广。", "es": "Retenido para un moderador: parece promoción.", "pt": "Retido para um moderador: parece promoção.", "ru": "Отправлено модератору: похоже на рекламу.", "ko": "운영자 검토 대기: 홍보로 보입니다.", "ja": "モデレーター確認待ち：宣伝と判断されました。", "tr": "Moderatöre bekletildi: tanıtım gibi görünüyor.", "vi": "Đang chờ người kiểm duyệt: nội dung giống quảng cáo.", "id": "Ditahan untuk moderator: terlihat seperti promosi.", "fr": "Mis en attente pour un modérateur : cela ressemble à de la promotion.", "de": "Für einen Moderator zurückgehalten: liest sich wie Werbung.", "hi": "मॉडरेटर के लिए रोका गया: यह प्रचार जैसा लगता है।"
+  },
+  "chat.err.muted": {
+    "en": "You are muted in this room for now.", "zh": "你暂时在这个聊天室被禁言。", "es": "Por ahora estás silenciado en esta sala.", "pt": "Você está silenciado nesta sala por enquanto.", "ru": "Сейчас вы не можете писать в этой комнате.", "ko": "지금은 이 방에서 채팅이 제한되어 있습니다.", "ja": "現在このルームでは発言が制限されています。", "tr": "Şu an bu odada susturuldun.", "vi": "Bạn đang bị tắt tiếng trong phòng này.", "id": "Untuk sementara kamu dibisukan di ruang ini.", "fr": "Vous êtes réduit au silence dans ce salon pour le moment.", "de": "Du bist in diesem Raum vorerst stummgeschaltet.", "hi": "फ़िलहाल आप इस रूम में म्यूट हैं।"
+  },
+  "chat.err.rate": {
+    "en": "You are posting too fast.", "zh": "你发得太快了。", "es": "Estás escribiendo demasiado rápido.", "pt": "Você está postando rápido demais.", "ru": "Вы пишете слишком быстро.", "ko": "너무 빨리 보내고 있습니다.", "ja": "投稿が速すぎます。", "tr": "Çok hızlı yazıyorsun.", "vi": "Bạn gửi quá nhanh.", "id": "Kamu mengirim terlalu cepat.", "fr": "Vous écrivez trop vite.", "de": "Du schreibst zu schnell.", "hi": "आप बहुत तेज़ी से पोस्ट कर रहे हैं।"
+  },
+  "chat.err.rateWait": {
+    "en": "You are posting too fast. Try again in {s} s.", "zh": "你发得太快了。请 {s} 秒后再试。", "es": "Estás escribiendo demasiado rápido. Prueba en {s} s.", "pt": "Você está postando rápido demais. Tente em {s} s.", "ru": "Вы пишете слишком быстро. Попробуйте через {s} с.", "ko": "너무 빨리 보내고 있습니다. {s}초 후에 다시 시도하세요.", "ja": "投稿が速すぎます。{s} 秒後にもう一度どうぞ。", "tr": "Çok hızlı yazıyorsun. {s} sn sonra tekrar dene.", "vi": "Bạn gửi quá nhanh. Thử lại sau {s} giây.", "id": "Kamu mengirim terlalu cepat. Coba lagi dalam {s} dtk.", "fr": "Vous écrivez trop vite. Réessayez dans {s} s.", "de": "Du schreibst zu schnell. Versuch es in {s} s erneut.", "hi": "आप बहुत तेज़ी से पोस्ट कर रहे हैं। {s} सेकंड बाद फिर कोशिश करें।"
+  },
+  "chat.err.unavailable": {
+    "en": "Chat is unavailable ({status}).", "zh": "聊天暂不可用（{status}）。", "es": "El chat no está disponible ({status}).", "pt": "O chat está indisponível ({status}).", "ru": "Чат недоступен ({status}).", "ko": "채팅을 사용할 수 없습니다 ({status}).", "ja": "チャットは利用できません（{status}）。", "tr": "Sohbet kullanılamıyor ({status}).", "vi": "Chat không khả dụng ({status}).", "id": "Obrolan tidak tersedia ({status}).", "fr": "Le chat est indisponible ({status}).", "de": "Chat nicht verfügbar ({status}).", "hi": "चैट उपलब्ध नहीं है ({status})।"
+  },
+  "chat.err.offline": {
+    "en": "Could not reach the chat. It will try again on its own.", "zh": "无法连接聊天。稍后会自动重试。", "es": "No se pudo conectar con el chat. Lo intentará de nuevo solo.", "pt": "Não foi possível acessar o chat. Ele tentará de novo sozinho.", "ru": "Не удалось подключиться к чату. Попробуем снова автоматически.", "ko": "채팅에 연결할 수 없습니다. 자동으로 다시 시도합니다.", "ja": "チャットに接続できません。自動で再試行します。", "tr": "Sohbete ulaşılamadı. Kendi kendine tekrar deneyecek.", "vi": "Không kết nối được chat. Sẽ tự thử lại.", "id": "Tidak bisa menjangkau obrolan. Akan mencoba lagi otomatis.", "fr": "Impossible de joindre le chat. Il réessaiera tout seul.", "de": "Chat nicht erreichbar. Es wird automatisch erneut versucht.", "hi": "चैट तक नहीं पहुँच सके। यह अपने-आप फिर कोशिश करेगा।"
+  },
+  "chat.err.notSent": {
+    "en": "Not sent.", "zh": "未发送。", "es": "No enviado.", "pt": "Não enviado.", "ru": "Не отправлено.", "ko": "보내지 못했습니다.", "ja": "送信されませんでした。", "tr": "Gönderilmedi.", "vi": "Chưa gửi được.", "id": "Tidak terkirim.", "fr": "Non envoyé.", "de": "Nicht gesendet.", "hi": "नहीं भेजा गया।"
+  },
+  "chat.err.session": {
+    "en": "Your session ended. Sign in again.", "zh": "会话已结束。请重新登录。", "es": "Tu sesión terminó. Vuelve a iniciar sesión.", "pt": "Sua sessão terminou. Entre novamente.", "ru": "Сессия завершилась. Войдите снова.", "ko": "세션이 끝났습니다. 다시 로그인하세요.", "ja": "セッションが終了しました。もう一度サインインしてください。", "tr": "Oturumun sona erdi. Tekrar giriş yap.", "vi": "Phiên đã kết thúc. Hãy đăng nhập lại.", "id": "Sesi kamu berakhir. Masuk lagi.", "fr": "Votre session a expiré. Reconnectez-vous.", "de": "Deine Sitzung ist abgelaufen. Melde dich erneut an.", "hi": "आपका सेशन खत्म हो गया। फिर से साइन इन करें।"
+  },
+  "chat.err.network": {
+    "en": "Not sent: the network dropped. Your text is still in the box.", "zh": "未发送：网络中断。你的文字仍在输入框中。", "es": "No enviado: se cayó la red. Tu texto sigue en el cuadro.", "pt": "Não enviado: a rede caiu. Seu texto continua na caixa.", "ru": "Не отправлено: пропала сеть. Текст остался в поле.", "ko": "보내지 못했습니다: 네트워크가 끊겼습니다. 입력한 글은 그대로 있습니다.", "ja": "送信できませんでした：通信が切れました。文章は入力欄に残っています。", "tr": "Gönderilmedi: ağ koptu. Metnin hâlâ kutuda.", "vi": "Chưa gửi: mất mạng. Nội dung vẫn còn trong ô.", "id": "Tidak terkirim: jaringan putus. Teksmu masih ada di kotak.", "fr": "Non envoyé : le réseau a coupé. Votre texte est toujours dans la zone.", "de": "Nicht gesendet: Netzwerk weg. Dein Text steht noch im Feld.", "hi": "नहीं भेजा गया: नेटवर्क टूट गया। आपका टेक्स्ट अभी भी बॉक्स में है।"
+  },
+  "chat.err.action": {
+    "en": "That did not work.", "zh": "操作失败。", "es": "No funcionó.", "pt": "Não funcionou.", "ru": "Не получилось.", "ko": "실패했습니다.", "ja": "うまくいきませんでした。", "tr": "Olmadı.", "vi": "Không thành công.", "id": "Gagal.", "fr": "Ça n'a pas marché.", "de": "Hat nicht geklappt.", "hi": "यह काम नहीं किया।"
+  },
+  "chat.err.signIn": {
+    "en": "Sign-in was not completed.", "zh": "登录未完成。", "es": "No se completó el inicio de sesión.", "pt": "O login não foi concluído.", "ru": "Вход не завершён.", "ko": "로그인이 완료되지 않았습니다.", "ja": "サインインは完了していません。", "tr": "Giriş tamamlanmadı.", "vi": "Chưa đăng nhập xong.", "id": "Masuk belum selesai.", "fr": "La connexion n'a pas abouti.", "de": "Anmeldung nicht abgeschlossen.", "hi": "साइन इन पूरा नहीं हुआ।"
+  },
+  "chat.mod.title": {
+    "en": "Moderation queue", "zh": "审核队列", "es": "Cola de moderación", "pt": "Fila de moderação", "ru": "Очередь модерации", "ko": "검토 대기열", "ja": "モデレーション待ち", "tr": "Moderasyon kuyruğu", "vi": "Hàng chờ kiểm duyệt", "id": "Antrean moderasi", "fr": "File de modération", "de": "Moderationsliste", "hi": "मॉडरेशन कतार"
+  },
+  "chat.mod.fail": {
+    "en": "Could not load the moderation queue.", "zh": "无法加载审核队列。", "es": "No se pudo cargar la cola de moderación.", "pt": "Não foi possível carregar a fila de moderação.", "ru": "Не удалось загрузить очередь модерации.", "ko": "검토 대기열을 불러올 수 없습니다.", "ja": "モデレーション待ちを読み込めませんでした。", "tr": "Moderasyon kuyruğu yüklenemedi.", "vi": "Không tải được hàng chờ kiểm duyệt.", "id": "Tidak bisa memuat antrean moderasi.", "fr": "Impossible de charger la file de modération.", "de": "Moderationsliste konnte nicht geladen werden.", "hi": "मॉडरेशन कतार लोड नहीं हो सकी।"
+  },
+  "chat.mod.empty": {
+    "en": "Nothing waiting.", "zh": "没有待处理内容。", "es": "Nada pendiente.", "pt": "Nada pendente.", "ru": "Ничего не ждёт.", "ko": "대기 중인 항목이 없습니다.", "ja": "待ちはありません。", "tr": "Bekleyen bir şey yok.", "vi": "Không có gì đang chờ.", "id": "Tidak ada yang menunggu.", "fr": "Rien en attente.", "de": "Nichts offen.", "hi": "कुछ भी बाकी नहीं।"
+  },
+  "chat.mod.held": {
+    "en": "Held posts: {n}", "zh": "待审帖子：{n}", "es": "Mensajes retenidos: {n}", "pt": "Mensagens retidas: {n}", "ru": "Задержанные сообщения: {n}", "ko": "보류된 글: {n}", "ja": "保留中の投稿：{n}", "tr": "Bekletilen mesajlar: {n}", "vi": "Bài đang giữ: {n}", "id": "Pesan ditahan: {n}", "fr": "Messages retenus : {n}", "de": "Zurückgehaltene Beiträge: {n}", "hi": "रोकी गई पोस्ट: {n}"
+  },
+  "chat.mod.heldNote": {
+    "en": "Held posts were never published. There is no approve button yet, so a held post stays hidden.", "zh": "待审帖子从未公开。目前还没有批准按钮，所以待审帖子会一直隐藏。", "es": "Los mensajes retenidos nunca se publicaron. Aún no hay botón de aprobar, así que siguen ocultos.", "pt": "Mensagens retidas nunca foram publicadas. Ainda não há botão de aprovar, então continuam ocultas.", "ru": "Задержанные сообщения не публиковались. Кнопки одобрения пока нет, поэтому они остаются скрытыми.", "ko": "보류된 글은 공개된 적이 없습니다. 아직 승인 버튼이 없어 계속 숨겨집니다.", "ja": "保留中の投稿は公開されていません。承認ボタンはまだないため、非表示のままです。", "tr": "Bekletilen mesajlar hiç yayımlanmadı. Henüz onay düğmesi yok, bu yüzden gizli kalırlar.", "vi": "Bài đang giữ chưa từng được đăng. Chưa có nút duyệt nên chúng vẫn bị ẩn.", "id": "Pesan yang ditahan tidak pernah dipublikasikan. Belum ada tombol setujui, jadi tetap tersembunyi.", "fr": "Les messages retenus n'ont jamais été publiés. Il n'y a pas encore de bouton d'approbation, ils restent donc masqués.", "de": "Zurückgehaltene Beiträge wurden nie veröffentlicht. Einen Freigabe-Knopf gibt es noch nicht, sie bleiben also verborgen.", "hi": "रोकी गई पोस्ट कभी प्रकाशित नहीं हुईं। अभी कोई मंज़ूरी बटन नहीं है, इसलिए वे छिपी रहती हैं।"
+  },
+  "chat.mod.reports": {
+    "en": "Open reports: {n}", "zh": "待处理举报：{n}", "es": "Reportes abiertos: {n}", "pt": "Denúncias abertas: {n}", "ru": "Открытые жалобы: {n}", "ko": "미처리 신고: {n}", "ja": "未対応の報告：{n}", "tr": "Açık bildirimler: {n}", "vi": "Báo cáo đang mở: {n}", "id": "Laporan terbuka: {n}", "fr": "Signalements ouverts : {n}", "de": "Offene Meldungen: {n}", "hi": "खुली रिपोर्ट: {n}"
+  },
+  "chat.mod.by": {
+    "en": "reported by {who}", "zh": "举报人 {who}", "es": "reportado por {who}", "pt": "denunciado por {who}", "ru": "жалоба от {who}", "ko": "{who} 님이 신고", "ja": "{who} が報告", "tr": "{who} bildirdi", "vi": "{who} báo cáo", "id": "dilaporkan oleh {who}", "fr": "signalé par {who}", "de": "gemeldet von {who}", "hi": "{who} ने रिपोर्ट किया"
+  },
+  "chat.mod.gone": {
+    "en": "That message is no longer in the room's recent history.", "zh": "那条消息已不在聊天室的近期记录中。", "es": "Ese mensaje ya no está en el historial reciente de la sala.", "pt": "Essa mensagem não está mais no histórico recente da sala.", "ru": "Этого сообщения больше нет в недавней истории комнаты.", "ko": "그 메시지는 더 이상 방의 최근 기록에 없습니다.", "ja": "そのメッセージはルームの最近の履歴にもうありません。", "tr": "O mesaj artık odanın son geçmişinde yok.", "vi": "Tin nhắn đó không còn trong lịch sử gần đây của phòng.", "id": "Pesan itu sudah tidak ada di riwayat terbaru ruang ini.", "fr": "Ce message n'est plus dans l'historique récent du salon.", "de": "Diese Nachricht ist nicht mehr im jüngsten Verlauf des Raums.", "hi": "वह संदेश अब रूम के हालिया इतिहास में नहीं है।"
+  },
+  "chat.mod.refresh": {
+    "en": "Refresh queue", "zh": "刷新队列", "es": "Actualizar cola", "pt": "Atualizar fila", "ru": "Обновить очередь", "ko": "대기열 새로고침", "ja": "一覧を更新", "tr": "Kuyruğu yenile", "vi": "Làm mới hàng chờ", "id": "Muat ulang antrean", "fr": "Actualiser la file", "de": "Liste aktualisieren", "hi": "कतार रीफ़्रेश करें"
+  },
+  "chat.page.title": {
+    "en": "Chat room — jamtis · Solana", "zh": "jamtis 聊天室 — jamtis · Solana", "es": "Sala jamtis — jamtis · Solana", "pt": "Sala jamtis — jamtis · Solana", "ru": "Комната jamtis — jamtis · Solana", "ko": "jamtis 채팅방 — jamtis · Solana", "ja": "jamtis ルーム — jamtis · Solana", "tr": "jamtis odası — jamtis · Solana", "vi": "Phòng jamtis — jamtis · Solana", "id": "Ruang jamtis — jamtis · Solana", "fr": "Salon jamtis — jamtis · Solana", "de": "jamtis-Raum — jamtis · Solana", "hi": "jamtis रूम — jamtis · Solana"
+  },
+  "chat.page.desc": {
+    "en": "The global jamtis · Solana chat room. Anyone can read; signing in with a wallet lets you post. No links, no contract addresses.", "zh": "jamtis · Solana 的公共聊天室。任何人都能阅读；用钱包登录即可发言。禁止链接和合约地址。", "es": "La sala de chat global de jamtis · Solana. Cualquiera puede leer; inicia sesión con una wallet para escribir. Sin enlaces ni direcciones de contrato.", "pt": "A sala de chat global do jamtis · Solana. Qualquer pessoa pode ler; entre com uma carteira para postar. Sem links nem endereços de contrato.", "ru": "Общий чат jamtis · Solana. Читать может любой; чтобы писать, войдите с кошельком. Без ссылок и адресов контрактов.", "ko": "jamtis · Solana 전체 채팅방. 읽기는 누구나 가능하고, 지갑으로 로그인하면 글을 쓸 수 있습니다. 링크와 컨트랙트 주소는 금지입니다.", "ja": "jamtis · Solana の全体チャットルーム。閲覧は誰でも可能、ウォレットでサインインすると投稿できます。リンクとコントラクトアドレスは禁止です。", "tr": "jamtis · Solana'in genel sohbet odası. Herkes okuyabilir; yazmak için cüzdanla giriş yap. Bağlantı ve kontrat adresi yok.", "vi": "Phòng chat chung của jamtis · Solana. Ai cũng đọc được; đăng nhập bằng ví để gửi tin. Không link, không địa chỉ hợp đồng.", "id": "Ruang obrolan global jamtis · Solana. Siapa pun bisa membaca; masuk dengan dompet untuk mengirim. Tanpa tautan dan alamat kontrak.", "fr": "Le salon de chat global de jamtis · Solana. Tout le monde peut lire ; connectez un wallet pour écrire. Ni liens ni adresses de contrat.", "de": "Der globale Chatraum von jamtis · Solana. Lesen kann jeder; mit einer Wallet anmelden, um zu schreiben. Keine Links, keine Contract-Adressen.", "hi": "jamtis · Solana का ग्लोबल चैट रूम। पढ़ कोई भी सकता है; पोस्ट करने के लिए वॉलेट से साइन इन करें। कोई लिंक नहीं, कोई कॉन्ट्रैक्ट पता नहीं।"
+  },
+  "chat.page.h1": {
+    "en": "The chat room", "zh": "jamtis 聊天室", "es": "La sala jamtis", "pt": "A sala jamtis", "ru": "Комната jamtis", "ko": "jamtis 채팅방", "ja": "jamtis ルーム", "tr": "jamtis odası", "vi": "Phòng jamtis", "id": "Ruang jamtis", "fr": "Le salon jamtis", "de": "Der jamtis-Raum", "hi": "jamtis रूम"
+  },
+  "chat.page.lede": {
+    "en": "One room for the whole pad. Each coin also has its own room on its page. Links and contract addresses are not allowed here, and paid-promotion pitches are held for a moderator before anyone sees them.", "zh": "整个平台共用一个聊天室，每个币在自己的页面上也有专属聊天室。这里禁止链接和合约地址，付费推广内容会先交给管理员审核，其他人看不到。", "es": "Una sala para todo el pad. Cada moneda tiene además su propia sala en su página. Aquí no se permiten enlaces ni direcciones de contrato, y las ofertas de promoción pagada quedan retenidas para un moderador antes de que nadie las vea.", "pt": "Uma sala para todo o pad. Cada moeda também tem a própria sala na sua página. Links e endereços de contrato não são permitidos aqui, e ofertas de promoção paga ficam retidas para um moderador antes que alguém as veja.", "ru": "Одна комната на весь пад. У каждой монеты есть и своя комната на её странице. Ссылки и адреса контрактов здесь запрещены, а предложения платной рекламы уходят модератору, прежде чем их кто-то увидит.", "ko": "패드 전체가 함께 쓰는 방입니다. 코인마다 자기 페이지에 전용 방도 있습니다. 여기서는 링크와 컨트랙트 주소를 쓸 수 없고, 유료 홍보 글은 다른 사람이 보기 전에 운영자 검토로 보류됩니다.", "ja": "パッド全体でひとつのルームです。各コインのページにも専用ルームがあります。ここではリンクとコントラクトアドレスは禁止で、有料宣伝の売り込みは誰かの目に触れる前にモデレーター確認のため保留されます。", "tr": "Tüm pad için tek oda. Her coinin kendi sayfasında da ayrı bir odası var. Burada bağlantı ve kontrat adresi yasak; ücretli tanıtım teklifleri kimse görmeden önce moderatöre bekletilir.", "vi": "Một phòng chung cho cả pad. Mỗi coin cũng có phòng riêng trên trang của nó. Ở đây không được gửi link hay địa chỉ hợp đồng, và lời mời quảng cáo trả phí bị giữ lại cho người kiểm duyệt trước khi ai đó thấy.", "id": "Satu ruang untuk seluruh pad. Setiap koin juga punya ruang sendiri di halamannya. Tautan dan alamat kontrak tidak diizinkan di sini, dan tawaran promosi berbayar ditahan untuk moderator sebelum ada yang melihatnya.", "fr": "Un salon pour tout le pad. Chaque coin a aussi son propre salon sur sa page. Les liens et adresses de contrat sont interdits ici, et les offres de promotion payante sont retenues pour un modérateur avant que quiconque les voie.", "de": "Ein Raum für das ganze Pad. Jeder Coin hat zusätzlich einen eigenen Raum auf seiner Seite. Links und Contract-Adressen sind hier nicht erlaubt, und Angebote für bezahlte Werbung werden für einen Moderator zurückgehalten, bevor sie jemand sieht.", "hi": "पूरे पैड के लिए एक रूम। हर कॉइन का उसके पेज पर अपना रूम भी है। यहाँ लिंक और कॉन्ट्रैक्ट पते की अनुमति नहीं है, और पेड प्रमोशन वाले संदेश किसी के देखने से पहले मॉडरेटर के लिए रोक लिए जाते हैं।"
+  },
+  "chat.page.label": {
+    "en": "Global chat", "zh": "公共聊天", "es": "Chat global", "pt": "Chat global", "ru": "Общий чат", "ko": "전체 채팅", "ja": "全体チャット", "tr": "Genel sohbet", "vi": "Chat chung", "id": "Obrolan global", "fr": "Chat global", "de": "Globaler Chat", "hi": "ग्लोबल चैट"
+  },
+  "chat.page.roomTitle": {
+    "en": "Everyone", "zh": "所有人", "es": "Todos", "pt": "Todos", "ru": "Все", "ko": "모두", "ja": "みんな", "tr": "Herkes", "vi": "Mọi người", "id": "Semua", "fr": "Tout le monde", "de": "Alle", "hi": "सभी"
+  },
+  "chat.page.rulesTitle": {
+    "en": "House rules", "zh": "聊天规则", "es": "Normas de la casa", "pt": "Regras da casa", "ru": "Правила", "ko": "이용 규칙", "ja": "ルール", "tr": "Kurallar", "vi": "Nội quy", "id": "Aturan", "fr": "Règles du salon", "de": "Hausregeln", "hi": "नियम"
+  },
+  "chat.page.rules": {
+    "en": "Five messages, then one every two seconds. No links, no addresses in this room, no promotion. Your first message of the day earns a few XP, once a day and never per message. XP is cosmetic: it has no cash value and never turns into a token. Moderators can remove a message; a removed message stays as a placeholder so the conversation does not shift.", "zh": "可连发五条，之后每两秒一条。本聊天室禁止链接、地址和推广。每天第一条消息可获得少量 XP，每天一次，不按条计算。XP 仅为装饰：没有现金价值，也永远不会变成代币。管理员可以删除消息；被删除的消息会留下占位，对话不会错位。", "es": "Cinco mensajes y luego uno cada dos segundos. Sin enlaces, sin direcciones en esta sala, sin promoción. Tu primer mensaje del día da algo de XP, una vez al día y nunca por mensaje. El XP es cosmético: no tiene valor monetario y nunca se convierte en un token. Los moderadores pueden quitar un mensaje; queda un marcador para que la conversación no se descoloque.", "pt": "Cinco mensagens e depois uma a cada dois segundos. Sem links, sem endereços nesta sala, sem promoção. Sua primeira mensagem do dia rende um pouco de XP, uma vez por dia e nunca por mensagem. XP é cosmético: não tem valor em dinheiro e nunca vira token. Moderadores podem remover uma mensagem; fica um marcador no lugar para a conversa não se desalinhar.", "ru": "Пять сообщений, затем одно каждые две секунды. Без ссылок, без адресов в этой комнате, без рекламы. Первое сообщение за день приносит немного XP — раз в день, а не за каждое сообщение. XP — только косметика: у него нет денежной стоимости, и он никогда не превращается в токен. Модераторы могут удалить сообщение; на его месте остаётся заглушка, чтобы разговор не сдвигался.", "ko": "연속 다섯 개, 그 뒤로는 2초에 하나씩 보낼 수 있습니다. 이 방에서는 링크, 주소, 홍보가 금지입니다. 하루 첫 메시지에 XP가 조금 주어지며, 하루 한 번이고 메시지마다 주어지지 않습니다. XP는 꾸미기용입니다: 현금 가치가 없고 절대 토큰으로 바뀌지 않습니다. 운영자는 메시지를 삭제할 수 있으며, 삭제된 자리는 표시로 남아 대화가 밀리지 않습니다.", "ja": "連続5件まで、その後は2秒に1件。このルームではリンク、アドレス、宣伝は禁止です。その日の最初のメッセージで少しXPがもらえます（1日1回、メッセージごとではありません）。XPは見た目だけのもので、現金価値はなく、トークンに変わることもありません。モデレーターはメッセージを削除でき、削除された跡は残るので会話がずれません。", "tr": "Beş mesaj, sonra iki saniyede bir. Bu odada bağlantı, adres ve tanıtım yok. Günün ilk mesajı biraz XP kazandırır; günde bir kez, mesaj başına değil. XP kozmetiktir: nakit değeri yoktur ve asla tokena dönüşmez. Moderatörler mesaj kaldırabilir; kaldırılan mesajın yerinde bir işaret kalır, böylece sohbet kaymaz.", "vi": "Năm tin liên tiếp, sau đó mỗi hai giây một tin. Phòng này không link, không địa chỉ, không quảng cáo. Tin nhắn đầu tiên trong ngày được một ít XP, mỗi ngày một lần, không tính theo tin. XP chỉ để trang trí: không có giá trị tiền mặt và không bao giờ đổi thành token. Người kiểm duyệt có thể gỡ tin; tin đã gỡ để lại chỗ trống để cuộc trò chuyện không bị lệch.", "id": "Lima pesan, lalu satu tiap dua detik. Di ruang ini tidak ada tautan, alamat, atau promosi. Pesan pertamamu hari itu memberi sedikit XP, sekali sehari dan bukan per pesan. XP hanya kosmetik: tidak bernilai uang dan tidak pernah berubah jadi token. Moderator bisa menghapus pesan; pesan yang dihapus meninggalkan penanda agar percakapan tidak bergeser.", "fr": "Cinq messages, puis un toutes les deux secondes. Ni liens, ni adresses dans ce salon, ni promotion. Votre premier message du jour rapporte un peu d'XP, une fois par jour et jamais par message. L'XP est cosmétique : il n'a aucune valeur monétaire et ne devient jamais un token. Les modérateurs peuvent retirer un message ; il reste un emplacement pour que la conversation ne se décale pas.", "de": "Fünf Nachrichten, danach eine alle zwei Sekunden. In diesem Raum keine Links, keine Adressen, keine Werbung. Deine erste Nachricht des Tages bringt etwas XP, einmal am Tag und nie pro Nachricht. XP ist rein kosmetisch: kein Geldwert, und es wird nie zu einem Token. Moderatoren können Nachrichten entfernen; ein Platzhalter bleibt stehen, damit sich das Gespräch nicht verschiebt.", "hi": "पाँच संदेश, फिर हर दो सेकंड में एक। इस रूम में कोई लिंक, कोई पता, कोई प्रचार नहीं। दिन का आपका पहला संदेश थोड़ा XP देता है, दिन में एक बार, हर संदेश पर नहीं। XP सिर्फ़ दिखावटी है: इसका कोई नकद मूल्य नहीं है और यह कभी टोकन नहीं बनता। मॉडरेटर संदेश हटा सकते हैं; हटाए गए संदेश की जगह एक निशान रहता है ताकि बातचीत खिसके नहीं।"
+  },
+  "chat.off.title": {
+    "en": "Chat is not switched on yet", "zh": "聊天功能尚未开启", "es": "El chat aún no está activado", "pt": "O chat ainda não foi ativado", "ru": "Чат пока не включён", "ko": "채팅이 아직 켜지지 않았습니다", "ja": "チャットはまだオンになっていません", "tr": "Sohbet henüz açılmadı", "vi": "Chat chưa được bật", "id": "Obrolan belum diaktifkan", "fr": "Le chat n'est pas encore activé", "de": "Der Chat ist noch nicht eingeschaltet", "hi": "चैट अभी चालू नहीं हुई है"
+  },
+  "chat.off.body": {
+    "en": "The chat rooms are built but not turned on for this site yet. Everything else works as usual.", "zh": "聊天室已建好，但本站尚未开启。其他功能照常使用。", "es": "Las salas de chat están listas, pero aún no se activaron en este sitio. Todo lo demás funciona como siempre.", "pt": "As salas de chat estão prontas, mas ainda não foram ativadas neste site. Todo o resto funciona normalmente.", "ru": "Чаты готовы, но на сайте пока не включены. Всё остальное работает как обычно.", "ko": "채팅방은 준비되었지만 이 사이트에서는 아직 켜지지 않았습니다. 나머지 기능은 평소처럼 작동합니다.", "ja": "チャットルームは用意できていますが、このサイトではまだオンになっていません。ほかの機能は通常どおり使えます。", "tr": "Sohbet odaları hazır ama bu sitede henüz açılmadı. Geri kalan her şey normal çalışıyor.", "vi": "Phòng chat đã sẵn sàng nhưng chưa được bật trên trang này. Mọi thứ khác vẫn hoạt động bình thường.", "id": "Ruang obrolan sudah dibuat tetapi belum diaktifkan di situs ini. Semua yang lain berjalan seperti biasa.", "fr": "Les salons de chat sont prêts mais pas encore activés sur ce site. Tout le reste fonctionne normalement.", "de": "Die Chaträume sind fertig, aber auf dieser Seite noch nicht eingeschaltet. Alles andere funktioniert wie gewohnt.", "hi": "चैट रूम तैयार हैं, लेकिन इस साइट पर अभी चालू नहीं किए गए। बाकी सब हमेशा की तरह काम करता है।"
+  },
+  "chat.off.home": {
+    "en": "Back to the board", "zh": "返回首页", "es": "Volver al tablero", "pt": "Voltar ao painel", "ru": "Назад к списку", "ko": "보드로 돌아가기", "ja": "ボードに戻る", "tr": "Panoya dön", "vi": "Về bảng chính", "id": "Kembali ke papan", "fr": "Retour au tableau", "de": "Zurück zur Übersicht", "hi": "बोर्ड पर वापस जाएँ"
+  }
+}

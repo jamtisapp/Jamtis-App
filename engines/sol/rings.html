@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fees: where the 2% goes — jamtis · Solana</title>
+<meta name="description" content="The 2.00% creator fee on coins launched on the Solana side of jamtis: the on-chain split, and plainly, what has not happened yet.">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style>
+<link rel="stylesheet" href="css/jamtis.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Fees: where the 2% goes — jamtis · Solana">
+<meta property="og:description" content="The 2.00% creator fee on coins launched on the Solana side of jamtis: the on-chain split, and plainly, what has not happened yet.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fees: where the 2% goes — jamtis · Solana">
+<meta name="twitter:description" content="The 2.00% creator fee on coins launched on the Solana side of jamtis: the on-chain split, and plainly, what has not happened yet.">
+</head>
+<body>
+
+<header data-topbar></header>
+
+<main class="shell mo-fees">
+
+  <section class="sect mo-fees-head">
+    <div>
+      <p class="eyebrow">Fees</p>
+      <h1>Where the 2% goes.</h1>
+      <p class="muted">
+        Every coin launched through this pad pays a 2.00% creator fee on each trade, in wXMR.
+        An on-chain program decides where that fee is allowed to go. This page shows the split,
+        and just as plainly, what has not happened yet.
+      </p>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="split-title">
+    <div class="panel">
+      <div class="panel__head">
+        <h2 id="split-title">The split</h2>
+        <span class="chip">set in the program</span>
+      </div>
+      <div class="panel__body">
+        <div class="scroll-x">
+          <table class="rows mo-split">
+            <thead>
+              <tr><th scope="col">Goes to</th><th scope="col" class="num">Of each trade</th><th scope="col">Paid out</th></tr>
+            </thead>
+            <tbody data-rows></tbody>
+            <tfoot>
+              <tr><th scope="row">Total creator fee</th><th class="num" data-total>2.00%</th><th></th></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="dim mo-small" data-config>Reading the live split from the program…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="today-title">
+    <div class="panel">
+      <div class="panel__head">
+        <h2 id="today-title">What is true today</h2>
+        <span class="chip">checked 29 Oct 2026, plus live reads</span>
+      </div>
+      <div class="panel__body prose" style="max-width:none">
+        <ul class="mo-facts">
+          <li><strong>The split is enforced on chain.</strong> Program
+            <a href="https://solscan.io/account/3zRgReVhKv6VwUjZi45ubHQ68YtnUREWpohvKDumNWR4" target="_blank" rel="noopener noreferrer"><code>3zRg…NWR4</code></a>
+            only lets the fee go to the four places above. <span data-coins></span></li>
+          <li><strong>No fee has been collected or paid out yet.</strong> The program's collect and
+            pay-out steps have never run on mainnet. Until they do, nobody has received any part of the split.</li>
+          <li><strong>Buyback: 0.50% goes to a buyback wallet</strong> <span data-buyback></span>.
+            Buyback + burn is <strong>coming</strong>. It is not running yet, and no buyback burn has happened.</li>
+          <li><strong>Liquidity: 0.50% goes to a liquidity wallet</strong> <span data-liquidity></span>.
+            Liquidity is added by hand. Nothing has been paid to it yet.</li>
+          <li><strong>Changing the rules.</strong> A change to the split or the wallets waits 48 hours on chain.
+            <span data-upgrade>A program upgrade by the multisig can change any rule, including that wait.</span></li>
+          <li><strong>No independent security audit</strong> has been done.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="pairs-title">
+    <div class="panel">
+      <div class="panel__head"><h2 id="pairs-title">What you can pair a coin with</h2></div>
+      <div class="panel__body prose" style="max-width:none">
+        <p><strong>wXMR only, today.</strong> SOL, USDC and $MOONERO pairs are coming after a program
+        upgrade: the live splitter pays out classic SPL tokens only, and $MOONERO is a Token-2022 coin.</p>
+        <p>Read every value yourself on <a href="status.html">What works today</a>, which reads the chain live.
+        Burns of the original pad token, $MONEROCHAN, are on <a href="burns.html">Burn receipts</a>.
+        The <a href="risk.html">risk disclosure</a> covers what can still go wrong.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { $, mountChrome } from "./js/app.js";
+import { SPLIT } from "./shared/fees.js";
+
+mountChrome("rings.html");
+
+const short = (a) => a.slice(0, 4) + "…" + a.slice(-4);
+const link = (a) => {
+  const x = document.createElement("a");
+  x.href = "https://solscan.io/account/" + a; x.target = "_blank"; x.rel = "noopener noreferrer";
+  const c = document.createElement("code"); c.textContent = short(a); x.append(c); return x;
+};
+
+const rows = $("[data-rows]");
+for (const s of SPLIT) {
+  const tr = document.createElement("tr");
+  const name = document.createElement("td");
+  const b = document.createElement("strong"); b.textContent = s.k;
+  const n = document.createElement("small"); n.className = "dim"; n.textContent = s.note;
+  name.append(b, n);
+  const pct = document.createElement("td"); pct.className = "num"; pct.textContent = (s.bps / 100).toFixed(2) + "%";
+  const paid = document.createElement("td"); paid.textContent = "Nothing yet";
+  tr.append(name, pct, paid); rows.append(tr);
+}
+
+async function load() {
+  const cfg = $("[data-config]");
+  try {
+    const r = await fetch("/api/status", { headers: { accept: "application/json" }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error("status " + r.status);
+    const s = await r.json();
+    const sp = s.config?.splitBps;
+    if (sp) {
+      const same = SPLIT.map((x) => x.bps).join() === [sp.deployer, sp.liquidity, sp.buyback, sp.platform].join();
+      cfg.textContent = "Live from the program's config: " + [sp.deployer, sp.liquidity, sp.buyback, sp.platform].map((v) => (v / 100).toFixed(2) + "%").join(" · ") +
+        (same ? ". Matches the table." : ". This does not match the table above: trust the program.") + (s.config.pending ? " A change is pending." : " No change is pending.");
+    } else cfg.textContent = "The program's config could not be read right now.";
+    if (Array.isArray(s.coins)) $("[data-coins]").textContent = s.coins.length + (s.coins.length === 1 ? " coin has" : " coins have") + " launched through it so far (read live).";
+    if (s.config?.wallets?.buyback) $("[data-buyback]").replaceChildren("(", link(s.config.wallets.buyback), ")");
+    if (s.config?.wallets?.liquidity) $("[data-liquidity]").replaceChildren("(", link(s.config.wallets.liquidity), ")");
+    const m = s.multisig;
+    if (m && Number.isFinite(m.timeLockSeconds)) {
+      $("[data-upgrade]").textContent = "A program upgrade needs " + m.threshold + " of the " + (m.members?.length ?? "?") + " multisig keys and has a time lock of " +
+        (m.timeLockSeconds ? Math.round(m.timeLockSeconds / 3600) + " hours" : "0, so it takes effect immediately") + ". An upgrade can change any rule, including the 48-hour wait.";
+    }
+  } catch {
+    cfg.textContent = "The chain could not be read right now, so the live values are missing. The table shows the published split.";
+  }
+}
+load();
+</script>
+
+</body>
+</html>

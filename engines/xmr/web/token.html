@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Coin — jamtis</title>
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/balance.css" />
+<link rel="stylesheet" href="/fee-panel.css" />
+<link rel="stylesheet" href="/hub.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/directory.html">Spend XMR</a>
+      <a href="/wallet.html">Wallet</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+  <p class="status" id="status" hidden></p>
+
+  <section class="panel" id="head" aria-busy="true" aria-live="polite">
+    <div class="skeleton"></div>
+  </section>
+
+  <div class="xp-hub">
+  <div class="xp-hub-main">
+  <section class="panel xp-tokchart" aria-label="Price chart">
+    <div class="xp-tokchart-top">
+      <div class="chips" id="tokintervals" role="group" aria-label="Candle interval"></div>
+      <div class="chips" id="tokvalue" role="group" aria-label="Chart shows">
+        <button type="button" class="chip" data-value="price" aria-pressed="true">Price</button>
+        <button type="button" class="chip" data-value="mcap" aria-pressed="false">MC</button>
+      </div>
+      <span class="xp-stellar" id="stellar" hidden></span>
+    </div>
+    <div class="chartbox" id="tokchartbox">
+      <p class="chart-state" id="tokchartstate">Loading candles…</p>
+      <div class="chart-host" id="tokcharthost"></div>
+    </div>
+    <div class="xp-depth" id="selldepth" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="panel xp-hubtabs" id="hubtabs" aria-label="Trades, holders and your activity">
+    <div class="xp-tabs" role="tablist" aria-label="Coin activity">
+      <button type="button" role="tab" id="tab-trades" aria-controls="pane-trades" aria-selected="true">Trades</button>
+      <button type="button" role="tab" id="tab-holders" aria-controls="pane-holders" aria-selected="false" tabindex="-1">Holders</button>
+      <button type="button" role="tab" id="tab-mine" aria-controls="pane-mine" aria-selected="false" tabindex="-1">Your activity</button>
+    </div>
+    <div role="tabpanel" id="pane-trades" aria-labelledby="tab-trades" tabindex="0">
+      <ol class="xp-feed" id="fills" aria-live="polite"><li class="muted">Loading…</li></ol>
+    </div>
+    <div role="tabpanel" id="pane-holders" aria-labelledby="tab-holders" tabindex="0" hidden>
+      <p class="muted"><b id="holdercount">Loading holder count…</b> Aliases are unique to this coin. They do not reveal wallet addresses, signing keys, recovery keys, or holdings in other coins.</p>
+      <dl class="kv" id="holderstats" aria-live="polite"><dt>Loading…</dt><dd></dd></dl>
+      <div class="xp-tablewrap" tabindex="0" role="region" aria-label="Coin holders table">
+        <table>
+          <thead><tr><th>holder</th><th>units</th><th>share of supply</th></tr></thead>
+          <tbody id="holders"><tr><td colspan="3">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="buttons"><button type="button" id="holdersmore" hidden>Show more holders</button></div>
+      <p class="status" id="holdersstatus" hidden aria-live="polite"></p>
+    </div>
+    <div role="tabpanel" id="pane-mine" aria-labelledby="tab-mine" tabindex="0" hidden>
+      <ol class="xp-feed" id="mine"><li class="muted">Loading…</li></ol>
+      <p class="muted xp-feed-note">Kept on this device only. Every buy uses a fresh private key, so nobody else can link these trades to you.</p>
+    </div>
+  </section>
+
+  <section class="panel xp-press" id="press" aria-labelledby="presshead">
+    <div class="xp-press-top">
+      <h2 id="presshead">Buy / sell pressure</h2>
+      <div class="xp-press-win" role="group" aria-label="Time window">
+        <button type="button" data-win="5m" aria-pressed="false">5m</button>
+        <button type="button" data-win="1h" aria-pressed="false">1h</button>
+        <button type="button" data-win="6h" aria-pressed="false">6h</button>
+        <button type="button" data-win="24h" aria-pressed="true">24h</button>
+      </div>
+    </div>
+    <div id="pressbody" aria-live="polite"><p class="muted">Loading…</p></div>
+  </section>
+  </div>
+
+  <div class="xp-hub-side">
+    <section class="panel xp-buy" id="buybox">
+      <div class="xp-seg xp-tradeseg" id="tradeseg" role="group" aria-label="Buy or sell">
+        <button type="button" data-side="buy" aria-pressed="true">Buy</button>
+        <button type="button" data-side="sell" aria-pressed="false">Sell</button>
+      </div>
+      <h2 style="margin-top:0" id="buyhead">Buy</h2>
+      <div id="sellpane" hidden>
+        <p class="xp-sellhold" id="sellhold" aria-live="polite">Checking what you hold…</p>
+        <div id="sellform">
+          <label for="sellamount">How many units do you want to sell?</label>
+          <input id="sellamount" class="xp-amount" inputmode="text" autocomplete="off" placeholder="Units, or a percent like 33%" />
+          <div class="xp-quick" id="sellquick" role="group" aria-label="Share of your holdings">
+            <button type="button" data-pct="25">25%</button>
+            <button type="button" data-pct="50">50%</button>
+            <button type="button" data-pct="75">75%</button>
+            <button type="button" data-pct="100">100%</button>
+          </div>
+          <p class="xp-quote" id="sellquote" aria-live="polite"></p>
+          <p class="muted" id="sellfloor" aria-live="polite"></p>
+          <p class="xb-countdown" id="sellwait" hidden aria-live="polite"></p>
+          <div class="buttons">
+            <button class="primary xp-buy-go xp-sell-go" type="button" id="sellbtn" disabled>Sell</button>
+          </div>
+        </div>
+        <p class="status" id="sellboxstatus" hidden aria-live="polite"></p>
+      </div>
+      <div id="buypane">
+      <ol class="xp-buysteps" id="buysteps" aria-label="Buying takes three steps">
+        <li data-step="amount" aria-current="step"><span>1</span> Amount</li>
+        <li data-step="pay"><span>2</span> Pay</li>
+        <li data-step="done"><span>3</span> Done</li>
+      </ol>
+      <div id="buddy"></div>
+      <p class="status" id="sealednote" hidden aria-live="polite"></p>
+      <form id="buyform" novalidate>
+        <fieldset class="payway xp-payway" id="payway" hidden>
+          <legend>Pay with</legend>
+          <label class="radio">
+            <input type="radio" name="payway" value="xmr" checked />
+            <span>Monero</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="payway" value="swap" />
+            <span>Another coin</span>
+          </label>
+          <p class="muted" id="paywaynote"></p>
+        </fieldset>
+
+        <div id="xmrbox">
+          <label for="amount">How much XMR do you want to spend?</label>
+          <input id="amount" class="xp-amount" inputmode="decimal" autocomplete="off" placeholder="0.1" />
+          <div class="xp-quick" role="group" aria-label="Quick amounts">
+            <button type="button" data-amt="0.05">0.05</button>
+            <button type="button" data-amt="0.1">0.1</button>
+            <button type="button" data-amt="0.25">0.25</button>
+            <button type="button" data-amt="0.5">0.5</button>
+          </div>
+          <p class="xp-quote" id="quote" aria-live="polite"></p>
+          <label for="limit" class="xp-limit-label">Refund me if the price moves more than</label>
+          <select id="limit">
+            <option value="50">0.5%</option>
+            <option value="100">1%</option>
+            <option value="200">2%</option>
+            <option value="500" selected>5%</option>
+            <option value="1000">10%</option>
+            <option value="1500">15% (wide)</option>
+            <option value="2000">20% (wide)</option>
+          </select>
+          <p class="muted" id="limitnote" aria-live="polite">If the price moves more than 5% before your order fills, you get a full refund.</p>
+        </div>
+
+        <div id="swapbox" hidden>
+          <label for="fromasset">Coin you hold</label>
+          <select id="fromasset"></select>
+          <label for="fromamount">Amount of it to send</label>
+          <input id="fromamount" inputmode="decimal" autocomplete="off" />
+          <p class="muted" id="swapquote" aria-live="polite"></p>
+
+          <label for="swaprefund" id="swaprefundlabel">Refund address (recommended)</label>
+          <input id="swaprefund" autocomplete="off" />
+          <p class="muted" id="swaprefundnote"></p>
+
+          <details id="swaprisks" class="xp-learn">
+            <summary>What you are trusting when you do this</summary>
+            <ul id="swapriskslist"></ul>
+            <p class="muted" id="swapalt"></p>
+          </details>
+        </div>
+
+        <details class="xp-opts xp-learn" id="buyopts">
+          <summary>Refund address <small id="optshint">recommended</small></summary>
+          <label for="refund" id="refundlabel">Refund address</label>
+          <input id="refund" autocomplete="off" placeholder="Your own Monero address" />
+          <p class="muted" id="refundnote">If your order can't fill, your XMR comes back here.</p>
+
+          <label for="maxprice">Exact price limit per unit, in XMR</label>
+          <input id="maxprice" inputmode="decimal" autocomplete="off" placeholder="set by the refund rule above" />
+          <p class="muted">Leave this empty to use the refund rule above. Every order carries a limit; there is no "any price" option.</p>
+        </details>
+
+        <div class="buttons">
+          <button class="primary xp-buy-go" type="submit" id="buybtn">Continue to pay</button>
+        </div>
+      </form>
+      <p class="status" id="buystatus" hidden aria-live="polite"></p>
+
+      <div id="payment" hidden>
+        <div id="directpay">
+          <h3 class="xp-pay-title" id="paytitle">Send XMR to this address</h3>
+          <div class="xp-paybox">
+            <div class="xp-qr" id="qr" role="img" aria-label="QR code of the payment address"></div>
+            <div class="xp-paybox-main">
+              <code class="xp-payaddr" id="payTo"></code>
+              <button class="primary xp-copybig" id="copy" type="button">Copy address</button>
+              <a class="xp-btn xp-btn-soft" id="uri" href="#">Open in a Monero wallet</a>
+            </div>
+          </div>
+          <p class="muted" id="paynote"></p>
+        </div>
+
+        <div class="xp-paybar" id="paybar" aria-live="polite">
+          <div class="xp-paybar-track" role="progressbar" aria-label="Payment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          <p class="xp-paybar-text" id="paybartext">Waiting for your payment…</p>
+        </div>
+        <p class="status" id="paystatus" hidden aria-live="polite"></p>
+
+        <details class="xp-learn" id="paylearn">
+          <summary>Learn more about this order</summary>
+          <h3 class="xp-timeline-title">Every step</h3>
+          <ol class="xp-timeline" id="paytimeline" hidden aria-label="Order progress"></ol>
+          <dl class="kv" id="paymeta"></dl>
+        </details>
+
+        <div class="buttons" id="simbox" hidden>
+          <label for="simamount">Simulated payment amount, in XMR</label>
+          <input id="simamount" inputmode="decimal" />
+          <button type="button" id="simpay">Simulate the payment</button>
+        </div>
+
+        <div id="swappanel" hidden>
+          <h2>Send your coin to the swap desk</h2>
+          <p class="muted" id="swapinstruction"></p>
+          <div class="addr">
+            <code id="swapaddr"></code>
+            <button class="small" id="swapcopy" type="button">copy</button>
+          </div>
+          <dl class="kv" id="swapmeta"></dl>
+          <p class="muted" id="swapmetanote"></p>
+          <ol class="ladder" id="swapstages"></ol>
+          <p class="status" id="swapstatus" hidden aria-live="polite"></p>
+          <details id="swapverify" class="xp-learn">
+            <summary>Check we pointed the swap at your order</summary>
+            <p class="muted">
+              The desk pays this Monero address, which belongs to your signed order.
+              Nothing else identifies the order, so whatever confirms here fills it.
+            </p>
+            <div class="addr"><code id="swappayout"></code></div>
+          </details>
+          <div class="buttons" id="swapsimbox" hidden>
+            <button type="button" id="swapsimdeposit">Simulate sending the coin</button>
+            <button type="button" id="swapsimadvance">Advance the swap</button>
+            <button type="button" id="swapsimfail">Simulate a failure</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="panel xp-holdings">
+      <h2 style="margin-top:0">Your holdings</h2>
+      <div class="xp-emptybox" id="holdempty" hidden>
+        <p class="muted">You don't hold any units of this coin on this device yet. Buy some and it shows up here.</p>
+      </div>
+      <p class="muted" id="ownerline"></p>
+      <ul class="notes" id="notes" aria-live="polite"><li class="empty">Loading…</li></ul>
+      <p class="status" id="sellstatus" hidden aria-live="polite"></p>
+    </section>
+  </div>
+  </div>
+
+  <section class="panel" id="launchpanel" hidden aria-live="polite">
+    <h2 style="margin-top:0" id="launchhead">Launch</h2>
+    <div id="launchbody"></div>
+  </section>
+
+  <section class="panel" id="projectlinks" hidden aria-labelledby="projectlinkshead">
+    <h2 style="margin-top:0" id="projectlinkshead">Coin links</h2>
+    <div id="projectlinksbody" aria-live="polite"></div>
+  </section>
+
+  <section id="guide" class="xp-guide" aria-labelledby="guide-title"></section>
+
+  <section class="panel" id="creatorearn" hidden aria-live="polite">
+    <h2 style="margin-top:0">Creator earnings</h2>
+    <div id="creatorbody"></div>
+  </section>
+
+  <section class="panel" id="creatortransfer" hidden aria-live="polite">
+    <h2 style="margin-top:0">Creator role</h2>
+    <div id="creatortransferbody"></div>
+  </section>
+
+  <section class="panel" id="rewards" aria-live="polite">
+    <h2 style="margin-top:0">Your rewards</h2>
+    <div id="rewardsbody"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section class="panel" id="feespanel" aria-label="Fees on this coin">
+    <div id="feesbody"><p class="muted">Loading the fees on this coin…</p></div>
+  </section>
+
+  <details class="panel xp-fold">
+    <summary><span>Is the money there?</span> <small>What this coin holds and owes</small></summary>
+    <dl class="kv" id="solvency"><dt>Loading…</dt><dd></dd></dl>
+  </details>
+
+  <footer class="small">
+    <p>
+      Coins are records in our book, not tokens on the Monero chain. We hold the XMR; check the
+      reserve. Your recovery key (Wallet page) is the only way back to what you hold.
+    </p>
+  </footer>
+</div>
+<a class="xp-buybar" id="buybar" href="#buybox" hidden>Buy</a>
+<a class="xp-buybar xp-sellbar" id="sellbar" href="#buybox" hidden>Sell</a>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/trade.js"></script>
+<script type="module" src="/js/creator.js"></script>
+<script type="module" src="/js/project-links.js"></script>
+<script type="module" src="/js/fees.js"></script>
+<script type="module" src="/js/holders.js"></script>
+</body>
+</html>

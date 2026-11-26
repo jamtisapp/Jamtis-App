@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monero resources — 1,451 things that still work</title>
+<meta name="description" content="A searchable directory of Monero wallets, exchanges, nodes, communities, merchants and services, with a link check on every entry.">
+<meta name="theme-color" content="#08070a">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .findbar { display:grid; gap:12px; margin-bottom:20px; }
+  .findbar input[type="search"] { font-size:17px; }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; }
+  .fchip {
+    appearance:none; cursor:pointer; border:1px solid var(--line); background:var(--ink-1); color:var(--muted);
+    border-radius:100px; padding:8px 12px; min-height:38px; font:600 12px var(--font-sans);
+  }
+  .fchip:hover { color:var(--silver); border-color:var(--line-hi); }
+  .fchip[aria-pressed="true"] { color:var(--orange); border-color:var(--orange); background:color-mix(in srgb,var(--orange) 12%,transparent); }
+  .fchip b { font-family:var(--font-num); opacity:.7; margin-left:5px; font-size:10.5px; }
+
+  .res { display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .row { background:var(--ink-1); padding:14px 16px; display:grid; gap:7px; }
+  .row__top { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .row__name { font-weight:700; font-size:15px; letter-spacing:-.01em; }
+  .row__cat { font:700 9.5px var(--font-num); letter-spacing:.13em; text-transform:uppercase; color:var(--muted-dim); }
+  .row__desc { color:var(--muted); font-size:13px; line-height:1.5; }
+  .row__links { display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
+  .tag { font:600 10.5px var(--font-num); letter-spacing:.04em; padding:5px 8px; border-radius:2px; border:1px solid var(--line-hi); color:var(--muted); }
+  .tag--ok { color:var(--good); border-color:color-mix(in srgb,var(--good) 40%,transparent); }
+  .tag--bad { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 40%,transparent); }
+  .tag--onion { color:#b48ef0; border-color:#b48ef055; }
+  .tag--kyc { color:var(--warn); border-color:color-mix(in srgb,var(--warn) 40%,transparent); }
+  a.tag:hover { color:var(--orange); border-color:var(--orange); }
+  @media (min-width:780px) { .res { grid-template-columns:1fr 1fr; } }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Monero resources — 1,451 things that still work">
+<meta property="og:description" content="A searchable directory of Monero wallets, exchanges, nodes, communities, merchants and services, with a link check on every entry.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Monero resources — 1,451 things that still work">
+<meta name="twitter:description" content="A searchable directory of Monero wallets, exchanges, nodes, communities, merchants and services, with a link check on every entry.">
+</head>
+<body>
+
+<header data-topbar></header>
+
+<main class="shell">
+
+  <section class="sect" style="padding-top:34px">
+    <p class="eyebrow">Resources</p>
+    <h1 style="font-size:clamp(30px,8vw,50px);margin:12px 0 10px">Everything Monero,<br>and whether it still works.</h1>
+    <p class="muted" style="max-width:58ch;font-size:15px">
+      A crawl of the Monero directory, plus a link check of every site in it.
+        Link checks are historical observations with dates, not live availability guarantees.
+    </p>
+    <p data-fresh style="display:flex;align-items:center;gap:10px;margin:18px 0 0"></p>
+  </section>
+
+  <section class="sect">
+    <div class="findbar">
+      <input class="input" type="search" id="q" placeholder="Search wallets, nodes, exchanges, anything" autocomplete="off" aria-label="Search the directory">
+      <div class="filters" id="cats" role="group" aria-label="Filter by category"></div>
+      <div class="filters">
+        <button class="fchip" data-f="up" aria-pressed="false">Link answers</button>
+        <button class="fchip" data-f="down" aria-pressed="false">Link dead</button>
+        <button class="fchip" data-f="kyc" aria-pressed="false">No KYC stated</button>
+        <button class="fchip" data-f="onion" aria-pressed="false">Has an onion</button>
+      </div>
+    </div>
+
+    <p class="dim" style="font-size:12px;margin-bottom:12px" data-count>Loading the directory…</p>
+    <div class="res" data-list></div>
+    <div style="margin-top:16px;text-align:center">
+      <button class="btn btn--ghost" data-more hidden>Show more</button>
+    </div>
+  </section>
+
+  <section class="sect prose" style="max-width:66ch">
+    <h2>Where this comes from</h2>
+    <p>The entries are the <strong>monerica.com</strong> directory. Each one was then
+    requested directly and given a verdict: answered, or did not. A link that fails
+    today can work tomorrow, so treat the dead column as a snapshot with a date on it,
+    not a blacklist.</p>
+    <p>Nothing is ranked or recommended. A directory that sorts by who paid is not a
+    directory. If a listing is wrong or a site has moved, the fix is a correction at
+    the source, not an edit here.</p>
+    <p><strong>This has nothing to do with the launchpad.</strong> The pad quotes a
+    wrapped token on Solana and takes its fee from trades on those coins. This page
+    is about Monero itself: the wallets, the nodes, the communities, the places that
+    still answer.</p>
+  </section>
+
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { $, $$, el, mountChrome } from "./js/app.js";
+import * as R from "./js/resources.js";
+
+mountChrome("resources.html");
+
+const list = $("[data-list]");
+const cats = $("#cats");
+const q = $("#q");
+const more = $("[data-more]");
+const state = { cat: "", flags: new Set(), limit: 60 };
+
+let db = null;
+let shown = [];
+
+function badge(cls, text, href) {
+  const props = { class: "tag " + cls };
+  if (href && !/^https?:\/\//i.test(href)) href = null;
+  if (href) { props.href = href; props.rel = "noopener noreferrer"; props.target = "_blank"; }
+  return href ? el("a", props, text) : el("span", props, text);
+}
+
+function row(i) {
+  const tags = el("div", { class: "row__links" });
+  if (i.w) tags.append(badge("", i.w.replace(/^https?:\/\//, "").replace(/\/$/, ""), i.w));
+    if (i.o) tags.append(badge("tag--onion", "Onion address listed", i.src));
+  if (i.k) tags.append(badge("tag--kyc", "KYC: " + i.k));
+  if (i.up === true) tags.append(badge("tag--ok", "answered at last check"));
+  if (i.up === false) tags.append(badge("tag--bad", "failed at last check"));
+  tags.append(badge("", R.probeAge(i.at)));
+  if (i.src) tags.append(badge("", "Monerica source", i.src));
+
+  return el("article", { class: "row" },
+    el("div", { class: "row__top" },
+      el("span", { class: "row__name" }, i.n),
+      el("span", { class: "row__cat" }, i.sc || i.c)
+    ),
+    i.d ? el("p", { class: "row__desc" }, i.d) : null,
+    tags
+  );
+}
+
+function render() {
+  if (!db) return;
+  let items = R.filter(db.items, { q: "", cat: state.cat, kyc: "", only: "" });
+  if (state.flags.has("up")) items = items.filter((i) => i.up === true);
+  if (state.flags.has("down")) items = items.filter((i) => i.up === false);
+  if (state.flags.has("kyc")) items = items.filter((i) => !i.k);
+  if (state.flags.has("onion")) items = items.filter((i) => i.o);
+  if (q.value.trim()) items = R.rank(items, q.value);
+
+  shown = items.slice(0, state.limit);
+  list.innerHTML = "";
+  for (const i of shown) list.append(row(i));
+
+  $("[data-count]").textContent =
+    items.length + " of " + db.items.length + " entries" +
+    (items.length === db.items.length ? "" : " · " + db.count + " entries in the source directory");
+
+  more.hidden = items.length <= state.limit;
+  more.textContent = "Show " + Math.min(60, items.length - state.limit) + " more";
+}
+
+function paintCats() {
+  cats.innerHTML = "";
+  const total = db.items.length;
+  cats.append(el("button", { class: "fchip", "aria-pressed": state.cat === "", onClick: () => pick("") },
+    "Everything", el("b", {}, total)));
+  for (const [name, n] of R.counts(db.items)) {
+    cats.append(el("button", { class: "fchip", "aria-pressed": state.cat === name, onClick: () => pick(name) },
+      name, el("b", {}, n)));
+  }
+}
+
+function pick(cat) {
+  state.cat = cat;
+  state.limit = 60;
+  paintCats();
+  render();
+  list.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$$("[data-f]").forEach((b) =>
+  b.addEventListener("click", () => {
+    const f = b.dataset.f;
+    if (state.flags.has(f)) state.flags.delete(f); else state.flags.add(f);
+    b.setAttribute("aria-pressed", String(state.flags.has(f)));
+    state.limit = 60;
+    render();
+  })
+);
+
+let t;
+q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.limit = 60; render(); }, 120); });
+more.addEventListener("click", () => { state.limit += 60; render(); });
+
+const initialQuery = new URLSearchParams(location.search).get("q");
+if (initialQuery) q.value = initialQuery.slice(0, 120);
+
+R.load()
+  .then((d) => {
+    db = d;
+    $("[data-fresh]").replaceChildren(
+      el("span", { class: "badge badge--sim" }, "snapshot exported " + d.generated),
+      el("span", { class: "dim", style: "font-size:11px" }, d.source)
+    );
+    paintCats();
+    render();
+  })
+  .catch(() => {
+    $("[data-count]").textContent = "";
+    list.append(el("div", { class: "row" },
+      el("p", { class: "row__desc" }, "The directory did not load. Nothing is shown in its place — reload to try again.")));
+  });
+</script>
+
+</body>
+</html>

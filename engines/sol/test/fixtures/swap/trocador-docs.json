@@ -1,0 +1,11 @@
+{
+ "note": "Shaped from Trocador's API docs (new_rate, new_trade, trade) and the engines/xmr V-SWAP24 vectors. NOT recorded live: no TROCADOR_API_KEY was available on 2026-11-08.",
+ "new_rate": { "trade_id": "R77", "provider": "DeskD", "fixed": "False", "amount_from": 1, "amount_to": 0.2601, "quotes": { "quotes": [
+  { "provider": "DeskD", "kycrating": "D", "amount_to": 0.2601, "eta": 10, "fixed": "False" },
+  { "provider": "DeskB", "kycrating": "B", "amount_to": 0.2555, "eta": 18, "fixed": "False" },
+  { "provider": "DeskA", "kycrating": "A", "amount_to": 0.2540, "eta": 25, "fixed": "True" },
+  { "provider": "DeskC", "kycrating": "C", "amount_to": 0.2520, "eta": 15, "fixed": "False" }
+ ] } },
+ "new_trade": { "trade_id": "T77", "provider": "DeskB", "address_provider": "7Np41oeYqPefeNQEHSv1UDhYrehxin3NStELsSKCT4K2", "address_provider_memo": "0", "address_user": "$DEST", "refund_address": "$REFUND", "amount_from": 1, "amount_to": 0.2555, "fixed": false, "quotes": { "expiresAt": "2026-11-08T23:00:00Z" } },
+ "trade": [{ "trade_id": "T77", "status": "paid partially", "amount_to": 0.2555, "details": { "hashout": "" } }]
+}

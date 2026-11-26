@@ -1,0 +1,17 @@
+node_modules
+dist
+target
+programs
+.env
+.env.*
+!.env.example
+*.keypair.json
+tools/card-*.html
+docs
+# Public API v1 serves its spec and docs page from this file (server/api-v1/docs.mjs).
+!docs/api/openapi.json
+tasks
+test.data
+# Local social / chat database: production keeps its own on a volume.
+.data/xp.sqlite*
+.data/social.sqlite*

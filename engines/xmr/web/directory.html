@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Spend XMR: Monero directory — jamtis</title>
+<meta name="description" content="A Monero resource directory mirrored from Monerica, with community corrections and independent liveness checks on top." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/directory.html" aria-current="page">Spend XMR</a>
+      <a href="/wallet.html">Wallet</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <section class="panel xp-dirhead">
+    <p class="xp-kicker">Where to spend Monero</p>
+    <h2>Spend XMR</h2>
+    <p class="xp-dirlede">Shops and services that take Monero, each checked by our own robot.</p>
+    <p class="muted" id="attribution"></p>
+    <dl class="xp-facts xp-facts-row" id="counts"><div><dt>Loading…</dt><dd></dd></div></dl>
+
+    <div class="xp-dirsearch">
+      <div>
+        <label for="q">Search</label>
+        <input id="q" type="search" autocomplete="off" placeholder="name, description, site, category" />
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <select id="category"><option value="">All categories</option></select>
+      </div>
+    </div>
+
+    <div class="xp-seg" role="group" aria-label="Filter by our last check">
+      <button type="button" id="all" aria-pressed="true">All</button>
+      <button type="button" id="live" aria-pressed="false">Responding now</button>
+      <button type="button" id="stale" aria-pressed="false">Needs checking</button>
+    </div>
+    <p class="muted">
+      "Responding now" and "Needs checking" come from this site fetching each listed URL on a
+      schedule. That is an observation with a timestamp, not a claim copied from the listing.
+    </p>
+  </section>
+
+  <p class="xp-dircount" id="shown" aria-live="polite"></p>
+  <div id="list" class="xp-dir" aria-busy="true">
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+  </div>
+  <div class="xp-more" id="morebox" hidden>
+    <button type="button" id="more">Show more</button>
+  </div>
+  <p class="status" id="status" hidden></p>
+
+  <dialog id="fixer">
+    <form method="dialog" id="fixform">
+      <h2 style="margin-top:0" id="fixtitle">Suggest a correction</h2>
+      <p class="muted" id="fixentry"></p>
+
+      <label for="field">Which field is wrong?</label>
+      <select id="field"></select>
+
+      <label for="current">Currently says</label>
+      <input id="current" readonly />
+
+      <label for="newValue">Should say</label>
+      <input id="newValue" autocomplete="off" />
+
+      <label for="evidenceUrl">Evidence link (optional, but it is what gets this accepted)</label>
+      <input id="evidenceUrl" autocomplete="off" placeholder="https://… or a .onion address" />
+
+      <label for="note">Anything a reviewer should know (seen by the reviewer only)</label>
+      <input id="note" autocomplete="off" />
+
+      <label for="submitter">Your name or handle (optional, seen by the reviewer only, never published)</label>
+      <input id="submitter" autocomplete="off" />
+      <p class="muted small">Corrections stay private until a reviewer accepts them. Once accepted, the change and its evidence link are shown; who sent it is not.</p>
+
+      <p class="status" id="fixstatus" hidden></p>
+      <div class="buttons">
+        <button value="cancel" type="submit">Cancel</button>
+        <button class="primary" type="button" id="send">Submit for review</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="small">
+    <p id="footer-attr"></p>
+    <p>
+      Corrections are queued for review and are never applied on the spot. An accepted
+      correction is shown as a layer on top of the mirrored entry, with the original value
+      and the evidence link kept visible, so nothing is quietly rewritten.
+    </p>
+  </footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/directory.js"></script>
+</body>
+</html>

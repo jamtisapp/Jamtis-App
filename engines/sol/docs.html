@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="js/lang-boot.js"></script>
+<title data-i18n="docs.title">Docs — jamtis · Solana</title>
+<meta name="description" content="How the Solana side of jamtis works: trading, launching, the proposed fee model, architecture, privacy boundaries and published evidence." data-i18n-attr="content:docs.desc">
+<meta name="theme-color" content="#000000"><link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Docs — jamtis · Solana" data-i18n-attr="content:docs.title">
+<meta property="og:description" content="How the Solana side of jamtis works: trading, launching, the proposed fee model, architecture, privacy boundaries and published evidence." data-i18n-attr="content:docs.desc">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Docs — jamtis · Solana" data-i18n-attr="content:docs.title">
+<meta name="twitter:description" content="How the Solana side of jamtis works: trading, launching, the proposed fee model, architecture, privacy boundaries and published evidence." data-i18n-attr="content:docs.desc">
+</head>
+<body>
+<header data-topbar></header>
+<main class="lp-page lp-docs">
+  <nav class="lp-docs-nav" aria-label="Documentation" data-i18n-attr="aria-label:docnav.label">
+    <p class="lp-docs-nav-title" data-i18n="nav.docs">Docs</p>
+    <a href="docs.html" aria-current="page" data-i18n="docnav.overview">Overview</a>
+    <a href="litepaper.html" data-i18n="foot.litepaper">Litepaper</a>
+    <a href="status.html" data-i18n="nav.status">What works today</a>
+    <a href="docs.html#start" data-i18n="docnav.how">How it works</a>
+    <a href="docs.html#tokenomics" data-i18n="docnav.tokenomics">Tokenomics</a>
+    <a href="docs.html#architecture" data-i18n="docnav.architecture">Architecture</a>
+    <a href="docs.html#walkthrough" data-i18n="docs2.nav.walk">A real buy, decoded</a>
+    <a href="docs.html#splitter" data-i18n="docs2.nav.split">Fee splitter accounts</a>
+    <a href="docs.html#privacy" data-i18n="docnav.privacy">Privacy &amp; security</a>
+    <a href="docs.html#proof" data-i18n="docnav.proof">Proof</a>
+    <a href="roadmap.html" data-i18n="nav.roadmap">Roadmap</a>
+    <a href="risk.html" data-i18n="foot.risks">Risks</a>
+  </nav>
+
+  <article class="lp-doc">
+    <header class="lp-doc-head">
+      <h1 data-i18n="docs.h1">jamtis · Solana docs</h1>
+      <p class="lp-doc-lede" data-i18n="docs.lede">What works today, what is still being tested, and how money moves. Every claim here links to evidence or carries its status.</p>
+      <div class="lp-isabella">
+        <p data-i18n-html="docs.isabella"><strong>In short</strong> Short on time? Read the <a href="litepaper.html">five-minute litepaper</a>. Want to know what is real right now? Check the <a href="roadmap.html">roadmap</a>.</p>
+      </div>
+      <p class="lp-note"><a href="status.html" data-i18n="docs.statusLink">What works today: what is live and verified on chain, what is in progress, and who can change what.</a></p>
+      <div class="lp-status-key" aria-label="Status labels" data-i18n-attr="aria-label:docs.statusLabel">
+        <span class="lp-pill lp-pill-built" data-i18n="pill.built">Built</span>
+        <span class="lp-pill lp-pill-testing" data-i18n="pill.testing">Testing</span>
+        <span class="lp-pill lp-pill-planned" data-i18n="pill.planned">Planned</span>
+        <span class="lp-pill lp-pill-research" data-i18n="pill.research">Research</span>
+      </div>
+    </header>
+
+    <section id="start" aria-labelledby="start-title">
+      <h2 id="start-title" data-i18n="docnav.how">How it works</h2>
+      <h3><span data-i18n="docs.h.buy">Buy a coin</span> <span class="lp-pill lp-pill-built" data-i18n="pill.built">Built</span></h3>
+      <p data-i18n-html="docs.p.buy">Open a coin and choose <strong>Buy</strong>. Enter the SOL you want to spend. The route is SOL → wXMR → coin. Each step is simulated, shown to you, and signed in your wallet. If you stop after the first step, the wXMR stays in your wallet.</p>
+      <p class="lp-note" data-i18n-html="docs.note.buy">Current build: two wallet approvals. A single-approval buy is <a href="roadmap.html">planned</a>. No funded end-to-end trade has been run by the development team yet.</p>
+      <h3><span data-i18n="docs.h.create">Create a coin</span> <span class="lp-pill lp-pill-testing" data-i18n="pill.testing">Testing</span></h3>
+      <p data-i18n="docs.p.create">Add an image, a name and a ticker. The app publishes the metadata, builds a Pump token-creation transaction paired with wXMR, simulates the SOL cost, and asks your wallet to sign. A launch is shown as complete only after it is confirmed on chain.</p>
+      <p class="lp-note" data-i18n="docs.note.create">Launching needs metadata storage configured by the operator. Without it, you can still save a local draft. No funds move when you save.</p>
+      <h3 data-i18n="docs.h.wxmr">wXMR versus XMR</h3>
+      <p data-i18n-html="docs.p.wxmr"><strong>wXMR</strong> is a token on Solana. <strong>XMR</strong> is Monero on its own chain. They are different assets. Moving between them uses a third-party bridge.</p>
+    </section>
+
+    <section id="tokenomics" aria-labelledby="tokenomics-title">
+      <h2 id="tokenomics-title"><span data-i18n="docnav.tokenomics">Tokenomics</span> <span class="lp-pill lp-pill-built" data-i18n="pill.built">Built</span></h2>
+      <p data-i18n-html="docs2.p.tokenomics">Every coin launched through the pad pays a <strong>2.00% creator fee</strong> on each trade, in wXMR. The fee splitter program divides it on chain. The split below is read live on the <a href="status.html">What works today</a> page.</p>
+      <div class="lp-table-wrap"><table class="lp-table">
+        <caption data-i18n="docs2.cap.fee">Creator fee per trade, coins launched on the pad</caption>
+        <thead><tr><th scope="col" data-i18n="docs.th.destination">Destination</th><th scope="col" data-i18n="docs.th.share">Share of trade</th><th scope="col" data-i18n="docs.th.paid">Paid in</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="docs2.td.choice">The launcher's choice: their wallet, another wallet, the coin's holders or a Monero fund</td><td>0.80%</td><td>wXMR</td></tr>
+          <tr><td data-i18n="docs2.td.liquidity">Liquidity wallet</td><td>0.50%</td><td>wXMR</td></tr>
+          <tr><td data-i18n="docs2.td.buyback">Buyback wallet. Buyback + burn: coming, not running yet</td><td>0.50%</td><td>wXMR</td></tr>
+          <tr><td data-i18n="docs2.td.pad">The pad</td><td>0.20%</td><td>wXMR</td></tr>
+          <tr><th scope="row" data-i18n="docs.th.total">Total creator fee</th><td><strong>2.00%</strong></td><td></td></tr>
+        </tbody>
+      </table></div>
+      <p data-i18n="docs2.p.pump">pump.fun charges its own protocol fee on top. None of it reaches this project.</p>
+      <ul>
+        <li data-i18n-html="docs2.li.padtoken"><strong>$MONEROCHAN itself</strong> does not use this split. Its creator fee goes to the wallet that launched it: no pump.fun fee sharing is set up for it, so none of it reaches the treasury. None of it is burned.</li>
+        <li data-i18n-html="docs2.li.floor"><strong>Enforced by the program today:</strong> the launcher's 0.80% can never be cut, and any change to the split or the wallets waits 48 hours on chain. Both rules hold only while the program is not upgraded, and an upgrade by the 2-of-3 multisig has no waiting period today.</li>
+        <li data-i18n-html="docs2.li.holders"><strong>Holder rewards</strong> (a launcher choosing "this coin's holders") are collected, but the payout run is not live yet.</li>
+        <li data-i18n-html="docs2.li.burns"><strong>Buyback burns</strong> have not happened yet. Buyback + burn is coming. The $MONEROCHAN burns so far (pump.fun's graduation burn and holder burns) are listed with their receipts on <a href="burns.html">Burn receipts</a>.</li>
+      </ul>
+    </section>
+
+    <section id="architecture" aria-labelledby="arch-title">
+      <h2 id="arch-title" data-i18n="docnav.architecture">Architecture</h2>
+<pre class="lp-diagram" tabindex="0" aria-label="System diagram" data-i18n-attr="aria-label:docs.aria.system" data-i18n-html="docs2.pre.arch">Your wallet (SOL or wXMR)
+   │  you sign every transaction
+   ▼
+Jupiter route ── SOL → wXMR                       [built]
+   │
+   ▼
+pump.fun bonding curve / PumpSwap pool            [external, live]
+   │  2.00% creator fee, in wXMR
+   ▼
+Fee splitter program 3zRg…                        [live]
+   ├─ 0.80% → the launcher's choice
+   ├─ 0.50% → liquidity wallet
+   ├─ 0.50% → buyback wallet → buy + burn (coming)
+   └─ 0.20% → the pad</pre>
+      <ul>
+        <li data-i18n-html="docs.li.pump"><strong>Pump</strong> runs token creation, the bonding curve and graduation. We do not deploy or control it.</li>
+        <li data-i18n-html="docs.li.jupiter"><strong>Jupiter</strong> supplies swap routes. Every route is checked before you sign: only expected programs, no token approvals, no unexpected transfers.</li>
+        <li data-i18n-html="docs2.li.splitter"><strong>Fee splitter.</strong> For every coin launched on the pad, pump.fun's "creator" is an address owned by the splitter, so the creator fee can only leave through the split. Its accounts are walked through below.</li>
+        <li data-i18n-html="docs.li.site"><strong>This website</strong> builds transactions in your browser. A small server proxies Solana RPC, swap quotes and metadata upload. It never holds your keys.</li>
+      </ul>
+    </section>
+
+    <section id="walkthrough" aria-labelledby="walk-title">
+      <h2 id="walk-title" data-i18n="docs2.h.walk">Walkthrough: one real $MONEROCHAN buy</h2>
+      <p data-i18n-html="docs2.p.walk">A buy on PumpSwap, decoded from the chain, so you can see where every unit of wXMR went. Transaction <a href="https://solscan.io/tx/3r1jmDBu1SqqD333FQzdzk4hhJvnRyGofjuikKGeVRqNamqkNRXH7uBLbFQdthaiYukTc4EnnYBFVGdCucDotZeF" target="_blank" rel="noopener noreferrer">3r1jm…otZeF</a>, slot 456,426,113, 13 Oct 2026 11:29:37 UTC.</p>
+      <h3 data-i18n="docs2.h.ix">The five instructions</h3>
+      <div class="lp-table-wrap"><table class="lp-table">
+        <thead><tr><th scope="col">#</th><th scope="col" data-i18n="docs2.th.program">Program</th><th scope="col" data-i18n="docs2.th.does">What it does</th></tr></thead>
+        <tbody>
+          <tr><td>0–1</td><td data-i18n="docs2.prog.cb">ComputeBudget</td><td data-i18n="docs2.ix.cb">Sets the compute limit and priority fee. Network fee paid: 0.00013 SOL.</td></tr>
+          <tr><td>2</td><td data-i18n="docs2.prog.ata">Associated Token</td><td data-i18n="docs2.ix.ata">Makes sure the buyer has a $MONEROCHAN token account (Token-2022). It already existed, so nothing was created.</td></tr>
+          <tr><td>3</td><td data-i18n-html="docs2.prog.buy">PumpSwap <code>buy</code></td><td data-i18n-html="docs2.ix.buy">Asks for exactly 4,324,864.253136 $MONEROCHAN and allows at most 0.327674895073 wXMR (the slippage cap). Arguments decoded against pump.fun's published IDL.</td></tr>
+          <tr><td>4</td><td data-i18n="docs2.prog.system">System</td><td data-i18n="docs2.ix.tip">Sends 0.000301382 SOL to another address. This is not part of PumpSwap; the app that built the transaction added it.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 data-i18n="docs2.h.money">Where the wXMR went</h3>
+      <div class="lp-table-wrap"><table class="lp-table">
+        <thead><tr><th scope="col" data-i18n="docs2.th.to">To</th><th scope="col" data-i18n="docs2.th.amount">wXMR</th><th scope="col" data-i18n="docs2.th.share">Share</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n-html="docs2.to.pool">The pool, for the tokens (vault <a href="https://solscan.io/account/6WK8znJh1Nzv7aRvXXxW8b9KcY2miong5gprxekJ4tyN" target="_blank" rel="noopener noreferrer">6WK8…4tyN</a>)</td><td>0.310510935145</td><td>98.0%</td></tr>
+          <tr><td data-i18n-html="docs2.to.creator">Creator fee, to pump.fun's creator vault for this coin (<a href="https://solscan.io/account/2grdbBB2CfdbrR96WUHf7USe4SWAF3jwsy5oj8xAGc6T" target="_blank" rel="noopener noreferrer">2grd…c6T</a>)</td><td>0.006197823057</td><td data-i18n="docs2.share.creator">≈2.0% of the swap</td></tr>
+          <tr><td data-i18n-html="docs2.to.protocol">pump.fun protocol fee (<a href="https://solscan.io/account/62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV" target="_blank" rel="noopener noreferrer">62qc…fNgV</a>)</td><td>0.000077472789</td><td>0.025%</td></tr>
+          <tr><td data-i18n-html="docs2.to.protocol2">Second pump.fun fee recipient (<a href="https://solscan.io/account/5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD" target="_blank" rel="noopener noreferrer">5YxQ…vxeD</a>)</td><td>0.000077472788</td><td>0.025%</td></tr>
+          <tr><th scope="row" data-i18n="docs2.to.total">Total the buyer paid</th><td><strong>0.316863703779</strong></td><td>100%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="lp-note" data-i18n="docs2.note.sum">The four amounts add up to exactly what left the buyer's wXMR account (0.762335342928 before, 0.445471639149 after). The buyer received exactly 4,324,864.253136 $MONEROCHAN, the amount asked for.</p>
+      <p data-i18n-html="docs2.p.accounts">The <code>buy</code> instruction names 26 accounts. The ones that matter: the pool <a href="https://solscan.io/account/CbwvedazheCNb1foNak2HA1vW1wPDqFUFQurgHvV7Tgp" target="_blank" rel="noopener noreferrer">CbwvΓÇª7Tgp</a>, its token vaults, PumpSwap's global config, the fee config read by pump.fun's fee program (<code>pfeeUxΓÇª</code>), and the coin creator vault. That vault belongs to the wallet that launched $MONEROCHAN (<a href="https://solscan.io/account/2cJ4ZMr8xVqB2Z2w6PAozKTceP27MunAEuPaBmJDnzzK" target="_blank" rel="noopener noreferrer">2cJ4ΓÇªnzzK</a>). No fee sharing is set up, so this fee does not reach the treasury. <a href="status.html">What works today</a> shows it live.</p>
+    </section>
+
+    <section id="splitter" aria-labelledby="split-title">
+      <h2 id="split-title" data-i18n="docs2.h.split">The fee splitter's accounts</h2>
+      <p data-i18n-html="docs2.p.split">Program <a href="https://solscan.io/account/3zRgReVhKv6VwUjZi45ubHQ68YtnUREWpohvKDumNWR4" target="_blank" rel="noopener noreferrer">3zRg…NWR4</a>. Three kinds of account matter. Live values are on <a href="status.html">What works today</a>.</p>
+      <h3 data-i18n="docs2.h.programdata">1. Program and ProgramData</h3>
+      <p data-i18n-html="docs2.p.programdata">The program is upgradeable. Its ProgramData account <a href="https://solscan.io/account/AEuiLsVGiZ8kF4LqBFhSjp9ki2R6twfuLi9uUKxy1d2R" target="_blank" rel="noopener noreferrer">AEui…1d2R</a> names the upgrade authority: the Squads multisig vault <a href="https://solscan.io/account/Euo2zD9hAbKcPZPDzLkeLYpo9oWbj5A9tTxDmZS8gK17" target="_blank" rel="noopener noreferrer">Euo2…gK17</a>, 2 of 3 signers, no time lock.</p>
+      <h3 data-i18n="docs2.h.config">2. Config, one per program</h3>
+      <p data-i18n-html="docs2.p.config">Address <a href="https://solscan.io/account/Erv3eJcn8B8vQYd5kAjGBr6yCE6G6CyxjMgXjACwCZAw" target="_blank" rel="noopener noreferrer">Erv3…CZAw</a>, derived from the seed <code>"config"</code>. 264 bytes, no discriminator:</p>
+      <div class="lp-table-wrap"><table class="lp-table">
+        <thead><tr><th scope="col" data-i18n="docs2.th.bytes">Bytes</th><th scope="col" data-i18n="docs2.th.field">Field</th><th scope="col" data-i18n="docs2.th.now">Value now</th></tr></thead>
+        <tbody>
+          <tr><td>0–31</td><td data-i18n="docs2.f.admin">Admin</td><td><a data-addr href="https://solscan.io/account/Euo2zD9hAbKcPZPDzLkeLYpo9oWbj5A9tTxDmZS8gK17" target="_blank" rel="noopener noreferrer"></a></td></tr>
+          <tr><td>32–39</td><td data-i18n="docs2.f.split">Split: 4 × u16, basis points of the trade</td><td>80 · 50 · 50 · 20</td></tr>
+          <tr><td>40–71</td><td data-i18n="docs2.f.liq">Liquidity wallet</td><td><a data-addr href="https://solscan.io/account/6chdhSsztT3QLrXmCMW1inEWSdg1sjXy9K8dtU4Gfsd7" target="_blank" rel="noopener noreferrer"></a></td></tr>
+          <tr><td>72–103</td><td data-i18n="docs2.f.buyback">Buyback wallet</td><td><a data-addr href="https://solscan.io/account/7rwPQJPGHaHKv6AUtHBRm2XTK4V2NfeJEPChJdoB2c41" target="_blank" rel="noopener noreferrer"></a></td></tr>
+          <tr><td>104–135</td><td data-i18n="docs2.f.platform">Pad wallet</td><td><a data-addr href="https://solscan.io/account/Euo2zD9hAbKcPZPDzLkeLYpo9oWbj5A9tTxDmZS8gK17" target="_blank" rel="noopener noreferrer"></a></td></tr>
+          <tr><td>144–256</td><td data-i18n="docs2.f.pending">Pending change: new split, new wallets, the time it applies (at least 48 hours later), and a flag</td><td data-i18n="docs2.v.pending">None pending</td></tr>
+        </tbody>
+      </table></div>
+      <h3 data-i18n="docs2.h.coin">3. Coin record, one per coin</h3>
+      <p data-i18n-html="docs2.p.coin">Derived from the seeds <code>"coin-authority"</code> and the coin's mint. 72 bytes: the mint (0–31), the payee for the launcher's 0.80% (32–63), the payee kind (64: 0 wallet, 1 holders, 2 Monero fund) and a bump (65). The key point: this same address is set as the coin's <strong>creator</strong> on pump.fun, so pump.fun pays the creator fee to an account only the splitter can move.</p>
+      <p data-i18n-html="docs2.p.coinExample">Example: coin <a href="https://solscan.io/token/H51jsdXid6i7Pb9qmsohTGo927Vz9YqK219FgX3XbpeR" target="_blank" rel="noopener noreferrer">H51j…XbpeR</a> has the record <a href="https://solscan.io/account/BPt9ehxGFsvoxgT1h1rav8L6WKXSsQCdfwexbUckHyKv" target="_blank" rel="noopener noreferrer">BPt9…HyKv</a>, payee kind 0 (a wallet). Its pump.fun bonding curve names BPt9…HyKv as creator (bytes 49–80 of the curve account). The same holds for all three coins launched through the splitter so far.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" data-i18n="docnav.privacy">Privacy &amp; security</h2>
+      <h3 data-i18n="docs.h.public">What is public</h3>
+      <p data-i18n="docs.p.public">Everything on Solana: your wallet's balances, trades and reward payouts. wXMR does not carry Monero's privacy. Bridge records can link deposits and withdrawals by amount and timing.</p>
+      <h3 data-i18n="docs.h.private">What stays private</h3>
+      <p data-i18n="docs.p.private">Native XMR on the Monero chain keeps Monero's own privacy. Bridging part of your XMR does not expose the rest of your Monero wallet.</p>
+      <h3 data-i18n="docs.h.trust">Who you are trusting</h3>
+      <ul>
+        <li data-i18n-html="docs.li.bridge"><strong>The wXMR bridge</strong> holds the real XMR. It publishes a view key, transaction keys and reserve-proof records. We have not audited it.</li>
+        <li data-i18n-html="docs.li.pumpTrust"><strong>Pump</strong> controls its own programs and fees.</li>
+        <li data-i18n-html="docs2.li.operator"><strong>Our 2-of-3 Squads multisig</strong> is the fee splitter's admin and upgrade authority. It can change the split or the payout wallets after a 48-hour wait, and it can upgrade the program with no wait. Who holds the keys of the liquidity and buyback wallets cannot be proven on chain.</li>
+      </ul>
+      <h3 data-i18n="docs.h.secstatus">Security status</h3>
+      <p data-i18n="docs2.p.secstatus">No independent security audit has been done. The code has an automated test suite: 193 tests passed on 13 Oct 2026. Three coins have launched on mainnet through the fee splitter; a holder payout round has not run yet.</p>
+    </section>
+
+    <section id="proof" aria-labelledby="proof-title">
+      <h2 id="proof-title" data-i18n="docnav.proof">Proof</h2>
+      <p data-i18n="docs.p.proof">Addresses you can check yourself.</p>
+      <dl class="lp-addresses">
+        <div><dt data-i18n="docs.dt.wxmrMint">wXMR mint</dt><dd><a data-addr href="https://solscan.io/token/WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        <div><dt data-i18n="docs.dt.pumpProgram">Pump program</dt><dd><a data-addr href="https://solscan.io/account/6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        <div><dt data-i18n="docs.dt.pumpQuote">Pump quote-asset list</dt><dd><a data-addr href="https://solscan.io/account/6z6GDdfb2AjR9ZhJmAUQ5cipJCVxQvLJhB2H8mCwTFBP" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        <div><dt data-i18n="docs.dt.bridgeProgram">wXMR bridge program</dt><dd><a data-addr href="https://solscan.io/account/EzBkC8P5wxab9kwrtV5hRdynHAfB5w3UPcPXNgMseVA8" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        <div><dt data-i18n="docs.td.treasury">Treasury</dt><dd><a data-addr href="https://solscan.io/account/Euo2zD9hAbKcPZPDzLkeLYpo9oWbj5A9tTxDmZS8gK17" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        <div><dt data-i18n="docs2.dt.splitter">Fee splitter program</dt><dd><a data-addr href="https://solscan.io/account/3zRgReVhKv6VwUjZi45ubHQ68YtnUREWpohvKDumNWR4" target="_blank" rel="noopener noreferrer"></a></dd></div>
+      </dl>
+      <h3 data-i18n="docs.h.measured">Measured results</h3>
+      <div class="lp-table-wrap"><table class="lp-table">
+        <thead><tr><th scope="col" data-i18n="docs.th.check">Check</th><th scope="col" data-i18n="docs.th.result">Result</th><th scope="col" data-i18n="docs.th.kind">Kind</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="docs.check.quote">wXMR accepted by Pump as a quote asset</td><td data-i18n="docs.result.quote">Yes, slot 454,273,054</td><td data-i18n="docs.kind.read">Mainnet read</td></tr>
+          <tr><td data-i18n="docs.check.create">Create a wXMR coin with a 3% fee</td><td data-i18n="docs.result.create">Succeeded, 0.0069 SOL</td><td data-i18n="docs.kind.sim">Unsigned simulation</td></tr>
+          <tr><td data-i18n="docs.check.lock">Create + lock fee recipient in one transaction</td><td data-i18n="docs.result.lock">Succeeded, 0.0173 SOL</td><td data-i18n="docs.kind.sim">Unsigned simulation</td></tr>
+          <tr><td data-i18n="docs.check.route">SOL → wXMR route through safety checks</td><td data-i18n="docs.result.route">Passed</td><td data-i18n="docs.kind.sim">Unsigned simulation</td></tr>
+          <tr><td data-i18n="docs.check.size">Rewards-only program size</td><td data-i18n="docs.result.size">121,760 bytes, ~0.62 SOL storage</td><td data-i18n="docs.kind.sizing">Sizing build</td></tr>
+          <tr><td data-i18n="docs.check.tests">Transaction safety tests</td><td data-i18n="docs.result.tests">12 of 12 passing</td><td data-i18n="docs.kind.auto">Automated tests</td></tr>
+          <tr><td data-i18n="docs.check.funded">Funded launch and payout round</td><td data-i18n="docs2.result.funded">3 coins launched through the splitter; no holder payout round yet</td><td data-i18n="docs.kind.open">Outstanding</td></tr>
+        </tbody>
+      </table></div>
+      <p class="lp-note" data-i18n="docs.note.sim">Simulations prove a transaction would succeed at that moment. They are not the same as a completed launch.</p>
+    </section>
+  </article>
+</main>
+<footer data-foot></footer>
+<script type="module">import {mountChrome} from './js/app.js';mountChrome('docs.html');
+// Addresses are never translated: the link text is the last path segment of its own solscan URL.
+for (const a of document.querySelectorAll('[data-addr]')) a.textContent = a.pathname.split('/').pop();</script>
+</body>
+</html>

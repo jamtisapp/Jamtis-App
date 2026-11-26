@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Collection — Liquid NFTs — jamtis</title>
+<meta name="description" content="A Liquid NFT collection: an NFT with locked liquidity backing, paid for in Monero." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/nft.css" />
+<link rel="stylesheet" href="/fee-panel.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live collections and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/"><b>xmr</b>pad</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/nfts.html">Liquid NFTs</a>
+      <a href="/wallet.html">Wallet</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <p class="nft-crumbs"><a href="/nfts.html">Liquid NFTs</a></p>
+
+  <div id="app" aria-live="polite" aria-busy="true">
+    <div class="skeleton nft-skel-hero"></div>
+    <div class="skeleton"></div>
+  </div>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/collection.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "docnav.label": {"en":"Documentation","zh":"文档","es":"Documentación","pt":"Documentação","ru":"Документация","ko":"문서","ja":"ドキュメント","tr":"Belgeler","vi":"Tài liệu","id":"Dokumentasi","fr":"Documentation","de":"Dokumentation","hi":"दस्तावेज़"},
+  "docnav.overview": {"en":"Overview","zh":"概览","es":"Resumen","pt":"Visão geral","ru":"Обзор","ko":"개요","ja":"概要","tr":"Genel bakış","vi":"Tổng quan","id":"Ikhtisar","fr":"Aperçu","de":"Überblick","hi":"अवलोकन"},
+  "docnav.how": {"en":"How it works","zh":"工作原理","es":"Cómo funciona","pt":"Como funciona","ru":"Как это работает","ko":"작동 방식","ja":"しくみは","tr":"Nasıl çalışır","vi":"Cách hoạt động","id":"Cara kerjanya","fr":"Comment ça marche","de":"So funktioniert es","hi":"यह कैसे काम करता है"},
+  "docnav.tokenomics": {"en":"Tokenomics","zh":"代币经济","es":"Tokenómica","pt":"Tokenomics","ru":"Токеномика","ko":"토큰 이코노미","ja":"トークノミクス","tr":"Tokenomiks","vi":"Tokenomics","id":"Tokenomik","fr":"Tokenomics","de":"Tokenomics","hi":"टोकनॉमिक्स"},
+  "docnav.architecture": {"en":"Architecture","zh":"架构","es":"Arquitectura","pt":"Arquitetura","ru":"Архитектура","ko":"아키텍처","ja":"アーキテクチャ","tr":"Mimari","vi":"Kiến trúc","id":"Arsitektur","fr":"Architecture","de":"Architektur","hi":"आर्किटेक्चर"},
+  "docnav.privacy": {"en":"Privacy & security","zh":"隐私与安全","es":"Privacidad y seguridad","pt":"Privacidade e segurança","ru":"Приватность и безопасность","ko":"개인정보 보호와 보안","ja":"プライバシーとセキュリティ","tr":"Gizlilik ve güvenlik","vi":"Quyền riêng tư và bảo mật","id":"Privasi dan keamanan","fr":"Confidentialité et sécurité","de":"Datenschutz und Sicherheit","hi":"निजता और सुरक्षा"},
+  "docnav.proof": {"en":"Proof","zh":"证据","es":"Pruebas","pt":"Provas","ru":"Доказательства","ko":"증명","ja":"証拠","tr":"Kanıt","vi":"Bằng chứng","id":"Bukti","fr":"Preuves","de":"Nachweise","hi":"प्रमाण"},
+
+  "pill.built": {"en":"Built","zh":"已完成","es":"Construido","pt":"Construído","ru":"Готово","ko":"완료됨","ja":"完成","tr":"Hazır","vi":"Đã xong","id":"Selesai","fr":"Livré","de":"Fertig","hi":"बना"},
+  "pill.testing": {"en":"Testing","zh":"测试中","es":"En pruebas","pt":"Em teste","ru":"Тестируется","ko":"테스트 중","ja":"テスト中","tr":"Testte","vi":"Đang thử nghiệm","id":"Diuji","fr":"En test","de":"Im Test","hi":"परीक्षण में"},
+  "pill.planned": {"en":"Planned","zh":"计划中","es":"Planeado","pt":"Planejado","ru":"Запланировано","ko":"계획됨","ja":"計画中","tr":"Planlanıyor","vi":"Đang lên kế hoạch","id":"Direncanakan","fr":"Prévu","de":"Geplant","hi":"योजनाधीन"},
+  "pill.research": {"en":"Research","zh":"研究中","es":"Investigación","pt":"Pesquisa","ru":"Исследование","ko":"연구 중","ja":"研究中","tr":"Araştırma","vi":"Nghiên cứu","id":"Riset","fr":"Recherche","de":"Forschung","hi":"शोध"}
+}

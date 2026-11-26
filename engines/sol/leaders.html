@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaderboards — jamtis · Solana</title>
+<meta name="description" content="Wallets ranked by wXMR PnL, volume, coin count and biggest coin, over a stated window of real public trades.">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<link rel="stylesheet" href="css/social.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Leaderboards — jamtis · Solana">
+<meta property="og:description" content="Wallets ranked by wXMR PnL, volume, coin count and biggest coin, over a stated window of real public trades.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Leaderboards — jamtis · Solana">
+<meta name="twitter:description" content="Wallets ranked by wXMR PnL, volume, coin count and biggest coin, over a stated window of real public trades.">
+</head>
+<body>
+
+<header data-topbar></header>
+
+<main class="lp-page p-page">
+
+  <section class="p-head">
+    <h1 class="p-title">Wallets, ranked by real trades</h1>
+    <p class="p-lede">Every row is an address that sent a trade on a wXMR pool this site reads. The window is the
+      recent trades GeckoTerminal still returns, and the page prints that window rather than describing it as history.
+      The PnL view ranks fully accounted positions first: a wallet that sold coins it bought before the window has a
+      real number but not a complete one, so it is labelled rather than promoted.</p>
+  </section>
+
+  <p class="p-mktsrc" data-mktsrc role="status"></p>
+
+  <div class="lp-tabs" id="views" role="group" aria-label="Leaderboard view"></div>
+  <p class="p-viewnote" id="viewnote"></p>
+
+  <section id="board" aria-live="polite"></section>
+
+</main>
+
+<footer data-foot></footer>
+
+<script type="module" src="js/leaders.js"></script>
+</body>
+</html>

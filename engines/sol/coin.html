@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="c.title">Coin — jamtis · Solana</title>
+<meta name="description" content="Live market facts for a wXMR-quoted coin: its pool, its trades, its holders, and where it trades." data-i18n-attr="content:c.desc">
+<meta name="theme-color" content="#08070a">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/coin.css">
+<link rel="stylesheet" href="css/xp.css">
+<style>
+  /* Coin chat: phone-sized tap targets and readable small text on top of css/xp.css. */
+  .coin-chat .chat__act,.coin-chat .chat__emo{min-height:44px;min-width:44px}
+  .coin-chat .chat__live,.coin-chat .chat__lvl,.coin-chat .chat__act{font-size:12px}
+  .coin-chat .chat__mod{border-top:1px solid var(--lp-line);padding:4px 16px 14px}
+  .coin-chat .chat__modbox summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:13px}
+  .coin-chat .chat__modbox h3{font-size:13px;margin:12px 0 4px}
+  .coin-chat .chat__modlist{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:8px}
+  .coin-chat .chat__modlist li{border:1px solid var(--lp-line);border-radius:10px;padding:8px 10px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Coin — jamtis · Solana">
+<meta property="og:description" content="Live market facts for a wXMR-quoted coin: its pool, its trades, its holders, and where it trades.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Coin — jamtis · Solana">
+<meta name="twitter:description" content="Live market facts for a wXMR-quoted coin: its pool, its trades, its holders, and where it trades.">
+</head>
+<body>
+
+<header data-topbar></header>
+
+<main class="lp-page">
+  <p data-fresh style="display:flex;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap"></p>
+
+  <div class="coin-page">
+
+    <!-- LEFT: the coin itself -->
+    <aside class="coin-side" aria-label="Coin summary" data-i18n-attr="aria-label:c.summaryLabel">
+      <div class="coin-side--art">
+        <span class="coin-art">
+          <span class="coin-art__img" data-art>$</span>
+          <span class="lp-badge lp-badge-pool" data-stage hidden></span>
+        </span>
+      </div>
+
+      <div class="coin-side--id">
+        <div class="coin-id">
+          <h1 data-name data-i18n="ui.loading">Loading…</h1>
+        </div>
+        <p class="coin-id__name" data-sub></p>
+        <div class="coin-mint">
+          <code data-mint title="Mint address" data-i18n-attr="title:c.mintTitle">—</code>
+          <button type="button" class="coin-copy" data-copy data-i18n="copy.copy">Copy</button>
+        </div>
+        <div data-curve></div>
+      </div>
+
+      <div class="coin-side--wide">
+        <dl class="coin-stats" data-stats></dl>
+        <div class="coin-links" data-links></div>
+        <p class="coin-source" data-source></p>
+      </div>
+    </aside>
+
+    <!-- CENTRE: chart, then tape and holders -->
+    <div class="coin-main">
+      <div class="panel" data-chart>
+        <div class="chart__head">
+          <div class="chart__px">
+            <b data-px>—</b>
+            <span class="dim" data-pxchg style="font-size:12px"></span>
+          </div>
+          <div class="chart__ranges" data-ranges role="group" aria-label="Chart interval and view" data-i18n-attr="aria-label:c.rangesLabel"></div>
+        </div>
+        <div class="chart__indicators" data-indicators role="group" aria-label="Indicators" data-i18n-attr="aria-label:c.indicators"></div>
+        <div class="chart__body">
+          <div data-voxel class="chart__voxel" role="img" tabindex="0" aria-label="Price chart, drawn in 3D from this pool's trades. In 3D, arrow keys turn the camera." data-i18n-attr="aria-label:c.chartAria"></div>
+          <div class="chart__3dtools" data-3dtools hidden role="group" aria-label="3D camera" data-i18n-attr="aria-label:c.camera"></div>
+          <div data-chart2d hidden></div>
+        </div>
+        <p class="ch-read" data-read data-i18n="c.loadingTape">Loading the trade tape for this pool…</p>
+      </div>
+
+      <section aria-labelledby="tabs-title">
+        <h2 id="tabs-title" class="lp-subtle" style="font-size:11px;margin:0 0 6px" data-i18n="c.activity">Pool activity</h2>
+        <div class="coin-tabs" role="tablist" aria-label="Pool activity" data-i18n-attr="aria-label:c.activity">
+          <button type="button" role="tab" id="tab-trades" data-tab="trades" aria-selected="true" aria-controls="panel-trades" data-i18n="c.tab.trades">Trades</button>
+          <button type="button" role="tab" id="tab-holders" data-tab="holders" aria-selected="false" aria-controls="panel-holders" tabindex="-1" data-i18n="c.tab.holders">Holders</button>
+        </div>
+
+        <div role="tabpanel" id="panel-trades" aria-labelledby="tab-trades" data-panel="trades" tabindex="0">
+          <p class="lp-subtle" style="padding:16px 2px" data-trades-state data-i18n="c.loadingTrades">Loading this pool's trades…</p>
+          <div class="coin-trades-wrap" data-trades hidden>
+            <table class="coin-table">
+              <caption class="lp-subtle" style="padding:11px 12px 4px;text-align:left" data-i18n="c.tradesCaption">Every row is one trade the pool recorded. Dollar values use the pool's own wXMR price.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="c.th.time">Time</th>
+                  <th scope="col" data-i18n="c.th.side">Side</th>
+                  <th scope="col" data-i18n="c.th.value">Value</th>
+                  <th scope="col" data-col-token data-i18n="c.th.token">Token</th>
+                  <th scope="col" data-i18n="c.stat.price">Price</th>
+                  <th scope="col" data-i18n="c.th.wallet">Wallet</th>
+                  <th scope="col" data-i18n="c.th.tx">Tx</th>
+                </tr>
+              </thead>
+              <tbody data-trades-body></tbody>
+            </table>
+            <div class="coin-more" data-more-row><button type="button" class="lp-button lp-button-soft" data-more data-i18n="c.loadMore">Load more</button></div>
+            <p class="coin-panel-foot" data-trades-foot></p>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-holders" aria-labelledby="tab-holders" data-panel="holders" tabindex="0" hidden>
+          <p class="lp-subtle" style="padding:16px 2px" data-holders-state data-i18n="c.readingHolders">Reading the largest token accounts from Solana…</p>
+          <div class="coin-trades-wrap" data-holders hidden>
+            <table class="coin-table">
+              <caption class="lp-subtle" style="padding:11px 12px 4px;text-align:left" data-i18n="c.holdersCaption">Largest token accounts for this mint, as a share of total supply.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col" data-i18n="c.th.account">Token account</th>
+                  <th scope="col" data-i18n="c.th.balance">Balance</th>
+                  <th scope="col" data-i18n="c.th.share">Share</th>
+                  <th scope="col" data-i18n="c.th.what">What it is</th>
+                </tr>
+              </thead>
+              <tbody data-holders-body></tbody>
+            </table>
+            <p class="coin-holders-foot" data-holders-foot></p>
+          </div>
+          <div class="coin-more" data-holders-more hidden><button type="button" class="lp-button lp-button-soft" data-holders-retry data-i18n="c.tryAgain">Try again</button></div>
+        </div>
+      </section>
+
+      <!-- Each coin's own chat room. Hidden until /api/social/status says the social layer is on. -->
+      <section class="panel coin-chat" data-coin-chat aria-label="Coin chat" data-i18n-attr="aria-label:chat.coinTitle" hidden></section>
+    </div>
+
+    <!-- RIGHT: the docked trade panel -->
+    <aside class="coin-dock" aria-label="Trade this coin" data-i18n-attr="aria-label:c.dockLabel">
+      <div class="coin-box">
+        <h2 data-box-title data-i18n="activity.buy">Buy</h2>
+        <div class="lp-window" role="group" aria-label="Buy or sell" data-i18n-attr="aria-label:c.buyOrSell">
+          <button type="button" data-side="buy" aria-pressed="true" data-i18n="activity.buy">Buy</button>
+          <button type="button" data-side="sell" aria-pressed="false" data-i18n="activity.sell">Sell</button>
+        </div>
+        <p class="coin-route" data-route></p>
+        <div class="coin-amount">
+          <label for="amount" data-amount-label data-i18n="c.amountSol">Amount in SOL</label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.0">
+          <div class="coin-presets" data-presets role="group" aria-label="Amount presets" data-i18n-attr="aria-label:c.presets"></div>
+        </div>
+        <button type="button" class="lp-button lp-button-primary coin-cta" data-cta data-i18n="activity.buy">Buy</button>
+        <button type="button" class="lp-button lp-button-soft" data-fund style="width:100%" data-i18n="c.getFirst">Get wXMR first</button>
+        <p class="coin-source" data-i18n="c.jupiter">Jupiter supplies the route. Your wallet signs each step separately, and a stopped trade leaves your wXMR in your wallet.</p>
+      </div>
+
+      <div class="coin-fee" data-fee>
+        <h2 data-i18n="c.fee.title">Fee</h2>
+        <p data-i18n="c.fee.outside">This coin was launched outside the pad, so this pad takes nothing from its trades. Pump.fun's own fees still apply.</p>
+        <p class="coin-source" data-i18n-html="c.fee.split">Coins launched here pay a 2.00% creator fee, split on chain: 0.80% to the launcher's choice, 0.50% liquidity, 0.50% to a buyback wallet, 0.20% the pad. Buyback + burn: coming, not running yet. <a href="rings.html">Where it goes</a>.</p>
+      </div>
+
+      <div class="coin-fee">
+        <h2 data-i18n="c.limits.title">What this page will not tell you</h2>
+        <p data-i18n-html="c.limits.body">Wallets are public on Solana, so there is no privacy here to protect: every wXMR trade is a public transaction. The chart is this pool's recent tape, not a complete history, and whether a creator fee ever reached a split needs an indexer reading the program, which is what <a href="rings.html">Rings</a> is for.</p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+import { $, el, mountChrome, renderFreshness, market, money, count, age } from "./js/app.js";
+import { pct, compact } from "./js/data.js";
+import { span } from "./js/i18n.js";
+import { curveProgress } from "./js/curve.js";
+import { drawChart, fmtPrice } from "./js/chart.js";
+import { candleSource, pickResolution } from "./js/candles.js";
+import { pairStats, tapePage, topHolders, amount, wxmr, shortAddr, pumpUrl, solscanUrl } from "./js/coin-panel.js";
+import { notice } from "./js/shell.js";
+import { t, t as translate, tNodes, ago, number } from "./js/i18n.js";
+import { usdCompact } from "./js/data.js";
+import { PAD_TOKEN, LOOKALIKES } from "./shared/fees.js";
+
+const KEY_DIR = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+document.querySelector("[data-voxel]").addEventListener("keydown", (e) => {
+  if (view !== "3d" || !KEY_DIR[e.key]) return;
+  e.preventDefault();
+  voxel?.orbitStep(KEY_DIR[e.key]);
+});
+
+mountChrome("coin.html");
+
+const mint = new URLSearchParams(location.search).get("mint") || "";
+// This coin's chat room lives in the floating chat window (js/chat-dock.js), which the
+// page chrome mounts when the social switch is on and opens on this coin's room. The
+// old inline panel is removed so the room is never open twice.
+document.querySelector("[data-coin-chat]")?.remove();
+const isPad = !!PAD_TOKEN.mint && mint === PAD_TOKEN.mint;
+const isWithdrawn = mint === PAD_TOKEN.previousMint;
+// The withdrawn first launch: say so plainly wherever someone lands on it.
+if (isWithdrawn) {
+  $("[data-fee]").replaceChildren(
+    el("h2", {}, t("c.withdrawn.title")),
+    el("p", {}, t("c.withdrawn.body")),
+    el("p", { class: "coin-source" }, t("c.withdrawn.trust")));
+}
+// A different token using the pad token's name or ticker (shared/fees.js LOOKALIKES):
+// a banner above everything, so nobody buys it thinking it is $MONEROCHAN.
+const lookalike = LOOKALIKES.find((l) => l.mint === mint);
+if (lookalike) {
+  $("[data-fresh]").before(el("div", { class: "coin-lookalike", role: "note", style: "border:1px solid var(--lp-orange);background:color-mix(in srgb,var(--lp-orange) 10%,transparent);border-radius:var(--lp-radius);padding:14px 16px;margin:0 0 16px;display:grid;gap:6px;font-size:14px;line-height:1.5;overflow-wrap:anywhere" },
+    el("strong", {}, t("badge.notPad")),
+    el("p", {}, ...tNodes("look.body", { name: lookalike.name, where: lookalike.where })),
+    el("p", {}, ...tNodes("look.real", { mint: el("code", {}, PAD_TOKEN.mint), link: el("a", { href: "coin.html?mint=" + PAD_TOKEN.mint }, "$" + PAD_TOKEN.symbol) }))));
+}
+// The pad token gets its own fee card and an "official" line under the title.
+if (isPad) {
+  const card = $("[data-fee]");
+  card.replaceChildren(
+    el("h2", {}, t("c.pad.title")),
+    el("p", {}, t("c.pad.body")),
+    el("p", { class: "coin-source" }, ...tNodes("c.pad.check", { mint: el("code", {}, PAD_TOKEN.mint), link: el("a", { href: "rings.html" }, t("c.pad.where")) })));
+  // Push fees: pump.fun holds the fees until someone sweeps them. Anyone can.
+  const status = el("p", { class: "coin-push__status", role: "status" }, t("c.push.checking"));
+  const push = el("button", { type: "button", class: "lp-button lp-button-primary coin-push__btn", disabled: "" }, t("c.push.button"));
+  push.addEventListener("click", async () => (await import("./js/transactions-ui.js")).openPushFees());
+  card.append(el("div", { class: "coin-push" }, status, push,
+    el("p", { class: "coin-source", "data-sharing-note": "" }, t("c.push.noteChecking"))));
+  const note = card.querySelector("[data-sharing-note]");
+  const pushBox = card.querySelector(".coin-push");
+  const refreshFees = async () => {
+    try {
+      const r = await fetch("/api/fees/status", { signal: AbortSignal.timeout(30000) });
+      const s = await r.json();
+      if (!r.ok) throw new Error(s.error || "unavailable");
+      if (!s.sharing) {
+        // No fee sharing to the multisig on chain: say so, and hide the push button.
+        status.textContent = t("c.push.noSharing");
+        push.hidden = true;
+        note.textContent = t("c.push.noSharingNote");
+        return;
+      }
+      push.hidden = false;
+      note.textContent = t(s.adminRevoked ? "c.push.permRevoked" : "c.push.perm");
+      status.replaceChildren(...tNodes("c.push.status", { waiting: el("b", {}, s.waitingWxmr + " wXMR"), treasury: el("b", {}, s.treasuryWxmr + " wXMR") }));
+      push.disabled = !s.canPush;
+      if (!s.canPush) push.textContent = t("c.push.none");
+      else push.textContent = t("c.push.button");
+    } catch (e) {
+      status.textContent = t("c.push.error", { error: e.message });
+      push.disabled = false;
+    }
+  };
+  refreshFees();
+  document.addEventListener("monerochan:fees-pushed", () => setTimeout(refreshFees, 2000));
+}
+const $stats = $("[data-stats]");
+
+let coin = null;         // the market() record for this mint
+// Resolves once load() has the coin, so a tab clicked early can wait for it.
+let resolveCoinReady = null;
+let coinReady = new Promise((r) => { resolveCoinReady = r; });
+let pair = null;         // DexScreener's record for this pair
+let progress = null;     // bonding curve progress, curved coins only
+let curveRead = false;   // has the curve read finished, either way
+let symbol = "";
+let side = "buy";
+
+/* Everything a person reads on this page is in US dollars. wXMR is only the
+   pool's internal quote, so it is converted at the pool's own rate before display. */
+const dollars = usdCompact;
+const plain = (n) => (Number.isFinite(n) && n > 0 ? compact(n) : "—");
+/** A token price in dollars, 4 significant digits, never in e-notation. */
+function usd(n) {
+  if (!Number.isFinite(n) || n <= 0) return "—";
+  const o = { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" };
+  if (n >= 1) return number(n, { ...o, minimumFractionDigits: 2, maximumFractionDigits: n >= 100 ? 2 : 4 });
+  return number(n, { ...o, maximumSignificantDigits: 4 });
+}
+/** USD per wXMR for this pool, from DexScreener. 0 until the pair loads. */
+const quoteUsd = () => pair?.quoteUsd || 0;
+
+/* --------------------------------------------------------------- left column */
+
+function statCell(name, value, cls = "", sub = "") {
+  $stats.append(el("div", {},
+    el("dt", {}, name),
+    el("dd", { class: cls }, value, sub ? el("span", { class: "thin" }, " " + sub) : null)
+  ));
+}
+
+function stageLabel() {
+  const p = () => number(progress.progress, { style: "percent", maximumFractionDigits: 0 });
+  if (isPad) return t("badge.pad") + (coin.stage === "curved" && progress ? " · " + p() : "");
+  if (coin.stage !== "curved") return coin.venue === "pumpswap" ? t("badge.graduated") : coin.venue;
+  return progress ? t("badge.curvePct", { pct: p() }) : t("badge.onCurve");
+}
+
+function paintCurve() {
+  const badge = $("[data-stage]");
+  badge.hidden = false;
+  badge.className = "lp-badge " + (isPad ? "lp-badge-pad" : coin.stage === "curved" ? "lp-badge-curve" : coin.venue === "pumpswap" ? "lp-badge-grad" : "lp-badge-pool");
+  badge.textContent = stageLabel();
+
+  const host = $("[data-curve]");
+  host.replaceChildren();
+  if (coin.stage !== "curved") return;
+  if (!progress) {
+    host.append(el("div", { class: "coin-curve lp-curve-unknown" }, el("small", {}, curveRead ? t("curve.unavailable") : t("c.readingCurve"))));
+    return;
+  }
+  const n = Math.round(progress.progress * 100);
+  host.append(el("div", { class: "coin-curve" },
+    el("div", { class: "lp-curve-track", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(n), "aria-label": t("c.curveAria") }, el("i", { style: "width:" + n + "%" })),
+    el("small", {}, progress.complete ? t("c.curveDone") : t("curve.sold", { pct: number(progress.progress, { style: "percent", maximumFractionDigits: 0 }) }))
+  ));
+}
+
+function paintSide() {
+  const art = $("[data-art]");
+  art.textContent = "";
+  if (coin.image) art.append(el("img", { src: coin.image, alt: "", width: 320, height: 320 }));
+  else art.textContent = (coin.symbol || "?").replace(/^\$/, "").slice(0, 4).toUpperCase();
+
+  $("[data-name]").textContent = "$" + symbol;
+  const coinAge = (coin.createdDays != null ? (coin.createdDays < 1 ? t("c.launchedToday") : t("coin.age", { age: age(coin.createdDays) })) : coin.created ? t("coin.age", { age: span(coin.created) }) : "");
+  $("[data-sub]").textContent = t("c.sub", { name: coin.name, venue: coin.venue }) + (coinAge ? " · " + coinAge : "");
+  const mintCode = $("[data-mint]");
+  mintCode.textContent = shortAddr(coin.mint);
+  mintCode.title = coin.mint;
+
+  $stats.replaceChildren();
+  statCell(t("spot.vol24"), pair ? dollars(pair.vol24) : "—");
+  statCell(t("c.stat.trades"), pair ? count(pair.buys24 + pair.sells24) : "—",
+    pair ? (pair.buys24 > pair.sells24 ? "up" : pair.buys24 < pair.sells24 ? "down" : "") : "",
+    pair ? t("c.buysSells", { buys: count(pair.buys24), sells: count(pair.sells24) }) : "");
+  if (pair?.liq > 0) statCell(t("c.stat.liq"), dollars(pair.liq), "", plain(pair.liqBase) + " " + symbol);
+  statCell(t("c.stat.change"), pair ? pct(pair.chg24) : "—", pair ? (pair.chg24 > 0 ? "up" : pair.chg24 < 0 ? "down" : "") : "");
+
+  paintCurve();
+
+  $("[data-links]").replaceChildren(
+    el("a", { href: pumpUrl(coin.mint), target: "_blank", rel: "noopener noreferrer" }, "Pump"),
+    el("a", { href: coin.url, target: "_blank", rel: "noopener noreferrer" }, "DexScreener"),
+    el("a", { href: solscanUrl("token", coin.mint), target: "_blank", rel: "noopener noreferrer" }, "Solscan")
+  );
+  $("[data-source]").textContent = t("c.source");
+  document.title = "$" + symbol + " — jamtis · Solana";
+}
+
+$("[data-copy]").addEventListener("click", async (e) => {
+  const button = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText(coin.mint);
+    button.textContent = t("copy.done");
+  } catch {
+    // Clipboard blocked by the browser. Select the address so it can be copied.
+    const range = document.createRange();
+    range.selectNodeContents($("[data-mint]"));
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    button.textContent = t("c.selected");
+  }
+  button.dataset.done = "1";
+  setTimeout(() => { button.textContent = t("copy.copy"); delete button.dataset.done; }, 2200);
+});
+
+/* --------------------------------------------------------------- right column */
+
+const PRESETS = { buy: ["0.05", "0.1", "0.5", "1"], sell: ["1K", "10K", "100K", "1M"] };
+
+function paintDock() {
+  const label = t(side === "buy" ? "c.buyX" : "c.sellX", { ticker: "$" + symbol });
+  $("[data-box-title]").textContent = label;
+  document.querySelectorAll("[data-side]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
+  $("[data-cta]").textContent = label;
+  $("[data-amount-label]").textContent = side === "buy" ? t("c.amountSol") : t("c.amountIn", { ticker: "$" + symbol });
+  const route = $("[data-route]");
+  const hops = side === "buy" ? ["SOL", "wXMR", "$" + symbol] : ["$" + symbol, "wXMR", "SOL"];
+  route.replaceChildren(t("c.route") + " " + hops[0], el("b", {}, " → "), hops[1], el("b", {}, " → "), hops[2]);
+  $("[data-presets]").replaceChildren(...PRESETS[side].map((v) =>
+    el("button", { type: "button", onClick: () => { $("#amount").value = v; } }, v)));
+  $("#amount").placeholder = side === "buy" ? "0.0" : "0";
+}
+
+document.querySelectorAll("[data-side]").forEach((b) =>
+  b.addEventListener("click", () => { side = b.dataset.side; paintDock(); }));
+
+$("[data-cta]").addEventListener("click", async () => {
+  if (!coin) { notice(t("c.notLoaded")); return; }
+  const ui = await import("./js/transactions-ui.js");
+  ui.openTrade({ mint: coin.mint, symbol, side, amount: $("#amount").value.trim() });
+});
+
+/* ------------------------------------------------------------- tabs + tables */
+
+const tabs = [...document.querySelectorAll("[data-tab]")];
+function selectTab(id, focus = false) {
+  for (const t of tabs) {
+    const on = t.dataset.tab === id;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on && focus) t.focus();
+  }
+  for (const p of document.querySelectorAll("[data-panel]")) p.hidden = p.dataset.panel !== id;
+  if (id === "holders") loadHolders();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(t.dataset.tab));
+  t.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(next.dataset.tab, true);
+  });
+});
+
+const rows = [];   // every trade this source returned, newest first
+let visible = 0;   // how many of them the table currently shows
+let fetchedAt = null;
+const PAGE = 30;
+
+function tradeRow(t) {
+  return el("tr", {},
+    el("td", { class: "num" }, ago(t.at)),
+    el("td", {}, el("span", { class: t.side }, t.side === "buy" ? translate("activity.buy") : translate("activity.sell")), el("span", { class: "lp-subtle", style: "font-size:10px" }, " " + translate("c.pool"))),
+    el("td", { class: "num" }, quoteUsd() ? dollars(t.wxmr * quoteUsd()) : wxmr(t.wxmr) + " wXMR"),
+    el("td", { class: "num" }, amount(t.token)),
+    el("td", { class: "num" }, t.poolPrice > 0 && quoteUsd() ? usd(t.poolPrice * quoteUsd()) : "—"),
+    el("td", {}, t.wallet ? el("a", { href: "profile.html?w=" + encodeURIComponent(t.wallet), title: t.wallet }, shortAddr(t.wallet)) : "—"),
+    el("td", {}, t.tx ? el("a", { href: solscanUrl("tx", t.tx), target: "_blank", rel: "noopener noreferrer" }, t.tx.slice(0, 4) + "…" + t.tx.slice(-3)) : "—")
+  );
+}
+
+async function loadRows() {
+  const state = $("[data-trades-state]");
+  const wrap = $("[data-trades]");
+  const body = $("[data-trades-body]");
+  state.hidden = false;
+  const result = await tapePage(coin.pair, coin.mint);
+  if (result.error || !result.trades.length) {
+    state.replaceChildren(
+      el("span", {}, result.error
+        ? t("c.tapeError", { error: result.error })
+        : coin.stage === "curved"
+          ? t("c.tapeCurve")
+          : t("c.tapeEmpty")),
+      el("div", { style: "margin-top:10px" },
+        el("button", { type: "button", class: "lp-button lp-button-soft", onClick: retryTape }, t("c.tryAgain")))
+    );
+    wrap.hidden = true;
+    return;
+  }
+  rows.push(...result.trades);
+  fetchedAt = result.fetchedAt;
+  visible = Math.min(PAGE, rows.length);
+  paintRows(state, wrap, body);
+}
+
+/** The tape and the chart read the same feed, so a retry rebuilds both. */
+async function retryTape() {
+  await loadRows();
+  if (!voxel) await buildChart();
+}
+
+function paintRows(state, wrap, body) {
+  body.replaceChildren(...rows.slice(0, visible).map(tradeRow));
+  state.hidden = rows.length > 0;
+  wrap.hidden = rows.length === 0;
+  $("[data-more-row]").hidden = visible >= rows.length;
+  $("[data-more]").textContent = t("c.showMore", { n: Math.min(PAGE, rows.length - visible) });
+  const buys = rows.filter((r) => r.side === "buy").length;
+  $("[data-trades-foot]").textContent = t("c.tradesFoot", { shown: Math.min(visible, rows.length), total: rows.length, buys, sells: rows.length - buys, ago: ago(fetchedAt) });
+}
+
+$("[data-more]").addEventListener("click", () => {
+  visible = Math.min(rows.length, visible + PAGE);
+  paintRows($("[data-trades-state]"), $("[data-trades]"), $("[data-trades-body]"));
+});
+
+let holdersTried = false;
+async function loadHolders() {
+  if (holdersTried) return;
+  holdersTried = true;
+  const state = $("[data-holders-state]");
+  const wrap = $("[data-holders]");
+  const body = $("[data-holders-body]");
+  const retry = $("[data-holders-more]");
+  state.hidden = false;
+  // The tab can be clicked before the market feed resolves. Wait for the coin
+  // instead of throwing on null.
+  if (!coin) { state.textContent = t("c.waitFeed"); await coinReady; }
+  if (!coin) { state.textContent = t("c.noCoin"); return; }
+  const result = await topHolders(coin.mint, { pair: coin.pair, curved: coin.stage === "curved" });
+  if (result.error) {
+    state.textContent = result.error;
+    retry.hidden = false;
+    return;
+  }
+  retry.hidden = true;
+  if (!result.holders.length) {
+    state.textContent = t("c.noAccounts");
+    return;
+  }
+  body.replaceChildren(...result.holders.slice(0, 20).map((h, i) => el("tr", {},
+    el("td", { class: "num dim" }, String(i + 1)),
+    el("td", {}, el("a", { href: solscanUrl("account", h.account), target: "_blank", rel: "noopener noreferrer", title: h.account }, shortAddr(h.account))),
+    el("td", { class: "num" }, amount(h.amount)),
+    el("td", { class: "num" }, number(h.share / 100, { style: "percent", minimumFractionDigits: h.share >= 0.01 ? 2 : 4, maximumFractionDigits: h.share >= 0.01 ? 2 : 4 })),
+    el("td", {}, h.label
+      ? el("span", { class: "coin-tag" }, h.label)
+      : el("span", { class: "coin-tag coin-tag--quiet" }, t("c.unlabelled")))
+  )));
+  state.hidden = true;
+  wrap.hidden = false;
+  $("[data-holders-foot]").textContent = t("c.holdersFoot", { supply: result.supplyUi != null ? amount(result.supplyUi) + " " + symbol : t("c.supplyRpc"), top: Math.min(20, result.holders.length), total: result.holders.length });
+}
+
+$("[data-holders-retry]").addEventListener("click", () => { holdersTried = false; loadHolders(); });
+
+/* ---------- chart: one voxel engine for both 2D and 3D ----------
+   The chart is drawn from the same tape the table below it lists, so the two
+   can never disagree. Each price is read off the swap in wXMR, then shown in US
+   dollars at the pool's wXMR rate. Switching view only
+   changes the camera. The SVG line is a fallback if WebGL cannot start. */
+
+let chartTape = [];
+let chartUnit = "usd";   // "usd" once the pool's wXMR rate is known, else "wxmr"
+let voxel = null;
+let view = "2d";
+let interval = "5";
+const ACTIVE = new Set(["ema", "vol"]);
+const INTERVALS = [["1", "1m"], ["5", "5m"], ["15", "15m"], ["60", "1h"]];
+const INDICATORS = [["ema", "EMA"], ["sma", "SMA"], ["bb", "Bollinger"], ["vwap", "VWAP"], ["vol", t("sort.volume")], ["rsi", "RSI"], ["macd", "MACD"]];
+
+function pressed(on) { return String(on); }
+
+let candleCount = 0;
+function paintHint() {
+  if (!candleCount) return;
+  const how = view === "3d"
+    ? t(TILT_OK ? "c.hint3dTilt" : "c.hint3d")
+    : t(TILT_OK ? "c.hint2dTilt" : "c.hint2d");
+  $("[data-read]").textContent = t("c.read", { n: candleCount, trades: chartTape.length, unit: t(chartUnit === "usd" ? "c.unitUsd" : "c.unitWxmr"), how });
+}
+
+/* Tilt: phones and tablets can steer the 3D camera by tilting the device.
+   iOS asks permission, which must come from a tap, so it is opt-in. */
+const TILT_OK = "DeviceOrientationEvent" in window && matchMedia("(pointer: coarse)").matches;
+let tiltOn = false, tiltBase = null;
+function onTilt(e) {
+  if (e.beta == null || e.gamma == null) return;
+  const angle = screen.orientation?.angle ?? window.orientation ?? 0;
+  const side = angle === 90 || angle === -90 || angle === 270;
+  const x = side ? e.beta * (angle === 90 ? 1 : -1) : e.gamma;
+  const y = side ? e.gamma * (angle === -90 ? -1 : 1) : e.beta;
+  if (!tiltBase) tiltBase = { x, y };
+  voxel?.tilt((x - tiltBase.x) / 30, (y - tiltBase.y) / 35);
+}
+function stopTilt() {
+  if (!tiltOn) return;
+  tiltOn = false;
+  window.removeEventListener("deviceorientation", onTilt);
+}
+async function toggleTilt() {
+  if (tiltOn) { stopTilt(); voxel?.orbitStep("reset"); paintControls(); return; }
+  try {
+    if (typeof DeviceOrientationEvent.requestPermission === "function" &&
+        (await DeviceOrientationEvent.requestPermission()) !== "granted") {
+      $("[data-read]").textContent = t("c.tiltNeed");
+      return;
+    }
+  } catch {
+    $("[data-read]").textContent = t("c.tiltDenied");
+    return;
+  }
+  tiltBase = null;
+  tiltOn = true;
+  window.addEventListener("deviceorientation", onTilt);
+  paintControls();
+}
+
+function paintControls() {
+  const host = $("[data-ranges]");
+  host.innerHTML = "";
+  for (const [value, label] of INTERVALS) {
+    host.append(el("button", { type: "button", "aria-pressed": pressed(value === interval), "aria-label": t("c.candles", { label }),
+      onClick: () => { interval = value; voxel?.setResolution(value); paintControls(); } }, label));
+  }
+  host.append(el("span", { style: "width:10px", "aria-hidden": "true" }));
+  for (const mode of ["2d", "3d"]) {
+    host.append(el("button", { type: "button", "aria-pressed": pressed(view === mode),
+      onClick: () => { view = mode; voxel?.setMode(mode); if (mode === "2d") stopTilt(); paintControls(); paintHint(); } }, mode.toUpperCase()));
+  }
+  const tools = $("[data-3dtools]");
+  tools.hidden = view !== "3d";
+  tools.innerHTML = "";
+  if (view === "3d") {
+    tools.append(el("button", { type: "button", class: "chart__ind", onClick: () => voxel?.orbitStep("reset") }, t("c.resetView")));
+    if (TILT_OK) tools.append(el("button", { type: "button", class: "chart__ind", "aria-pressed": pressed(tiltOn), onClick: toggleTilt }, tiltOn ? t("c.tiltOn") : t("c.tiltMove")));
+  }
+  const ind = $("[data-indicators]");
+  ind.innerHTML = "";
+  for (const [id, label] of INDICATORS) {
+    ind.append(el("button", { type: "button", class: "chart__ind", "aria-pressed": pressed(ACTIVE.has(id)),
+      onClick: () => { ACTIVE.has(id) ? ACTIVE.delete(id) : ACTIVE.add(id); voxel?.setIndicators([...ACTIVE]); paintControls(); } }, label));
+  }
+}
+
+function fallbackLine(reason) {
+  $("[data-voxel]").hidden = true;
+  const host = $("[data-chart2d]");
+  host.hidden = false;
+  const res = drawChart(host, chartTape, Infinity);
+  $("[data-read]").textContent = reason + (res ? " " + t("c.fallbackLine", { n: res.count }) : "");
+}
+
+async function mountVoxel() {
+  const host = $("[data-voxel]");
+  host.innerHTML = '<p class="dim" style="padding:40px 18px;text-align:center;font-size:13px"></p>';
+  host.firstChild.textContent = t("c.loadingEngine");
+  try {
+    const mod = await import("./vendor/voxel/voxel-widget.js");
+    host.innerHTML = "";
+    voxel = mod.createVoxelChart({
+      el: host,
+      source: candleSource(async () => chartTape),
+      mode: view,
+      resolution: interval,
+      indicators: [...ACTIVE],
+      bars: 300,
+      showOHLC: true,
+      onReady: ({ bars }) => { candleCount = bars; paintHint(); },
+      onError: (err) => fallbackLine(t("c.engineDraw", { error: err?.message || "unknown" })),
+    });
+  } catch (err) {
+    fallbackLine(t("c.engineStart", { error: err?.message || "unknown" }));
+  }
+}
+
+async function buildChart() {
+  paintControls();
+  // Oldest first, in US dollars. Each trade's wXMR price is converted at the
+  // pool's current wXMR rate, so the shape is exact and the dollar level is today's.
+  // If the rate is not known yet, fall back to wXMR rather than draw wrong dollars.
+  const rate = quoteUsd();
+  chartUnit = rate ? "usd" : "wxmr";
+  chartTape = rows
+    .filter((t) => t.poolPrice > 0)
+    .slice()
+    .reverse()
+    .map((t) => ({ at: t.at, price: t.poolPrice * (rate || 1), usd: t.wxmr * (rate || 1) }));
+  if (!chartTape.length) {
+    // No tape, no chart: a blank panel reads as broken, and the honest reason is
+    // already stated in the trade table's empty state.
+    $("[data-chart]").hidden = true;
+    return;
+  }
+  $("[data-chart]").hidden = false;
+  const auto = pickResolution(chartTape, INTERVALS.map(([, label]) => label));
+  interval = INTERVALS.find(([, label]) => label === auto)[0];
+  paintControls();
+  const last = chartTape[chartTape.length - 1].price;
+  $("[data-px]").textContent = chartUnit === "usd" ? usd(pair?.price || last) : fmtPrice(last) + " wXMR";
+  const move = (last - chartTape[0].price) / chartTape[0].price * 100;
+  $("[data-pxchg]").textContent = t("c.pxchg", { pct: pct(move), n: chartTape.length });
+  $("[data-pxchg]").className = move > 0 ? "up" : move < 0 ? "down" : "dim";
+  $("[data-pxchg]").style.fontSize = "12px";
+  await mountVoxel();
+}
+
+/* ----------------------------------------------------------------------- boot */
+
+async function load() {
+  const m = await market();
+  renderFreshness(m);
+  const found = m.coins.find((c) => c.mint === mint);
+  if (!found) {
+    $("[data-name]").textContent = m.error ? t("c.feedDown") : t("c.notFound");
+    $("[data-sub]").textContent = m.error
+      ? t("c.feedDownBody", { error: m.error })
+      : mint ? t("c.noPair", { mint: shortAddr(mint) }) : t("c.noCoinReq");
+    $stats.replaceChildren();
+    $("[data-links]").replaceChildren();
+    $("[data-trades]").hidden = true;
+    $("[data-trades-state]").textContent = t("c.noPairTrades");
+    document.title = t("c.unavailableTitle");
+    resolveCoinReady();
+    return;
+  }
+  coin = found;
+  resolveCoinReady();
+  symbol = coin.symbol.replace(/^\$/, "");
+  paintDock();
+  if (coin.stage === "curved") {
+    const map = await curveProgress([coin.pair]);
+    progress = map.get(coin.pair) || null;
+    curveRead = true;
+  }
+  pair = await pairStats(coin.pair);
+  await loadRows();
+  paintSide();
+  await buildChart();
+}
+
+load();
+</script>
+
+<script type="module" src="js/coin-builder.js"></script>
+</body>
+</html>

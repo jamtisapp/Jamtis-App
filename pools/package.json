@@ -1,0 +1,20 @@
+{
+  "name": "jamtis-pools",
+  "private": true,
+  "type": "module",
+  "description": "Devnet tooling for Jamtis treasury DAMM v2 pools (compounding fees, vesting-locked positions)",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "create-pool": "node create-pool.mjs",
+    "add-liquidity": "node add-liquidity.mjs",
+    "lock": "node lock.mjs",
+    "prove-locks": "node prove-locks.mjs",
+    "swap-sim": "node swap-sim.mjs",
+    "report": "node report.mjs"
+  },
+  "dependencies": {
+    "@meteora-ag/cp-amm-sdk": "1.5.1",
+    "@solana/spl-token": "^0.4.8",
+    "@solana/web3.js": "^1.95.3"
+  }
+}

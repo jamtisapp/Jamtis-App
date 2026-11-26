@@ -1,0 +1,692 @@
+﻿/* Mobile first. One stylesheet, no framework, no build step. */
+
+:root {
+  --bg: #000;
+  --panel: #0b0b0b;
+  --panel-2: #141414;
+  --line: rgba(255,255,255,.08);
+  --ink: #f5f5f7;
+  --dim: #a1a1a6;
+  --accent: #ff6600; /* Monero orange */
+  --good: #30d158;
+  --bad: #ff453a;
+  --warn: #ff6600;
+  --radius: 10px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 14px 64px; }
+
+header.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: baseline;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+header.top h1 { font-size: 18px; margin: 0; letter-spacing: 0.04em; }
+header.top h1 a { color: var(--ink); text-decoration: none; }
+header.top h1 b { color: var(--accent); }
+header.top nav { display: flex; gap: 14px; margin-left: auto; }
+header.top nav a { text-decoration: none; color: var(--dim); }
+header.top nav a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+
+.bar {
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+}
+.bar-sim { background: #2a1d05; border-color: #6b4a08; color: #ff6600; }
+.bar-net { background: #0f1c12; border-color: #1f4a2a; color: #30d158; }
+.bar-bad { background: #24100f; border-color: #6b1f1c; color: #ffb3b0; }
+/* Public beta on stagenet/testnet: louder than bar-net, because a visitor who
+   misses it might send real XMR to a test book. */
+.bar-test { background: #1f1405; border: 2px solid var(--warn); color: #ff6600; font-size: 14px; }
+.bar-test strong { color: #fff; letter-spacing: 0.04em; }
+.bar-test a { color: #ff6600; white-space: nowrap; }
+
+/* ============================================= faucet / reserves documents == */
+.doc h2 { margin-top: 26px; }
+.doc h3 { font-size: 14px; margin: 16px 0 4px; color: var(--ink); }
+.doc p, .doc li { max-width: 68ch; }
+.doc ol, .doc ul { padding-left: 22px; margin: 8px 0; }
+.doc li { margin-bottom: 6px; }
+.doc code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-size: 13px; overflow-wrap: anywhere; }
+.copyrow { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 10px; }
+.copyrow pre, .copyrow code.block {
+  flex: 1; min-width: 0; margin: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 10px; font: 12px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all;
+}
+.copyrow pre.clip { max-height: 7.5em; overflow: auto; }
+.copyrow button { flex: none; }
+.cover { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 6px 0 4px; }
+@media (min-width: 560px) { .cover { grid-template-columns: 1fr 1fr; } }
+.cover .cell { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.cover .k { color: var(--dim); font-size: 12px; }
+.cover .v { font-size: 20px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.verdict { font-weight: 700; }
+.verdict-good { color: var(--good); }
+.verdict-bad { color: var(--bad); }
+
+h2 { font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin: 22px 0 8px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.grid { display: grid; gap: 12px; }
+@media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+/* market list: cards on phones, table on desktop */
+.market {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+.market:hover { border-color: var(--accent); }
+.market .sym { font-weight: 700; letter-spacing: 0.06em; }
+.market .name { color: var(--dim); font-size: 13px; grid-column: 1 / -1; }
+.market .price { text-align: right; }
+.market .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--dim); }
+
+.progress { height: 5px; background: var(--panel-2); border-radius: 3px; overflow: hidden; grid-column: 1 / -1; margin-top: 6px; }
+.progress > i { display: block; height: 100%; background: var(--accent); }
+
+/* A long label must never squeeze the value column down to one character per
+   line, which is what `auto 1fr` did to "Held in escrow, owed back if the
+   launch fails" at 420px. The label wraps instead, and the value keeps the
+   width its own text needs. */
+dl.kv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 4px 12px; margin: 0; font-size: 13px; }
+dl.kv dt { color: var(--dim); min-width: 0; }
+dl.kv dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: break-word; }
+/* Hex ids and Monero addresses have no break points at all, so they still need
+   to be allowed to break mid-token rather than overflow the panel. */
+dl.kv dd code, dl.kv dd.long { overflow-wrap: anywhere; }
+
+label { display: block; font-size: 12px; color: var(--dim); margin: 10px 0 4px; }
+input, select, textarea {
+  width: 100%;
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 15px; /* keeps iOS from zooming on focus */
+}
+input[aria-invalid="true"] { border-color: var(--bad); }
+
+button {
+  font: inherit;
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #140a00; font-weight: 700; }
+button.row { width: 100%; }
+button.small { min-height: 34px; padding: 4px 10px; font-size: 12px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+/* `hidden` is a UA `display: none`, so any class that sets display wins over it
+   and shows a panel the page believes is hidden. Settle it once, here, rather
+   than per-component: nothing marked hidden is ever drawn. */
+[hidden] { display: none !important; }
+
+.status { border-radius: 8px; padding: 9px 11px; font-size: 13px; margin-top: 10px; border: 1px solid var(--line); }
+.status-info { background: #0f1620; border-color: #23405e; color: #a9cff0; }
+.status-good { background: #0f1c12; border-color: #1f4a2a; color: #30d158; }
+.status-bad { background: #24100f; border-color: #6b1f1c; color: #ffb3b0; }
+.status-warn { background: #241d0c; border-color: #5e4a12; color: #ff6600; }
+.status[hidden] { display: none; }
+.ilnote > strong { display: block; color: #ff6600; margin-bottom: 4px; }
+.ilnote ul { margin: 4px 0 0; padding-left: 18px; }
+.ilnote li { margin: 2px 0; overflow-wrap: anywhere; }
+.ilnote .il-eg { margin: 6px 0 0; }
+
+.addr {
+  display: flex; gap: 8px; align-items: stretch; margin-top: 8px;
+}
+.addr code {
+  flex: 1; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 9px 10px; font-size: 12px; overflow-wrap: anywhere;
+}
+
+/* mode pickers: one fieldset per axis, radios with their own help text */
+fieldset.modes {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  padding: 2px 12px 8px;
+  margin: 12px 0 0;
+  min-width: 0;
+}
+fieldset.modes legend { font-size: 12px; color: var(--dim); padding: 0 4px; }
+label.opt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  align-items: start;
+  margin: 0;
+  padding: 9px 0;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+}
+label.opt:first-of-type { border-top: 0; }
+label.opt input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 3px 0 0;
+  padding: 0;
+  grid-row: 1 / span 2;
+  accent-color: var(--accent);
+}
+label.opt .opt-desc { grid-column: 2; color: var(--dim); font-size: 12px; }
+label.opt:has(input:disabled) { cursor: not-allowed; color: var(--dim); }
+label.opt:has(input:disabled) .opt-name { text-decoration: line-through; }
+
+/* ================================================================== on-ramp ==
+   The payment-method chooser and the swap ladder. Monero is delisted almost
+   everywhere, so "I hold something else" is the common case, not the exotic
+   one, and it gets a first-class control rather than a link in small print. */
+fieldset.payway {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  padding: 2px 12px 10px;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+fieldset.payway legend { font-size: 12px; color: var(--dim); padding: 0 4px; }
+label.radio {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 9px 0;
+  min-height: 44px; /* a thumb target, not a mouse target */
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+}
+label.radio:first-of-type { border-top: 0; }
+label.radio input[type="radio"] {
+  width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0;
+  accent-color: var(--accent);
+}
+
+/* The two legs of an on-ramped buy as one list. A buyer is waiting on a single
+   outcome and should not have to work out which half of it they are in. */
+.ladder { list-style: none; padding: 0; margin: 12px 0 0; }
+.ladder .stage {
+  position: relative;
+  padding: 7px 0 7px 26px;
+  font-size: 13px;
+  color: var(--dim);
+  border-top: 1px solid var(--line);
+}
+.ladder .stage:first-child { border-top: 0; }
+.ladder .stage::before {
+  content: '';
+  position: absolute;
+  left: 4px; top: 12px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.ladder .stage-done { color: var(--ink); }
+.ladder .stage-done::before { background: #30d158; border-color: #30d158; }
+.ladder .stage-current { color: var(--ink); }
+.ladder .stage-current::before { background: var(--accent); border-color: var(--accent); }
+.ladder .stage-bad::before { background: #8f2f2c; border-color: #8f2f2c; }
+
+.muted { color: var(--dim); font-size: 12px; }
+.warnbox { border-left: 3px solid var(--warn); padding-left: 10px; color: #ff6600; font-size: 12px; margin-top: 10px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--dim); font-weight: 400; }
+
+.empty { text-align: center; color: var(--dim); padding: 28px 10px; }
+.skeleton { height: 58px; border-radius: var(--radius); background: linear-gradient(90deg, var(--panel), var(--panel-2), var(--panel)); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; margin-bottom: 8px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+.notes li { list-style: none; border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+.notes { padding: 0; margin: 0; }
+
+.spark { width: 100%; height: 72px; display: block; }
+
+footer.small { color: var(--dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 26px; }
+
+/* ================================================================ terminal ==
+   The trading terminal is the only page in this site that is an application
+   rather than a document, so it is the only one built as a fixed-height shell:
+   the page itself never scrolls, and each region scrolls inside itself. A
+   trader watching a chart should never have to scroll the chart off screen to
+   reach the buy button, and on a phone that is only achievable by giving the
+   regions a tab bar instead of stacking them into a four-screen column.
+
+   Everything below is scoped to `.term-body` or to classes only that page uses,
+   so no other page is affected.
+
+   Reachable, not crammed: on a 420px screen the four regions are one tap apart
+   rather than all visible at once, because shrinking six panels into 900px of
+   phone would make every number too small to read, which is a worse answer than
+   a tab bar. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 100dvh, not 100vh: on mobile browsers the address bar makes vh taller than
+   what is actually on screen, which would push the tab bar out of reach.
+   The root element needs pinning too, otherwise it is the thing that scrolls. */
+html:has(body.term-body) { height: 100dvh; overflow: hidden; }
+.term-body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  padding: 0 8px env(safe-area-inset-bottom);
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------------- header -- */
+/* Flex rather than grid, and the reason is worth writing down: with
+   `grid-template-columns: auto 1fr`, the full-width banner spanning both tracks
+   contributed its own min-content width to the intrinsic first track, which
+   grew to the width of the banner and left the nav a zero-width column that
+   overflowed off the right edge. Flex has no such cross-talk. */
+.app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 8px 4px 0;
+}
+.app-head h1 { font-size: 15px; margin: 0; letter-spacing: 0.04em; }
+.app-head h1 a { color: var(--ink); text-decoration: none; }
+.app-head h1 b { color: var(--accent); }
+/* One line, scrolled sideways if it must be, rather than a second row of links
+   taken out of the chart's height. */
+.app-head nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px 14px;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.app-head nav::-webkit-scrollbar { display: none; }
+.app-head nav a { text-decoration: none; color: var(--dim); font-size: 13px; padding: 4px 0; white-space: nowrap; }
+.app-head nav a[aria-current="page"] { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.app-banner, .app-status { flex: 1 0 100%; min-width: 0; }
+.app-banner .bar { margin: 0; padding: 6px 10px; font-size: 12px; }
+.app-status { margin: 0; padding: 6px 10px; font-size: 12px; }
+
+/* ----------------------------------------------------------------- panes -- */
+.app-main { min-height: 0; }
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* A pane clips rather than pushing the shell taller than the screen. The one
+     part of it that is allowed to be longer than the screen is `.pane-body`,
+     which scrolls. */
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  gap: 8px;
+}
+.pane h2 { margin: 0; font-size: 13px; }
+.pane h3 { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin: 14px 0 6px; }
+.pane-head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+.pane-head .muted { font-size: 12px; }
+/* The one scrolling element inside each pane. Everything else stays put. */
+.pane-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.pane-foot { margin: 0; font-size: 11px; }
+
+/* On a phone one pane is on screen at a time, chosen by the tab bar. */
+.app-main > .pane { display: none; height: 100%; }
+#app[data-view="markets"] #pane-markets,
+#app[data-view="chart"] #pane-chart,
+#app[data-view="trade"] #pane-trade,
+#app[data-view="book"] #pane-book { display: flex; }
+
+.app-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 6px 4px 8px;
+}
+.apptab {
+  font: inherit;
+  font-size: 12px;
+  min-height: 44px;
+  background: var(--panel-2);
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.app-tabs a.apptab { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.apptab[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); background: #24180d; }
+
+/* ---------------------------------------------------------- desktop shell --
+   Three columns and two rows, everything visible at once, nothing scrolling the
+   page. The chart takes whatever height is left over. */
+@media (min-width: 1000px) {
+  .app { padding: 0 12px 10px; }
+  .app-main {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 2.4fr) minmax(300px, 1fr);
+    /* The tape/stats/solvency pane takes a share of the height rather than a
+       fixed slab, so a 768px laptop does not hand a quarter of its screen to a
+       table while the chart gets squeezed. */
+    grid-template-rows: minmax(0, 1fr) minmax(0, clamp(170px, 26vh, 260px));
+    grid-template-areas:
+      "markets chart trade"
+      "markets book  trade";
+    gap: 10px;
+  }
+  .app-main > .pane { display: flex; height: auto; }
+  #pane-markets { grid-area: markets; }
+  #pane-chart { grid-area: chart; }
+  #pane-trade { grid-area: trade; }
+  #pane-book { grid-area: book; }
+  .app-tabs { display: none; }
+}
+@media (min-width: 1500px) {
+  .app-main { grid-template-columns: minmax(300px, 1fr) minmax(0, 3fr) minmax(330px, 1fr); }
+}
+
+/* ---------------------------------------------------------------- screener --
+   This pane is 300px wide inside a 1920px desktop, so its layout has to answer
+   to its own width and not the window's. A viewport media query got this wrong
+   in exactly the way you would expect: column headings written for a wide table
+   collided inside a narrow column. Container queries ask the right question. */
+.pane-markets { container-type: inline-size; container-name: markets; }
+
+.screener-controls { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; }
+/* search on its own row, then sort and the filter beside it */
+.screener-controls > *:nth-child(1) { grid-column: 1 / -1; }
+.screener-controls .field { min-width: 0; }
+.screener-controls input, .screener-controls select { font-size: 13px; padding: 7px 8px; }
+/* A ~250px desk column cannot fit the sort labels beside the checkbox. */
+@container markets (max-width: 320px) {
+  .screener-controls { grid-template-columns: minmax(0, 1fr); }
+}
+label.inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--dim);
+  font-size: 12px;
+  margin: 0;
+  white-space: nowrap;
+}
+label.inline input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; accent-color: var(--accent); }
+
+.mlist { display: grid; gap: 6px; align-content: start; }
+.mhead { display: none; }
+
+.mrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 10px;
+  text-align: left;
+  font: inherit;
+  padding: 8px 10px;
+  min-height: 44px;
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.mrow:hover:not(:disabled) { border-color: var(--accent); }
+.mrow[aria-pressed="true"] { border-color: var(--accent); background: #24180d; }
+.mrow .c { display: grid; gap: 0; min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
+.mrow .c em {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.mrow .sym { font-weight: 700; letter-spacing: 0.04em; font-size: 13px; }
+.mrow .sym em { text-transform: none; letter-spacing: 0; font-size: 10px; }
+.mrow .tag { font-size: 9px; color: var(--warn); }
+
+/* Only when the pane itself is wide enough do the cards become aligned columns
+   under one shared header, and the per-cell labels drop away. Below that they
+   stay as labelled cards, which is what a 300px column can actually show. */
+@container markets (min-width: 560px) {
+  .screener-controls { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) auto; }
+  .screener-controls > *:nth-child(1) { grid-column: auto; }
+  .mhead, .mrow {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .mhead {
+    display: grid;
+    padding: 0 11px;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .mrow .c em { display: none; }
+}
+
+/* ------------------------------------------------------------------ chart */
+.headstrip { flex: none; }
+.metrics { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.metric { display: grid; gap: 0; min-width: 0; }
+.metric .k { font-size: 9px; color: var(--dim); letter-spacing: 0.06em; text-transform: uppercase; }
+.metric .v { font-size: 13px; overflow-wrap: anywhere; }
+.metric.big .v { font-size: 17px; font-weight: 700; }
+
+/* Narrow screens keep symbol, price and the 24h move above the chart; holders,
+   venue, graduation and the rest are one tap away in Stats, in full. Declared
+   after `.metric` because they carry the same specificity and the later rule is
+   the one that wins. */
+@media (max-width: 999px) {
+  .headstrip .metric-more { display: none; }
+}
+
+/* Direction never rides on colour alone: the sign is always printed, a rise is
+   underlined and a fall is struck through, so both survive greyscale. */
+.dir { font-variant-numeric: tabular-nums; }
+.dir-up { color: var(--good); text-decoration: underline; text-underline-offset: 3px; }
+.dir-down { color: var(--bad); text-decoration: line-through; }
+.dir-flat { color: var(--dim); }
+
+/* One row, scrolled sideways on a small phone. Wrapping it cost a second 36px
+   row, and that came straight out of the chart. */
+.chart-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chart-tools::-webkit-scrollbar { display: none; }
+.chips { display: flex; flex-wrap: nowrap; gap: 4px; }
+.chips-right { margin-left: auto; }
+.chip {
+  font: inherit;
+  font-size: 12px;
+  min-height: 34px;
+  padding: 2px 9px;
+  background: var(--panel-2);
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); background: #24180d; }
+.chip-select { width: auto; font-size: 12px; padding: 5px 6px; min-height: 34px; }
+
+/* The chart is whatever height is left after the strips above and below it. */
+.chartbox {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 140px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #000;
+  overflow: hidden;
+}
+.chart-host { position: absolute; inset: 0; }
+.chart-state {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 18px;
+  background: #000;
+  color: var(--dim);
+  font-size: 12px;
+}
+.chart-state[hidden] { display: none; }
+.chart-state.bad { color: #ffb3b0; }
+
+.chart-alt { flex: 0 1 auto; font-size: 12px; max-height: 40%; overflow: auto; }
+.chart-alt summary { cursor: pointer; color: var(--dim); min-height: 30px; padding: 5px 0; }
+
+/* ------------------------------------------------------------------ trade */
+.tabs { display: flex; gap: 6px; flex: none; }
+.tab {
+  flex: 1;
+  font: inherit;
+  font-size: 13px;
+  min-height: 38px;
+  background: var(--panel-2);
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { color: var(--ink); border-color: var(--accent); background: #24180d; font-weight: 700; }
+.tabs-sub .tab { font-size: 12px; min-height: 34px; }
+
+.pane-trade label { margin: 8px 0 3px; }
+.pane-trade input { padding: 7px 9px; }
+.pane-trade .muted { font-size: 11px; }
+.pane-trade .buttons { margin-top: 10px; }
+.pane-trade button.row { width: 100%; }
+.pane-trade h3:first-of-type { margin-top: 10px; }
+
+details.tight { margin-top: 8px; }
+details.tight > summary { cursor: pointer; color: var(--dim); font-size: 12px; min-height: 30px; padding: 6px 0; }
+
+/* ------------------------------------------------------------------- book */
+.pane-book table { font-variant-numeric: tabular-nums; font-size: 12px; }
+.pane-book th, .pane-book td { padding: 4px 6px; }
+.pane-book thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+
+.proof-cols { display: grid; gap: 14px; }
+@media (min-width: 760px) { .proof-cols { grid-template-columns: 1fr 1fr; } }
+
+/* Long labels against long values in a narrow column turned `dl.kv` into one
+   word per line, so in these three the label sits above its value. */
+#stats, #solvency, #liability { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 12px; }
+#stats dt, #solvency dt, #liability dt {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-top: 6px;
+}
+#stats dd, #solvency dd, #liability dd {
+  text-align: left;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+#stats dd:last-of-type, #solvency dd:last-of-type, #liability dd:last-of-type { border-bottom: 0; }
+/* A link that is its own row is a tap target, not running text. */
+#stats dd a, #view-proof dd a { display: inline-block; padding: 4px 0; min-height: 24px; }
+
+/* The tape's side column carried its meaning in colour plus a strike-through,
+   and a struck-out "sell" reads as cancelled. A sign carries it instead. */
+.side { font-weight: 700; }
+.side-buy { color: var(--good); }
+.side-buy::before { content: "+ "; }
+.side-sell { color: var(--bad); }
+.side-sell::before { content: "\2212 "; }
+

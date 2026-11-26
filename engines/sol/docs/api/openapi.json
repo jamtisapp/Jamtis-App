@@ -1,0 +1,754 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Monerochanpad public API",
+    "version": "1.0.0-draft",
+    "summary": "Read the pad and build unsigned Solana transactions. The server never holds keys and never sends transactions.",
+    "description": "Inside v1, changes are additive only: new fields, new endpoints, new error codes. Amounts are base-unit integers as decimal strings. API keys are optional and only raise rate limits.",
+    "license": { "name": "MIT", "identifier": "MIT" }
+  },
+  "servers": [{ "url": "/api/v1", "description": "Same host as the site" }],
+  "security": [{}, { "bearerAuth": [] }],
+  "paths": {
+    "/docs": {
+      "get": {
+        "operationId": "getDocs",
+        "summary": "This documentation as an HTML page",
+        "description": "Rendered on the server from openapi.json. No scripts (CSP forbids them). Rate-limit class: read.",
+        "tags": ["meta"],
+        "responses": {
+          "200": { "description": "HTML page", "content": { "text/html": { "schema": { "type": "string" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenapi",
+        "summary": "This OpenAPI 3.1 description",
+        "description": "The same file the server's tests check every route against. Rate-limit class: read.",
+        "tags": ["meta"],
+        "responses": {
+          "200": { "description": "OpenAPI document", "content": { "application/json": { "schema": { "type": "object" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/params": {
+      "get": {
+        "operationId": "getParams",
+        "summary": "Programs, accounts, fee schedule, caps and limits",
+        "description": "The contract clients pin against. Every program and account a build may touch is listed here. Rate-limit class: read.",
+        "tags": ["reads"],
+        "responses": {
+          "200": {
+            "description": "Current parameters",
+            "headers": { "$ref": "#/components/x-rateLimitHeaders" },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Params" } } }
+          },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" }
+        }
+      }
+    },
+    "/coins": {
+      "get": {
+        "operationId": "listCoins",
+        "summary": "Coins quoted in wXMR, with curve progress and pad registration",
+        "description": "Source: DexScreener pairs quoted in wXMR (best pair per mint) plus pump.fun curve accounts from Solana RPC. `padRegistered` is true when the coin's pump.fun creator is the vault PDA for that mint. If RPC is unavailable the list is still returned with `partial: true` and chain fields null. Cached 30 s. Rate-limit class: read.",
+        "tags": ["reads"],
+        "parameters": [
+          { "name": "sort", "in": "query", "schema": { "type": "string", "enum": ["new", "mcap", "volume", "change"], "default": "new" } },
+          { "name": "stage", "in": "query", "schema": { "type": "string", "enum": ["curve", "graduated"] } },
+          { "name": "registered", "in": "query", "schema": { "type": "string", "enum": ["true", "false"] } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 50 } },
+          { "name": "cursor", "in": "query", "schema": { "type": "string" }, "description": "Opaque; pass `next` from the previous page" }
+        ],
+        "responses": {
+          "200": { "description": "One page of coins", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CoinList" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/coins/{mint}": {
+      "get": {
+        "operationId": "getCoin",
+        "summary": "One coin: curve state, vault payee, market",
+        "description": "Source: Solana RPC (pump.fun bonding curve, mcp-vault coin record) and DexScreener. If one source fails the other is still returned with `partial: true`. Rate-limit class: read.",
+        "tags": ["reads"],
+        "parameters": [{ "$ref": "#/components/parameters/Mint" }],
+        "responses": {
+          "200": { "description": "Coin detail", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CoinDetail" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/coins/{mint}/pools": {
+      "get": {
+        "operationId": "getPools",
+        "summary": "Every market pair for a coin, biggest liquidity first",
+        "description": "Source: DexScreener. Includes the pump.fun curve (venue `pumpfun`) and any pools. Rate-limit class: read.",
+        "tags": ["reads"],
+        "parameters": [{ "$ref": "#/components/parameters/Mint" }],
+        "responses": {
+          "200": {
+            "description": "Pairs",
+            "content": { "application/json": { "schema": { "type": "object", "required": ["data", "fetchedAt", "stale", "sources"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/Market" } }, "fetchedAt": { "type": "string", "format": "date-time" }, "stale": { "type": "boolean" }, "sources": { "type": "array", "items": { "type": "string" } } } } } }
+          },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/coins/{mint}/trades": {
+      "get": {
+        "operationId": "getTrades",
+        "summary": "Most recent wXMR trades",
+        "description": "Source: GeckoTerminal, through the server's shared queue and 45 s cache. Only rows between the coin and wXMR are returned. No pagination yet (`next` is always null). Rate-limit class: read.",
+        "tags": ["reads"],
+        "parameters": [
+          { "$ref": "#/components/parameters/Mint" },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 50 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trades, newest first",
+            "content": { "application/json": { "schema": { "type": "object", "required": ["data", "next", "pool", "sources"], "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/Trade" } }, "next": { "type": "null" }, "pool": { "$ref": "#/components/schemas/Address" }, "sources": { "type": "array", "items": { "type": "string" } }, "note": { "type": "string" } } } } }
+          },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/coins/{mint}/fees": {
+      "get": {
+        "operationId": "getFees",
+        "summary": "Creator fees waiting to be split, for pad coins",
+        "description": "Source: Solana RPC. Reads the wXMR token accounts of pump.fun's curve and pool creator vaults for the coin PDA, and the coin PDA's own wXMR account (collected, not yet distributed). 404 for coins not launched through the pad. Paid-out history is not indexed yet. Rate-limit class: read.",
+        "tags": ["reads"],
+        "parameters": [{ "$ref": "#/components/parameters/Mint" }],
+        "responses": {
+          "200": { "description": "Fees waiting", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Fees" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/coins/{mint}/quote": {
+      "get": {
+        "operationId": "getQuote",
+        "summary": "Quote a buy or sell, routed through wXMR",
+        "description": "Source: Jupiter. A buy paid in SOL or a sell paid out in SOL is two legs (SOL<->wXMR, wXMR<->coin) and will be two transactions. `minOutEstimate` for two legs scales the second leg's minimum by the first leg's worst case. `amount` is in base units of what you pay (lamports, wXMR 12 decimals, coin 6 decimals). Rate-limit class: quote.",
+        "tags": ["quotes"],
+        "parameters": [
+          { "$ref": "#/components/parameters/Mint" },
+          { "name": "side", "in": "query", "required": true, "schema": { "type": "string", "enum": ["buy", "sell"] } },
+          { "name": "pay", "in": "query", "description": "Buy only", "schema": { "type": "string", "enum": ["WXMR", "SOL"], "default": "WXMR" } },
+          { "name": "receive", "in": "query", "description": "Sell only", "schema": { "type": "string", "enum": ["WXMR", "SOL"], "default": "WXMR" } },
+          { "name": "amount", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/BaseUnits" } },
+          { "name": "slippageBps", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 300, "default": 100 } }
+        ],
+        "responses": {
+          "200": { "description": "Quote", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Quote" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "operationId": "getStats",
+        "summary": "Pad totals, pad token market and pad token fee status",
+        "description": "Each section is null when its source failed, with a message in `errors`. Rate-limit class: read.",
+        "tags": ["reads"],
+        "responses": {
+          "200": { "description": "Stats", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Stats" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/leaderboards/{board}": {
+      "get": {
+        "operationId": "getLeaderboard",
+        "summary": "Leaderboards (not live yet)",
+        "description": "Returns 501 not_ready until the leaderboard work lands. Rate-limit class: read.",
+        "tags": ["reads"],
+        "parameters": [{ "name": "board", "in": "path", "required": true, "schema": { "type": "string", "enum": ["launchers", "traders", "holders"] } }],
+        "responses": {
+          "400": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "501": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/launch/build": {
+      "post": {
+        "operationId": "buildLaunch",
+        "summary": "Build: launch a coin on pump.fun with fees routed through the splitter",
+        "description": "Unsigned transaction: pump.fun `create_v2` with the vault PDA for the mint as creator (2.00% creator fee, quote wXMR), vault `register_coin` recording the payee, and the 0.01 SOL launch fee to the treasury. Generate the mint keypair yourself and send only its public key. Two signatures: the wallet first, then the mint keypair (check the wallet changed nothing but compute-budget instructions before the mint signs). Metadata is not uploaded by the API: host the metadata JSON and send its `uri`. Refused (422) unless simulation shows a Token-2022 mint, a pump.fun curve with the vault PDA as creator, quote wXMR and a 2.00% fee, and the vault record with the requested payee. Only wXMR launches are live (`quote: wsol` answers 501). Rate-limit class: launch (3 per hour without a key).",
+        "tags": ["builds"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object", "additionalProperties": false, "required": ["wallet", "mint", "name", "symbol", "uri"],
+                "properties": {
+                  "wallet": { "$ref": "#/components/schemas/Address" },
+                  "mint": { "$ref": "#/components/schemas/Address", "description": "Public key of a fresh keypair you generated" },
+                  "name": { "type": "string", "description": "1-32 UTF-8 bytes" },
+                  "symbol": { "type": "string", "pattern": "^[A-Z0-9]{1,10}$" },
+                  "uri": { "type": "string", "pattern": "^(https://|ipfs://)", "maxLength": 200 },
+                  "quote": { "type": "string", "enum": ["wxmr", "wsol"], "default": "wxmr" },
+                  "payee": {
+                    "type": "object", "additionalProperties": false, "required": ["kind"],
+                    "description": "Where the deployer's 0.80% goes. Default: the launching wallet. Kinds not yet available in /params payeeKinds are refused.",
+                    "properties": { "kind": { "type": "string", "enum": ["self", "wallet", "holders", "monero-fund"] }, "address": { "$ref": "#/components/schemas/Address" } }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Unsigned build", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Build" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "415": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "501": { "$ref": "#/components/responses/Error" },
+          "502": { "$ref": "#/components/responses/Error" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/trade/build": {
+      "post": {
+        "operationId": "buildTrade",
+        "summary": "Build: buy or sell a coin, routed through wXMR",
+        "description": "Unsigned Jupiter swap, one per build. Paying or receiving SOL takes two steps (SOL<->wXMR, wXMR<->coin); the response's `next` holds step 2's request body with `amount` set to step 1's minimum output (raise it to what step 1 actually delivered). Refused (422) if the route does not match the request, carries a platform fee, has a minimum below the slippage bound, asks for more compute or priority fee than `computeCaps` allow for trades, calls any program other than Jupiter and wallet-owned token housekeeping, or if simulation shows a spend above `amount`, an output below the minimum, or SOL cost above the cap. Lookup tables are resolved from chain during the check. Rate-limit class: build.",
+        "tags": ["builds"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object", "additionalProperties": false, "required": ["wallet", "mint", "side", "amount"],
+                "properties": {
+                  "wallet": { "$ref": "#/components/schemas/Address" },
+                  "mint": { "$ref": "#/components/schemas/Address" },
+                  "side": { "type": "string", "enum": ["buy", "sell"] },
+                  "pay": { "type": "string", "enum": ["WXMR", "SOL"], "default": "WXMR", "description": "Buy only" },
+                  "receive": { "type": "string", "enum": ["WXMR", "SOL"], "default": "WXMR", "description": "Sell only" },
+                  "amount": { "$ref": "#/components/schemas/BaseUnits", "description": "Base units of this step's input" },
+                  "slippageBps": { "type": "integer", "minimum": 1, "maximum": 300, "default": 100 },
+                  "step": { "type": "integer", "minimum": 1, "maximum": 2, "default": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Unsigned build. Has an extra `next` field: step 2's request body, or null.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Build" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "415": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/keys": {
+      "post": {
+        "operationId": "createKey",
+        "summary": "Create an API key by wallet signature",
+        "description": "Sign the key-management message (see `/params` `apiKeys.message`) with action `create-key`, then POST it. The key is returned once; only its SHA-256 is stored. Up to 5 active keys per wallet. A key only raises rate limits: it cannot move funds or read anything private. Rate-limit class: keys.",
+        "tags": ["keys"],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/SignedRequest" }, { "type": "object", "properties": { "label": { "type": "string", "pattern": "^[\\x20-\\x7e]{1,40}$" } } }] } } } },
+        "responses": {
+          "201": { "description": "New key, shown once", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/ApiKey" }, { "type": "object", "required": ["key", "wallet"], "properties": { "key": { "type": "string", "pattern": "^mcp_[A-Za-z0-9_-]{43}$" }, "wallet": { "$ref": "#/components/schemas/Address" }, "note": { "type": "string" } } }] } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/keys/list": {
+      "post": {
+        "operationId": "listKeys",
+        "summary": "List a wallet's active keys (signed, action list-keys)",
+        "description": "Never returns a key or its hash. Rate-limit class: build.",
+        "tags": ["keys"],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SignedRequest" } } } },
+        "responses": {
+          "200": { "description": "Active keys", "content": { "application/json": { "schema": { "type": "object", "required": ["wallet", "data", "maxPerWallet"], "properties": { "wallet": { "$ref": "#/components/schemas/Address" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/ApiKey" } }, "maxPerWallet": { "type": "integer" } } } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" }
+        }
+      }
+    },
+    "/keys/revoke": {
+      "post": {
+        "operationId": "revokeKey",
+        "summary": "Revoke a key (signed, action \"revoke-key <id>\")",
+        "description": "Takes effect on the next request. Rate-limit class: build.",
+        "tags": ["keys"],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/SignedRequest" }, { "type": "object", "required": ["id"], "properties": { "id": { "type": "string", "pattern": "^[0-9a-f]{16}$" } } }] } } } },
+        "responses": {
+          "200": { "description": "Revoked", "content": { "application/json": { "schema": { "type": "object", "required": ["id", "revokedAt"], "properties": { "id": { "type": "string" }, "revokedAt": { "type": "string", "format": "date-time" } } } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "401": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/claim/build": {
+      "post": {
+        "operationId": "buildClaim",
+        "summary": "Build: collect a pad coin's creator fees and split them",
+        "description": "Unsigned transaction: vault `collect` (pump.fun curve creator vault to the coin PDA, skipped when empty) then vault `distribute` (four-way split to the payee and the config wallets recorded on chain). Anyone may sign and send it; the money never goes to the sender. The sender pays the network fee and rent for any destination token account that does not exist yet. Refused (422) when nothing is waiting, when simulation fails, when simulated payouts differ from the on-chain split, or when SOL cost is above the cap. Fees from a graduated pool cannot be claimed through the vault yet. Rate-limit class: build.",
+        "tags": ["builds"],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "additionalProperties": false, "required": ["wallet", "mint"], "properties": { "wallet": { "$ref": "#/components/schemas/Address" }, "mint": { "$ref": "#/components/schemas/Address" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Unsigned build", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Build" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "413": { "$ref": "#/components/responses/Error" },
+          "415": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/fees/push/build": {
+      "post": {
+        "operationId": "buildFeesPush",
+        "summary": "Build: push the pad token's creator fees to the treasury",
+        "description": "Unsigned pump.fun sweep + distribute for $MONEROCHAN. Refused unless the pad token's fee-sharing config pays 100% to the treasury and a simulation shows the treasury balance going up. The sender only pays the network fee. Rate-limit class: build.",
+        "tags": ["builds"],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "additionalProperties": false, "required": ["wallet"], "properties": { "wallet": { "$ref": "#/components/schemas/Address" } } } } }
+        },
+        "responses": {
+          "200": { "description": "Unsigned build", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Build" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "415": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "502": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Optional API key (mcp_…). Raises rate limits only. Self-serve by wallet signature: POST /keys. A bad or revoked key is 401, never treated as anonymous."
+      }
+    },
+    "x-rateLimitHeaders": {
+      "X-RateLimit-Limit": { "schema": { "type": "string" }, "description": "Requests allowed in this window" },
+      "X-RateLimit-Remaining": { "schema": { "type": "string" }, "description": "Requests left in this window" },
+      "X-RateLimit-Reset": { "schema": { "type": "string" }, "description": "Seconds until the window resets" }
+    },
+    "parameters": {
+      "Mint": { "name": "mint", "in": "path", "required": true, "schema": { "$ref": "#/components/schemas/Address" }, "description": "Coin mint. Quote assets (wXMR, wSOL) are refused." }
+    },
+    "responses": {
+      "Error": {
+        "description": "Request refused",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "RateLimited": {
+        "description": "Rate limit reached",
+        "headers": { "Retry-After": { "schema": { "type": "string" }, "description": "Seconds to wait" } },
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message"],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": ["invalid_param", "unauthorized", "forbidden", "not_found", "method_not_allowed", "payload_too_large", "unsupported_media_type", "refused", "rate_limited", "internal", "not_ready", "upstream", "unavailable"]
+              },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      },
+      "Address": { "type": "string", "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$" },
+      "Market": {
+        "type": "object",
+        "description": "DexScreener pair. USD values are display floats, null when the source has none.",
+        "properties": {
+          "pair": { "$ref": "#/components/schemas/Address" },
+          "venue": { "type": "string" },
+          "quoteMint": { "type": ["string", "null"] },
+          "quoteSymbol": { "type": ["string", "null"] },
+          "priceUsd": { "type": ["number", "null"] },
+          "marketCapUsd": { "type": ["number", "null"] },
+          "liquidityUsd": { "type": ["number", "null"] },
+          "volume24hUsd": { "type": ["number", "null"] },
+          "priceChange24hPct": { "type": ["number", "null"] },
+          "txns24h": { "type": ["integer", "null"] },
+          "createdAt": { "type": ["string", "null"], "format": "date-time" },
+          "url": { "type": ["string", "null"] }
+        }
+      },
+      "CoinSummary": {
+        "type": "object",
+        "required": ["mint", "stage", "curveProgress", "padRegistered", "market"],
+        "properties": {
+          "mint": { "$ref": "#/components/schemas/Address" },
+          "name": { "type": ["string", "null"] },
+          "symbol": { "type": ["string", "null"] },
+          "image": { "type": ["string", "null"] },
+          "stage": { "type": "string", "enum": ["curve", "graduated"] },
+          "curveProgress": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "padRegistered": { "type": ["boolean", "null"] },
+          "market": { "$ref": "#/components/schemas/Market" }
+        }
+      },
+      "CoinList": {
+        "type": "object",
+        "required": ["data", "next", "total", "fetchedAt", "stale", "partial", "sources"],
+        "properties": {
+          "data": { "type": "array", "items": { "$ref": "#/components/schemas/CoinSummary" } },
+          "next": { "type": ["string", "null"] },
+          "total": { "type": "integer" },
+          "fetchedAt": { "type": "string", "format": "date-time" },
+          "stale": { "type": "boolean", "description": "True when the upstream failed and a recent cached list was served" },
+          "partial": { "type": "boolean", "description": "True when chain fields could not be read" },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "CoinDetail": {
+        "type": "object",
+        "required": ["mint", "stage", "quoteMint", "padRegistered", "curve", "vault", "market", "links", "partial", "fetchedAt", "sources"],
+        "properties": {
+          "mint": { "$ref": "#/components/schemas/Address" },
+          "name": { "type": ["string", "null"] },
+          "symbol": { "type": ["string", "null"] },
+          "image": { "type": ["string", "null"] },
+          "stage": { "type": "string", "enum": ["curve", "graduated"] },
+          "quoteMint": { "type": ["string", "null"] },
+          "padRegistered": { "type": ["boolean", "null"] },
+          "curve": {
+            "type": ["object", "null"],
+            "properties": {
+              "address": { "$ref": "#/components/schemas/Address" },
+              "progress": { "type": "number" },
+              "complete": { "type": "boolean" },
+              "creator": { "$ref": "#/components/schemas/Address" },
+              "virtualTokenReserves": { "$ref": "#/components/schemas/BaseUnits" },
+              "virtualQuoteReserves": { "$ref": "#/components/schemas/BaseUnits" },
+              "realTokenReserves": { "$ref": "#/components/schemas/BaseUnits" },
+              "realQuoteReserves": { "$ref": "#/components/schemas/BaseUnits" },
+              "tokenTotalSupply": { "$ref": "#/components/schemas/BaseUnits" }
+            }
+          },
+          "vault": {
+            "type": ["object", "null"],
+            "properties": {
+              "coin": { "$ref": "#/components/schemas/Address" },
+              "payee": { "type": ["string", "null"] },
+              "payeeKind": { "type": ["string", "null"], "enum": ["wallet", "holders", "moneroFund", "unknown", null] }
+            }
+          },
+          "market": { "oneOf": [{ "$ref": "#/components/schemas/Market" }, { "type": "null" }] },
+          "links": { "type": "object" },
+          "partial": { "type": "boolean" },
+          "fetchedAt": { "type": "string", "format": "date-time" },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "Trade": {
+        "type": "object",
+        "required": ["signature", "side", "tokens", "wxmr"],
+        "properties": {
+          "signature": { "type": "string" },
+          "time": { "type": ["string", "null"], "format": "date-time" },
+          "side": { "type": "string", "enum": ["buy", "sell"] },
+          "wallet": { "type": ["string", "null"] },
+          "tokens": { "type": ["string", "null"], "description": "Coin base units (6 decimals)" },
+          "wxmr": { "type": ["string", "null"], "description": "wXMR base units (12 decimals)" },
+          "volumeUsd": { "type": ["number", "null"] }
+        }
+      },
+      "Fees": {
+        "type": "object",
+        "required": ["mint", "quoteMint", "decimals", "state", "claimable", "waiting", "splitEstimate", "accounts", "fetchedAt", "sources"],
+        "properties": {
+          "mint": { "$ref": "#/components/schemas/Address" },
+          "quoteMint": { "$ref": "#/components/schemas/Address" },
+          "decimals": { "type": "integer" },
+          "state": {
+            "type": "string", "enum": ["on_curve", "graduated"],
+            "description": "`on_curve`: curve vault and collected fees can be claimed with POST /claim/build. `graduated`: the curve completed, so pool fees (waiting.pool) cannot be collected through the vault yet and are excluded from `claimable` and `splitEstimate`. Coins that are not pad coins or not wXMR-quoted are refused (404/422) with the reason in the message."
+          },
+          "claimable": { "$ref": "#/components/schemas/BaseUnits", "description": "Claimable now: curve vault + collected" },
+          "waiting": {
+            "type": "object",
+            "description": "Base units of wXMR waiting in pump.fun's curve creator vault, its pool creator vault, and the coin PDA (collected, not yet distributed). total includes pool fees; claimable does not. curve and pool already include unsweptCurve / unsweptPool: creator fees that pump v3 curve trades and pool v2 trades leave on the curve or pool until a permissionless sweep (POST /claim/build puts the curve sweep first).",
+            "required": ["curve", "pool", "collected", "total"],
+            "additionalProperties": { "$ref": "#/components/schemas/BaseUnits" }
+          },
+          "splitEstimate": {
+            "type": "array",
+            "items": { "type": "object", "required": ["bucket", "bps", "amount"], "properties": { "bucket": { "type": "string" }, "bps": { "type": "integer" }, "amount": { "$ref": "#/components/schemas/BaseUnits" } } }
+          },
+          "accounts": { "type": "object", "additionalProperties": { "$ref": "#/components/schemas/Address" } },
+          "note": { "type": "string" },
+          "fetchedAt": { "type": "string", "format": "date-time" },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "QuoteLeg": {
+        "type": "object",
+        "required": ["inputMint", "outputMint", "inAmount", "outAmount", "minOut"],
+        "properties": {
+          "inputMint": { "$ref": "#/components/schemas/Address" },
+          "outputMint": { "$ref": "#/components/schemas/Address" },
+          "inAmount": { "$ref": "#/components/schemas/BaseUnits" },
+          "outAmount": { "$ref": "#/components/schemas/BaseUnits" },
+          "minOut": { "$ref": "#/components/schemas/BaseUnits" },
+          "priceImpactPct": { "type": ["number", "null"] },
+          "venues": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "Quote": {
+        "type": "object",
+        "required": ["mint", "side", "amountIn", "amountOut", "minOutEstimate", "slippageBps", "transactions", "legs", "quotedAt", "sources"],
+        "properties": {
+          "mint": { "$ref": "#/components/schemas/Address" },
+          "side": { "type": "string", "enum": ["buy", "sell"] },
+          "pay": { "type": "string", "enum": ["WXMR", "SOL"] },
+          "receive": { "type": "string", "enum": ["WXMR", "SOL"] },
+          "amountIn": { "$ref": "#/components/schemas/BaseUnits" },
+          "amountOut": { "$ref": "#/components/schemas/BaseUnits" },
+          "minOutEstimate": { "$ref": "#/components/schemas/BaseUnits" },
+          "slippageBps": { "type": "integer" },
+          "transactions": { "type": "integer", "enum": [1, 2] },
+          "legs": { "type": "array", "items": { "$ref": "#/components/schemas/QuoteLeg" } },
+          "quotedAt": { "type": "string", "format": "date-time" },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "SignedRequest": {
+        "type": "object",
+        "required": ["wallet", "timestamp", "nonce", "signature"],
+        "description": "The wallet signs keyMessage(action, wallet, timestamp, nonce) as UTF-8 (the exact text is in /params apiKeys.message). Timestamp within 5 minutes of the server clock; each nonce works once.",
+        "properties": {
+          "wallet": { "$ref": "#/components/schemas/Address" },
+          "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z$" },
+          "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$" },
+          "signature": { "type": "string", "description": "base58 ed25519 signature, 64 bytes" }
+        }
+      },
+      "ApiKey": {
+        "type": "object",
+        "required": ["id", "prefix", "label", "createdAt", "usesSinceRestart", "lastUsedAt"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+          "prefix": { "type": "string" },
+          "label": { "type": ["string", "null"] },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "usesSinceRestart": { "type": "integer" },
+          "lastUsedAt": { "type": ["string", "null"], "format": "date-time" }
+        }
+      },
+      "Build": {
+        "type": "object",
+        "required": ["buildId", "kind", "transactions", "simulation", "expected", "intent", "expiresAt"],
+        "properties": {
+          "buildId": { "type": "string", "description": "HMAC over kind, intent and transaction bytes" },
+          "kind": { "type": "string", "enum": ["launch", "trade", "claim", "feesPush"] },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["transaction", "signers", "lastValidBlockHeight", "size"],
+              "properties": {
+                "transaction": { "type": "string", "contentEncoding": "base64", "description": "v0 VersionedTransaction, signature slots empty" },
+                "signers": { "type": "array", "items": { "$ref": "#/components/schemas/Address" }, "description": "Required signers in slot order" },
+                "lastValidBlockHeight": { "type": "integer" },
+                "size": { "type": "integer" }
+              }
+            }
+          },
+          "simulation": {
+            "type": "object",
+            "required": ["ok"],
+            "properties": { "ok": { "const": true }, "solCostLamports": { "type": ["string", "null"] }, "unitsConsumed": { "type": ["integer", "null"] } }
+          },
+          "expected": { "type": "object", "description": "What the simulation showed, per build kind" },
+          "intent": { "type": "object", "description": "The request, normalized" },
+          "expiresAt": { "type": "string", "format": "date-time", "description": "Rebuild after this; the blockhash expires" }
+        }
+      },
+      "Stats": {
+        "type": "object",
+        "required": ["pad", "padToken", "padFees", "errors", "sources"],
+        "properties": {
+          "pad": {
+            "type": ["object", "null"],
+            "properties": {
+              "coins": { "type": "integer" },
+              "onCurve": { "type": "integer" },
+              "graduated": { "type": "integer" },
+              "padRegistered": { "type": ["integer", "null"] },
+              "volume24hUsd": { "type": "number" },
+              "fetchedAt": { "type": "string", "format": "date-time" },
+              "scope": { "type": "string" }
+            }
+          },
+          "padToken": { "type": ["object", "null"] },
+          "padFees": { "type": ["object", "null"] },
+          "errors": { "type": "object", "additionalProperties": { "type": "string" } },
+          "sources": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "BaseUnits": { "type": "string", "pattern": "^\\d{1,20}$" },
+      "LimitRule": {
+        "type": "object",
+        "required": ["windowSeconds", "anon", "keyed"],
+        "properties": {
+          "windowSeconds": { "type": "integer" },
+          "anon": { "type": "integer" },
+          "keyed": { "type": "integer" }
+        }
+      },
+      "Params": {
+        "type": "object",
+        "required": ["apiVersion", "network", "genesisHash", "programs", "mints", "accounts", "fees", "quoteAssets", "payeeKinds", "launchRules", "trading", "costCaps", "rateLimits", "features"],
+        "properties": {
+          "apiVersion": { "const": "1" },
+          "network": { "const": "mainnet-beta" },
+          "genesisHash": { "type": "string" },
+          "programs": {
+            "type": "object",
+            "required": ["pump", "pumpAmm", "pumpFees", "vault", "jupiter", "system", "computeBudget", "token", "token2022", "associatedToken"],
+            "additionalProperties": { "$ref": "#/components/schemas/Address" }
+          },
+          "mints": {
+            "type": "object",
+            "required": ["wxmr", "wsol", "padToken"],
+            "additionalProperties": {
+              "type": "object",
+              "required": ["mint", "decimals"],
+              "properties": { "mint": { "$ref": "#/components/schemas/Address" }, "decimals": { "type": "integer" }, "symbol": { "type": "string" } }
+            }
+          },
+          "accounts": {
+            "type": "object",
+            "required": ["treasury", "vaultConfig"],
+            "properties": { "treasury": { "$ref": "#/components/schemas/Address" }, "vaultConfig": { "$ref": "#/components/schemas/Address" } }
+          },
+          "fees": {
+            "type": "object",
+            "required": ["creatorFeeBps", "maxCreatorFeeBps", "split", "rules", "launchFeeLamports"],
+            "properties": {
+              "creatorFeeBps": { "type": "integer" },
+              "maxCreatorFeeBps": { "type": "integer" },
+              "split": {
+                "type": "array",
+                "items": { "type": "object", "required": ["bucket", "bps"], "properties": { "bucket": { "type": "string" }, "bps": { "type": "integer" } } }
+              },
+              "rules": { "type": "object" },
+              "launchFeeLamports": { "$ref": "#/components/schemas/BaseUnits" }
+            }
+          },
+          "quoteAssets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "symbol", "mint", "decimals", "available"],
+              "properties": { "id": { "type": "string" }, "symbol": { "type": "string" }, "mint": { "$ref": "#/components/schemas/Address" }, "decimals": { "type": "integer" }, "available": { "type": "boolean" } }
+            }
+          },
+          "payeeKinds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "permanent", "needsAddress", "available"],
+              "properties": { "id": { "type": "string" }, "permanent": { "type": "boolean" }, "needsAddress": { "type": "boolean" }, "available": { "type": "boolean" } }
+            }
+          },
+          "launchRules": {
+            "type": "object",
+            "required": ["nameMaxBytes", "symbolPattern", "descriptionMaxChars"],
+            "properties": { "nameMaxBytes": { "type": "integer" }, "symbolPattern": { "type": "string" }, "descriptionMaxChars": { "type": "integer" } }
+          },
+          "trading": {
+            "type": "object",
+            "required": ["maxSlippageBps"],
+            "properties": { "maxSlippageBps": { "type": "integer" } }
+          },
+          "computeCaps": {
+            "type": "object",
+            "description": "Every build's compute unit limit and price are at or below these",
+            "properties": { "maxUnitLimit": { "type": "integer" }, "maxMicroLamportsPerUnit": { "type": "integer" } }
+          },
+          "tradeComputeCaps": {
+            "type": "object",
+            "description": "Caps for trade builds, whose compute budget is set by the router",
+            "properties": { "maxUnitLimit": { "type": "integer" }, "maxMicroLamportsPerUnit": { "type": "integer" }, "maxPriorityLamports": { "type": "integer" } }
+          },
+          "costCaps": {
+            "type": "object",
+            "required": ["swapOverheadLamports", "legLamports", "launchExtraLamports"],
+            "additionalProperties": { "$ref": "#/components/schemas/BaseUnits" }
+          },
+          "rateLimits": {
+            "type": "object",
+            "required": ["read", "quote", "build", "keys"],
+            "additionalProperties": { "$ref": "#/components/schemas/LimitRule" }
+          },
+          "features": {
+            "type": "object",
+            "description": "Which parts of v1 are live. Values: live, partial, not_ready, none. `apiEnabled` is false until the deployment sets API_V1_ENABLED=1.",
+            "additionalProperties": { "type": ["string", "boolean"], "enum": ["live", "partial", "not_ready", "none", true, false] }
+          }
+        }
+      }
+    }
+  }
+}

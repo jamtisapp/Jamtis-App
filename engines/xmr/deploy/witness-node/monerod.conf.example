@@ -1,0 +1,21 @@
+# Independent mainnet witness. Replace PRIVATE_OVERLAY_IP before installation.
+data-dir=/var/lib/xmrpad-witness
+prune-blockchain=1
+db-sync-mode=safe
+log-file=/var/lib/xmrpad-witness/monerod.log
+log-level=0
+
+# P2P remains public so this node has an independent peer view.
+p2p-bind-ip=0.0.0.0
+p2p-bind-port=18080
+
+# RPC is private-overlay only and restricted. Provider firewall must also deny
+# TCP 18089 from every source except the book host's private overlay address.
+rpc-bind-ip=PRIVATE_OVERLAY_IP
+rpc-bind-port=18089
+restricted-rpc=1
+confirm-external-bind=1
+no-igd=1
+
+# Never configure the primary node as an exclusive peer. Independence is the
+# point of this host.

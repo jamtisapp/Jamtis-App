@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.preview/
+screenshots/
+logs/
+.impeccable/
+dist/
+
+# Rust build output. Holds target/deploy/mcp_vault-keypair.json, the program's
+# secret key, so it must never be committed.
+target/
+
+# Full-size gacha art originals (about 2.7 MB each). Ship optimized WebP instead.
+assets/gacha/**/*.jpg
+
+# Claimed pulls (Monerochan Pulls). Server state, never committed.
+.data/

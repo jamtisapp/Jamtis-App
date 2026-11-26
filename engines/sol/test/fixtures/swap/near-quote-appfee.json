@@ -1,0 +1,85 @@
+{
+ "recordedAt": "2026-11-08T21:45:34.262Z",
+ "note": "Recorded live from 1click.chaindefuser.com with dry: true (no deposit address opened). Keyless.",
+ "now": 1794174000000,
+ "tape": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/v0/quote",
+    "body": {
+     "dry": true,
+     "swapType": "EXACT_INPUT",
+     "slippageTolerance": 100,
+     "originAsset": "nep141:sol.omft.near",
+     "depositType": "ORIGIN_CHAIN",
+     "destinationAsset": "nep141:zec.omft.near",
+     "amount": "2500000000",
+     "refundTo": "1nc1nerator11111111111111111111111111111111",
+     "refundType": "ORIGIN_CHAIN",
+     "recipient": "t1Hsc1LR8yKnbbe3twRp88p6vFfC5t7DLbs",
+     "recipientType": "DESTINATION_CHAIN",
+     "deadline": "2026-11-08T23:40:00.000Z",
+     "quoteWaitingTimeMs": 3000,
+     "referral": "jamtis",
+     "appFees": [
+      {
+       "recipient": "jamtis.near",
+       "fee": 50
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 201,
+    "json": {
+     "quote": {
+      "amountIn": "2500000000",
+      "amountInFormatted": "2.5",
+      "amountInUsd": "222.250000000000",
+      "minAmountIn": "2500000000",
+      "amountOut": "18122784",
+      "amountOutFormatted": "0.18122784",
+      "amountOutUsd": "221.020036828800",
+      "minAmountOut": "17941556",
+      "timeEstimate": 135,
+      "refundFee": "112486",
+      "withdrawFee": "32000"
+     },
+     "quoteRequest": {
+      "dry": true,
+      "depositMode": "SIMPLE",
+      "swapType": "EXACT_INPUT",
+      "slippageTolerance": 100,
+      "originAsset": "nep141:sol.omft.near",
+      "depositType": "ORIGIN_CHAIN",
+      "destinationAsset": "nep141:zec.omft.near",
+      "amount": "2500000000",
+      "refundTo": "1nc1nerator11111111111111111111111111111111",
+      "refundType": "ORIGIN_CHAIN",
+      "recipient": "t1Hsc1LR8yKnbbe3twRp88p6vFfC5t7DLbs",
+      "recipientType": "DESTINATION_CHAIN",
+      "deadline": "2026-11-08T23:40:00.000Z",
+      "confidentiality": "public",
+      "referral": "jamtis",
+      "quoteWaitingTimeMs": 3000,
+      "appFees": [
+       {
+        "recipient": "jamtis.near",
+        "fee": 25
+       },
+       {
+        "recipient": "5880ad2b362620fadf759cbceb1cd5737ce8c6ed7fb8e9942881e6731f9247dd",
+        "fee": 25
+       }
+      ],
+      "insured": false
+     },
+     "signature": "ed25519:3Lqmwq4DkG4HBjdWdF67Xn65zmuZtg7dLLHmHYUSLkaEKvdfZnJcBqSYoVfwBurwNqyphGfWUNjJXF5GmPAycMKF",
+     "timestamp": "2026-11-08T21:45:29.949Z",
+     "correlationId": "0ae5b8f9-0f44-4edc-a81f-a2f3e60edade"
+    }
+   }
+  }
+ ]
+}

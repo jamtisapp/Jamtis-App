@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<title>Trade · jamtis</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/trade.css">
+<script src="js/boot.js"></script>
+</head>
+<body data-m="xmr">
+<a class="skip" href="#main">Skip to trading</a>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="jamtis home"><img src="mark.svg" alt="" width="26" height="26">jamtis</a>
+  <nav class="tabs" aria-label="App"><a href="app.html#markets">Markets</a><a href="terminal.html" id="nav-terminal" aria-current="page">Terminal</a><a href="app.html#launch">Launch</a><a href="app.html#swap">Swap</a><a href="app.html#portfolio">Portfolio</a><a href="app.html#proof">Proof</a></nav>
+  <div class="grow"></div><button class="btn primary sm" id="connect">Connect</button>
+</header>
+<main id="main" tabindex="-1">
+  <div class="token-head"><a class="back btn ghost sm" id="back" href="terminal.html">← Terminal</a><span class="token-art" id="art" aria-hidden="true"></span><div class="identity"><h1 id="name">Loading token…</h1><p id="symbol">Reading this market</p></div><a id="explorer" class="btn ghost sm" target="_blank" rel="noopener noreferrer" hidden>Solscan ↗</a></div>
+  <p class="notice" id="status" role="status">Loading market data…</p>
+  <div class="trade-grid" id="workspace" hidden>
+    <section class="chart-panel" aria-label="Token chart">
+      <div class="chart-head"><h2>Price chart</h2><a id="dex-link" target="_blank" rel="noopener noreferrer">Open DexScreener ↗</a></div>
+      <div class="chart-state" id="chart-state" role="status"><p id="chart-message">Finding this token's chart…</p><button class="btn ghost sm" id="chart-retry" hidden>Retry chart</button></div>
+      <iframe id="dex-chart" title="Token price chart on DexScreener" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
+      <p class="chart-note">Charts depend on DexScreener coverage. If this market is not indexed or the embed is blocked, use the link above.</p>
+    </section>
+    <aside class="trade-panel" aria-label="Trade token">
+      <div class="price"><span class="eyebrow">Token price</span><strong id="price">—</strong><span id="change">—</span></div>
+      <dl class="market-stats"><div><dt>Market cap</dt><dd id="mcap">—</dd></div><div><dt>Liquidity</dt><dd id="liquidity">—</dd></div><div><dt>Volume · 24h</dt><dd id="volume">—</dd></div><div><dt>Holders</dt><dd id="holders">—</dd></div></dl>
+      <form id="trade-form">
+        <div class="sides" role="group" aria-label="Trade side"><button type="button" data-side="buy" aria-pressed="true">Buy</button><button type="button" data-side="sell" aria-pressed="false">Sell</button></div>
+        <label for="amount" id="amount-label">Amount in SOL</label><div class="amount"><input id="amount" inputmode="decimal" autocomplete="off" required value="0.1" aria-describedby="trade-error"><span id="amount-unit">SOL</span></div>
+        <div class="presets" id="amount-presets"><button type="button" data-amount="0.05">0.05</button><button type="button" data-amount="0.1">0.1</button><button type="button" data-amount="0.25">0.25</button><button type="button" data-amount="0.5">0.5</button></div>
+        <div class="route"><span class="eyebrow">Trade route</span><p id="route"></p><small>Two separate wallet approvals. Venue, conversion and network fees are shown in the review.</small></div>
+        <p class="trade-error" id="trade-error" role="alert" hidden></p>
+        <button class="btn primary review" id="review" type="submit">Review buy</button>
+        <p class="disclosure">Trades are public on Solana. Nothing is signed until you approve it in your wallet.</p>
+      </form>
+    </aside>
+  </div>
+  <button class="btn ghost" id="retry" hidden>Retry market data</button>
+</main>
+<p id="toast" class="toast" role="status" hidden></p>
+<script type="module" src="js/trade.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "jamtis",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix engines/sol start",
+    "build": "npm --prefix engines/sol run build",
+    "test": "npm --prefix engines/sol test"
+  },
+  "engines": { "node": ">=24" }
+}

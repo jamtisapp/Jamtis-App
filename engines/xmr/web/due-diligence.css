@@ -1,0 +1,13 @@
+.dd-page { max-width: 980px; }
+.dd-hero { padding: 28px 0 12px; }
+.dd-hero > p:first-child { margin: 0 0 8px; color: var(--accent); font: 750 13px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.dd-hero h1 { margin: 0; color: #fff; font: 800 clamp(36px, 6vw, 62px)/1.02 'Trebuchet MS', var(--sans); letter-spacing: -.035em; }
+.dd-hero h1 + p { max-width: 70ch; color: var(--dim); font-size: 17px; line-height: 1.6; }
+.dd-state, .dd-section { margin-top: 18px; padding: clamp(20px, 4vw, 34px); border-radius: 18px; background: var(--panel); }
+.dd-state { border: 1px solid #69491d; background: #21190e; }
+.dd-state h2, .dd-section h2 { margin: 0 0 14px; color: #fff; font: 800 24px/1.2 'Trebuchet MS', var(--sans); }
+.dd-section p, .dd-section li, .dd-state li { max-width: 76ch; line-height: 1.65; }
+.dd-section a, .dd-state a { color: var(--accent); overflow-wrap: anywhere; }
+.dd-section strong { color: #fff; }
+.dd-footer { margin: 28px 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+@media (max-width: 760px) { .dd-hero { padding-top: 12px; } .dd-state, .dd-section { padding: 18px; border-radius: 14px; } }

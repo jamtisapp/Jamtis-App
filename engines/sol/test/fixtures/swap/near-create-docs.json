@@ -1,0 +1,7 @@
+{
+ "note": "NEAR Intents non-dry quote and status, shaped from the 1Click OpenAPI 0.1.10 (QuoteResponse, GetExecutionStatusResponse). NOT recorded live on purpose: a non-dry quote opens a real deposit address. Amounts copied from the recorded near-quote-appfee.json.",
+ "quote": { "quote": { "depositAddress": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi", "amountIn": "2500000000", "amountInFormatted": "2.5", "amountInUsd": "222.25", "minAmountIn": "2500000000", "amountOut": "18122784", "amountOutFormatted": "0.18122784", "amountOutUsd": "221.02", "minAmountOut": "17941556", "deadline": "2026-11-08T23:40:00.000Z", "timeWhenInactive": "2026-11-08T23:40:00.000Z", "timeEstimate": 135, "refundFee": "112486", "withdrawFee": "32000" },
+  "quoteRequest": { "dry": false, "swapType": "EXACT_INPUT", "originAsset": "nep141:sol.omft.near", "destinationAsset": "nep141:zec.omft.near", "amount": "2500000000", "refundTo": "$REFUND", "recipient": "$DEST", "confidentiality": "public", "appFees": [{ "recipient": "5880ad2b362620fadf759cbceb1cd5737ce8c6ed7fb8e9942881e6731f9247dd", "fee": 20 }] },
+  "signature": "ed25519:fixture", "timestamp": "2026-11-08T21:46:00.000Z", "correlationId": "fixture" },
+ "status": { "correlationId": "fixture", "status": "SUCCESS", "updatedAt": "2026-11-08T22:00:00.000Z", "quoteResponse": {}, "swapDetails": { "intentHashes": [], "nearTxHashes": [], "amountOut": "18100000", "originChainTxHashes": [{ "hash": "in", "explorerUrl": "" }], "destinationChainTxHashes": [{ "hash": "zecpayout", "explorerUrl": "" }] } }
+}

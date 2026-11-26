@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Positions — jamtis</title>
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/positions.css" />
+<link rel="stylesheet" href="/fee-panel.css" />
+</head>
+<body class="positions-page">
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Your positions are read with the keys in this browser, from this site only.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/wallet.html">Wallet</a>
+      <a href="/positions.html" aria-current="page">Positions</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <section class="pz-intro" aria-labelledby="portfoliohead">
+    <h2 id="portfoliohead">Portfolio</h2>
+    <p class="pz-freshness" id="portfoliofreshness" hidden>Reading current portfolio state…</p>
+    <p class="status" id="portfoliostatus" role="status" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="tokenhead" aria-busy="true" id="tokenpanel">
+    <div class="xp-head">
+      <div>
+        <h2 id="tokenhead">Your coins</h2>
+        <small id="tokensummary">Reading unspent notes…</small>
+      </div>
+    </div>
+    <ul class="pz-list" id="tokens"><li class="empty">Loading…</li></ul>
+    <button class="btn pz-more" id="tokensmore" type="button" hidden>Show more holdings</button>
+  </section>
+
+  <section class="panel pz-claim" aria-labelledby="claimhead">
+    <h2 id="claimhead">Claimable earnings</h2>
+    <p class="pz-total"><span id="total">…</span> <span class="pz-unit">XMR</span></p>
+    <p class="pz-sub" id="totalsub">Reading your keys…</p>
+    <p class="pz-empty-action" id="claimempty" hidden><a id="claimemptylink" href="/markets.html">Browse coins</a></p>
+
+    <div class="pz-payout" id="payoutbox">
+      <strong>Claims go to your jamtis balance</strong>
+      <p class="small muted">Claim here, then trade or withdraw from Wallet. You never paste a separate payout address on this page.</p>
+      <a href="/wallet.html">Open Wallet</a>
+    </div>
+
+    <div id="claimactions">
+      <button class="primary pz-claimall" id="claimall" type="button" disabled aria-describedby="claimhint">Claim all</button>
+      <p class="small muted" id="claimhint" hidden></p>
+    </div>
+    <p class="status" id="claimstatus" role="status" hidden></p>
+
+    <details class="pz-items" id="itemsbox">
+      <summary id="itemssum">What gets claimed</summary>
+      <ul class="pz-list" id="items"></ul>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="poolhead">
+    <div class="xp-head">
+      <div>
+        <h2 id="poolhead">Pool positions</h2>
+        <small>Every pool your keys are in, valued at the pool right now.</small>
+      </div>
+    </div>
+    <ul class="pz-list" id="pools"><li class="empty">Loading…</li></ul>
+    <p class="warnbox" id="ilwarn" hidden>
+      Pool positions can lose value against just holding. When one side's price moves, the pool sells the side that went up
+      and keeps more of the side that went down, so what you take out can be worth less than what you put in. This is called
+      impermanent loss.
+    </p>
+  </section>
+
+  <section class="panel" aria-labelledby="nfthead" id="nftpanel" hidden>
+    <div class="xp-head">
+      <div>
+        <h2 id="nfthead">Liquid NFTs</h2>
+        <small>Backing is locked to each NFT forever. Nobody can withdraw it.</small>
+      </div>
+    </div>
+    <ul class="pz-list" id="nfts"><li class="empty">Loading…</li></ul>
+  </section>
+
+  <footer class="small">
+    <p>Amounts are what is owed now and what was earned in the past. Nothing here is a forecast.</p>
+  </footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/positions.js"></script>
+</body>
+</html>

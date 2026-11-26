@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="chat.page.title">Chat room — jamtis · Solana</title>
+<meta name="description" content="The global jamtis · Solana chat room. Anyone can read; signing in with a wallet lets you post. No links, no contract addresses." data-i18n-attr="content:chat.page.desc">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<link rel="stylesheet" href="css/social.css">
+<link rel="stylesheet" href="css/xp.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Chat room — jamtis · Solana">
+<meta name="twitter:card" content="summary">
+<style>
+  /* Phone-sized tap targets and readable small text on top of css/xp.css. */
+  .chat__act,.chat__emo{min-height:44px;min-width:44px}
+  .chat__live,.chat__lvl,.chat__act{font-size:12px}
+  .chat__mod{border-top:1px solid var(--lp-line);padding:4px 16px 14px}
+  .chat__modbox summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:13px}
+  .chat__modbox h3{font-size:13px;margin:12px 0 4px}
+  .chat__modlist{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:8px}
+  .chat__modlist li{border:1px solid var(--lp-line);border-radius:10px;padding:8px 10px}
+  .chat-off{display:grid;gap:12px;padding:28px 18px;text-align:center}
+  .chat-off h2{margin:0;font-size:18px}
+  .chat-off p{margin:0;color:var(--lp-muted);font-size:14px;line-height:1.55}
+  .chat-off a{justify-self:center;min-height:44px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+
+<header data-topbar></header>
+
+<main class="lp-page p-page xp-page">
+  <section class="p-head">
+    <h1 class="p-title" data-i18n="chat.page.h1">The chat room</h1>
+    <p class="p-lede" data-i18n="chat.page.lede">One room for the whole pad. Each coin also has its own room on its page. Links and contract addresses are not allowed here, and paid-promotion pitches are held for a moderator before anyone sees them.</p>
+  </section>
+
+  <section class="panel" data-chat aria-label="Global chat" data-i18n-attr="aria-label:chat.page.label">
+    <p class="chat__empty" data-i18n="chat.loading">Loading…</p>
+  </section>
+
+  <section class="p-foot" data-rules>
+    <h2 data-i18n="chat.page.rulesTitle">House rules</h2>
+    <p data-i18n="chat.page.rules">Five messages, then one every two seconds. No links, no addresses in this room, no promotion. Your first message of the day earns a few XP, once a day and never per message. XP is cosmetic: it has no cash value and never turns into a token. Moderators can remove a message; a removed message stays as a placeholder so the conversation does not shift.</p>
+  </section>
+</main>
+
+<footer data-foot></footer>
+
+<script type="module">
+  import { el, mountChrome } from "./js/app.js";
+  import { t } from "./js/i18n.js";
+  import { mountChat, socialEnabled } from "./js/chat.js";
+  mountChrome("chat.html");
+  const host = document.querySelector("[data-chat]");
+  if (await socialEnabled()) {
+    mountChat(host, { room: "global", title: t("chat.page.roomTitle") });
+  } else {
+    document.querySelector("[data-rules]")?.remove();
+    document.querySelector(".p-lede")?.remove();
+    host.replaceChildren(el("div", { class: "chat-off" },
+      el("h2", {}, t("chat.off.title")),
+      el("p", {}, t("chat.off.body")),
+      el("a", { class: "lp-button lp-button-soft", href: "index.html" }, t("chat.off.home"))));
+  }
+</script>
+</body>
+</html>

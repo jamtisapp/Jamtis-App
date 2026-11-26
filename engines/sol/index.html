@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="home.title">Explore coins — jamtis · Solana</title>
+<meta name="description" content="Explore wXMR markets and build a coin draft. Private by default. Provable on demand." data-i18n-attr="content:home.desc">
+<meta name="theme-color" content="#000000"><link rel="icon" href="assets/jamtis/mark.svg" type="image/svg+xml">
+<script src="js/lang-boot.js"></script>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/launchpad.css" data-lp-style><link rel="stylesheet" href="css/jamtis.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamtis · Solana">
+<meta property="og:title" content="Explore coins — jamtis · Solana">
+<meta property="og:description" content="Explore wXMR markets and build a coin draft. Private by default. Provable on demand.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Explore coins — jamtis · Solana">
+<meta name="twitter:description" content="Explore wXMR markets and build a coin draft. Private by default. Provable on demand.">
+</head>
+<body>
+<!-- THESIS: A coin-discovery lobby, not a brochure. OWN-WORLD: jet-black trading surfaces, a dark jamtis welcome card, orange actions and real token art. STORY: explore a coin, get wXMR, or create a draft. FIRST VIEWPORT: persistent app navigation, wallet control, compact mascot welcome, ranked markets and readable coin cards. FORM: user-pinned launchpad convention from Pump, BaseStonk and StonkFun screenshots. FINISH: verify mobile and desktop and retain explicit preview boundaries. -->
+<header data-topbar></header>
+<main class="lp-page">
+  <p class="lp-statsbar" id="statsbar" role="status" data-i18n="home.loadingTotals">Loading market totals…</p>
+  <section class="lp-welcome" aria-labelledby="welcome-title">
+    <div class="lp-welcome-copy">
+      <h1 id="welcome-title" data-i18n-html="home.h1">Find a coin.<br>Make your move.</h1>
+      <p data-i18n-html="home.lead">Coins paired with wXMR. Pick one to trade.<span class="lp-welcome-createcopy"><br>Have an idea of your own? Create a coin draft.</span></p>
+      <div class="lp-welcome-actions"><a class="lp-button lp-button-dark" href="#markets" data-i18n="home.buy">Buy coins</a><a class="lp-button lp-button-text" href="plant.html" data-i18n="nav.create">Create a coin</a></div>
+    </div>
+  </section>
+
+  <div class="lp-market-layout">
+    <div class="lp-market-main">
+      <section class="lp-spot" id="pad-spot" aria-label="The pad token" data-i18n-attr="aria-label:spot.kicker" hidden></section>
+      <section class="lp-shelf" aria-labelledby="pools-title">
+        <div class="lp-section-heading"><div><h2 id="pools-title" data-i18n="home.tab.pools">In the pools</h2><small data-i18n="home.pools.sub">Coins trading in their own wXMR pool. Graduated from Pump, or listed on Raydium and Meteora.</small></div><button type="button" class="lp-seeall" data-jump="pools" data-i18n="home.seeAll">See all</button></div>
+        <div class="lp-tiles" id="pools" aria-busy="true"><div class="lp-loading"></div><div class="lp-loading"></div><div class="lp-loading"></div></div>
+      </section>
+      <section class="lp-shelf" aria-labelledby="soon-title">
+        <div class="lp-section-heading"><div><h2 id="soon-title" data-i18n="home.soon.title">About to graduate</h2><small data-i18n="home.soon.sub">Closest to finishing the Pump bonding curve, read from the curve itself.</small></div><button type="button" class="lp-seeall" data-jump="curve" data-i18n="home.seeAll">See all</button></div>
+        <div class="lp-tiles" id="soon" aria-busy="true"><div class="lp-loading"></div><div class="lp-loading"></div><div class="lp-loading"></div></div>
+      </section>
+      <section id="markets" aria-labelledby="markets-title">
+        <div class="lp-section-heading"><h2 id="markets-title" data-i18n="nav.explore">Explore</h2><span class="lp-status" id="market-status" role="status" data-i18n="home.loadingMarkets">Loading markets</span></div>
+        <div class="lp-origin" role="group" aria-label="Which coins" data-i18n-attr="aria-label:home.origin.label">
+          <button type="button" data-origin="ecosystem" aria-pressed="true" data-i18n="home.origin.eco">Monero ecosystem</button>
+          <button type="button" data-origin="ours" aria-pressed="false" data-i18n="home.origin.ours">Launched here</button>
+        </div>
+        <p class="lp-origin-note" id="origin-note" data-i18n="home.origin.noteEco">Every Solana coin traded against wXMR, wherever it launched. Not launches from this pad.</p>
+        <div class="lp-tabs lp-explore-tabs" role="group" aria-label="Explore" data-i18n-attr="aria-label:nav.explore">
+          <button class="lp-tab" data-filter="trending" aria-pressed="true" data-i18n="home.tab.trending">Trending</button>
+          <button class="lp-tab" data-filter="newest" aria-pressed="false" data-i18n="home.tab.newest">Newest</button>
+          <button class="lp-tab" data-filter="curve" aria-pressed="false" data-i18n="home.tab.curve">On the curve</button>
+          <button class="lp-tab" data-filter="pools" aria-pressed="false" data-i18n="home.tab.pools">In the pools</button>
+          <button class="lp-tab" data-filter="volume" aria-pressed="false" data-i18n="home.tab.volume">Top volume</button>
+          <button class="lp-tab" data-filter="watchlist" aria-pressed="false" data-i18n="nav.watchlist">Watchlist</button>
+        </div>
+        <div class="lp-market-controls">
+          <label class="lp-sort"><span data-i18n="sort.label">Sort</span> <select id="sort"><option value="trending" data-i18n="home.tab.trending">Trending</option><option value="volume" data-i18n="sort.volume">Volume</option><option value="newest" data-i18n="home.tab.newest">Newest</option><option value="oldest" data-i18n="sort.oldest">Oldest</option></select></label>
+          <div class="lp-window" role="group" aria-label="Volume window" data-i18n-attr="aria-label:home.window">
+            <button type="button" data-window="1h" aria-pressed="false">1h</button>
+            <button type="button" data-window="6h" aria-pressed="false">6h</button>
+            <button type="button" data-window="24h" aria-pressed="true">24h</button>
+          </div>
+        </div>
+        <div class="lp-coins" id="market-grid" aria-busy="true"><div class="lp-loading"></div><div class="lp-loading"></div><div class="lp-loading"></div></div>
+        <p class="lp-source-line" id="source-note" data-i18n="home.sourceNote">External market data from DexScreener. These are not launches from this project.</p>
+      </section>
+    </div>
+    <aside class="lp-right" aria-label="Getting started and activity" data-i18n-attr="aria-label:home.rightLabel">
+      <section class="lp-start-card"><h2 data-i18n="home.start.title">Start with SOL.</h2><p data-i18n="home.start.body">Enter SOL to spend. We route through wXMR before buying your coin. Keep extra SOL for network fees.</p><button class="lp-button lp-button-primary" data-fund data-i18n="home.start.button">Swap SOL to wXMR</button></section>
+      <section class="lp-activity"><div class="lp-activity-title"><h2 data-i18n="home.justListed">Just listed</h2><span data-i18n="home.newestPairs">Newest wXMR pairs</span></div><div id="newest"><p class="lp-subtle" style="padding:18px" data-i18n="ui.loading">Loading…</p></div></section>
+      <section class="lp-activity"><div class="lp-activity-title"><h2 data-i18n="home.activity">Market activity</h2><span id="activity-state" data-i18n="home.activityLoading">Loading</span></div><div id="activity"><p class="lp-subtle" style="padding:18px" data-i18n="home.fetchingTrades">Fetching recent trades…</p></div></section>
+    </aside>
+  </div>
+</main>
+<footer data-foot></footer>
+<script type="module" src="js/lobby.js"></script>
+</body></html>

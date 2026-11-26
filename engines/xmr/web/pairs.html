@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Coin pairs - jamtis</title>
+<meta name="description" content="Pools that trade one graduated coin directly for another, with route quotes and the risks in plain words." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+<link rel="stylesheet" href="/fee-panel.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Markets</a>
+      <a href="/pairs.html" aria-current="page">Pairs</a>
+      <a href="/wallet.html">Wallet</a>
+      <a href="/reserves.html">Reserves</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <main class="doc">
+    <section class="panel">
+      <h2 style="margin-top:0">Coin pairs</h2>
+      <p>
+        A pair trades one graduated coin straight for another. It holds <strong>units of the two coins only,
+        never XMR</strong>: every piconero stays in each coin's own pool. A swap pays the coin you
+        <strong>sell</strong> its own platform fee and creator fee and, on pairs opened since 18 Oct, an LP fee
+        that stays in the pair. Everything together is never more than 5% (6% on pairs opened before 29 Oct 2026, which keep the ceiling they locked).
+      </p>
+      <div id="state" aria-live="polite"><p class="muted">Loading pairs…</p></div>
+    </section>
+
+    <section class="panel" id="listpanel" hidden>
+      <h2 style="margin-top:0">Pairs</h2>
+      <div style="overflow-x:auto"><table id="pairs"><thead><tr>
+        <th scope="col">Pair</th><th scope="col">Reserves</th><th scope="col">Price</th><th scope="col">State</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="panel" id="feespanel" hidden aria-labelledby="feeshead">
+      <h2 style="margin-top:0" id="feeshead">Fees per pair</h2>
+      <p class="muted">What a swap pays in each pair, who gets each part, and the pair's fee ceiling. Locked when the pair was created.</p>
+      <div id="pairfees"></div>
+    </section>
+
+    <section class="panel" id="quotepanel" hidden>
+      <h2 style="margin-top:0">Quote a route</h2>
+      <p class="muted">Pick up to three coins. With XMR in, the first coin is bought in its XMR pool and each next coin through a pair.</p>
+      <form id="quote">
+        <label>Coins, in order
+          <span style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <select name="c1" required></select><select name="c2"></select><select name="c3"></select>
+          </span>
+        </label>
+        <label>XMR in <input name="xmr" inputmode="decimal" placeholder="0.5" required /></label>
+        <div class="buttons"><button type="submit">Quote</button></div>
+      </form>
+      <div id="quoteout" aria-live="polite"></div>
+      <p class="muted">
+        Placing a route, a swap or a deposit is a signed order like a buy. This page only prices them; the
+        signed operations are documented with the book.
+      </p>
+    </section>
+
+    <section class="panel" id="ilpanel" hidden>
+      <h2 style="margin-top:0">Before you provide liquidity</h2>
+      <p><strong>Two volatile coins, two ways to lose.</strong> A pair holds two prices that both move against XMR
+        and against each other. When one coin rises relative to the other, the pool sells the riser and buys the
+        faller, so you get back <strong>more of the coin that fell and less of the one that rose</strong>.
+        That is impermanent loss. It is larger and more likely than in a pool against XMR: if either coin halves
+        or doubles against the other, you can end up worth noticeably less than if you had just held both.</p>
+      <p><strong>The LP fee stays in the pair.</strong> On a pair opened since 18 Oct every swap leaves an LP fee in the
+        pool (a base fee plus a part that rises after large price moves and falls back over blocks), so each share
+        redeems for more. It depends on how much is swapped and can be far smaller than the loss above; nothing
+        guarantees it covers it. Older pairs keep the terms they were opened with, some with no LP fee. You get
+        back your share of whatever the pool holds when you withdraw, in units of both coins, never XMR.</p>
+      <p>Withdrawals stay open if an operator freezes a coin, and wait while a chain reorganisation is reviewed.</p>
+    </section>
+  </main>
+
+  <footer class="small"><p>Data from <a href="/api/pairs">/api/pairs</a> and <a href="/api/pair/quote">/api/pair/quote</a>.</p></footer>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/pairs.js"></script>
+</body>
+</html>

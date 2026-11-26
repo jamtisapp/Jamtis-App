@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
+<script src="/js/boot.js"></script>
+<title>Rules — jamtis</title>
+<meta name="description" content="The signed rules this book runs under: fees, confirmations, caps, custody, and how changes are announced before they apply." />
+<link rel="icon" href="/assets/jamtis-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/shell.css" />
+</head>
+<body>
+<div role="region" aria-label="JavaScript information"><noscript><div class="xp-noscript"><strong>jamtis needs JavaScript for this page.</strong> Live coins and order signing run in your browser, from this site only; nothing loads from anywhere else. In Tor Browser, the Standard and Safer levels work; Safest turns JavaScript off.</div></noscript></div>
+<div class="wrap">
+  <header class="top">
+    <h1><a href="/">jamtis</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/markets.html">Coins</a>
+      <a href="/create.html">Create</a>
+      <a href="/wallet.html">Wallet</a>
+      <a href="/faucet.html">Faucet</a>
+      <a href="/reserves.html">Reserves</a>
+      <a href="/rules" aria-current="page">Rules</a>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+
+  <main class="doc">
+    <section class="panel">
+      <h2 style="margin-top:0">The rules</h2>
+      <p>
+        Every number your money depends on, signed by the operator key and numbered. A change that makes
+        things <strong>cost more or riskier</strong> for you is announced here first and waits out a notice
+        period before it applies, so you can leave under the old rules. A change that only protects you
+        applies at once.
+      </p>
+      <p class="muted">
+        Raw, signed document: <a href="/rules.json">/rules.json</a>. Check it yourself: download
+        <a href="/verify.mjs" download="verify.mjs">verify.mjs</a> (one file, no dependencies, read it first),
+        then run <code>node verify.mjs rules <span id="origin"></span></code>. It checks every signature,
+        hash link, version number and notice period, and also works on a saved copy of /rules.json, offline.
+      </p>
+      <div id="state" aria-live="polite"><p class="muted">Loading the rules...</p></div>
+    </section>
+
+    <section class="panel" id="pending-panel" hidden>
+      <h2 style="margin-top:0">Coming change</h2>
+      <div id="pending"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">In force now</h2>
+      <div id="active"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">History</h2>
+      <p class="muted">Every version ever published. Each one names the hash of the one before it.</p>
+      <div id="history"></div>
+    </section>
+  </main>
+</div>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/rules.js"></script>
+</body>
+</html>
